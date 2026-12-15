@@ -63,25 +63,27 @@
 3. **素材與可列印延伸**：
    - 若遊戲需要可愛插圖或單字圖卡，可使用 `image-generator` 生成圖片（原始素材可留存於 `games/assets/`）。
    - 若老師需要「可列印張貼於課室」的版本，可另外在 `printables/` 生成 **A4 列印友善排版 HTML**（含清晰大字與圖片，瀏覽器按 `Ctrl+P` 即可直接列印或存成 PDF）。
-4. **內建瀏覽器實測與自動產出 Google Sites 封面圖（必做）**：
-   - 遊戲生成後，必須呼叫 `browser` 子代理開啟該 `.html` 檔案，分別檢查**課室電子黑板（寬螢幕）**與 **iPad 尺寸**下的按鈕大小、文字清晰度、互動操作與版面是否跑版，確認正常後才繼續。
-   - **自動產出封面圖**：實測寬螢幕畫面正常後，直接擷取一張乾淨的 **16:9 實機遊戲畫面截圖**存至 `site-assets/<檔名>_preview.png`（隨同遊戲一併 commit 推送），方便老師直接上傳至 Google Sites Home 遊戲卡片。
-5. 遊戲實測完成後，再次從**學生視角檢視成品**（操作順暢度、難度坡度、趣味性），若有可微調優化之處可順帶提醒老師。
-6. **生成／修改後立即自動上載 GitHub（老師已設定）**：
-   - 實測確認正常後，**無需等待老師提醒**，直接在本工作區執行 `git pull --ff-only`、`git add`、`git commit` 與 `git push origin main`，立即同步至 GitHub Repository **`tsemilo/english-games-studio`**。
+4. **內建瀏覽器實測與自動產出 1:1 正方形 Google Sites 封面圖（必做）**：
+   - 遊戲生成後，必須呼叫 `browser` 子代理開啟該 `.html` 檔案，分別檢查**課室電子黑板（寬螢幕，自適應佔視窗 85% 以上）**與 **iPad 尺寸**下的按鈕大小、文字清晰度、互動操作與版面是否跑版，確認正常後才繼續。
+   - **自動產出 1:1 正方形封面圖**：實測寬螢幕畫面正常後，擷取乾淨的實機遊戲畫面，並將完整遊戲畫面置中、上下以符合遊戲配色的柔和水彩粉彩漸層補齊為 **1:1 正方形（`1024×1024` 或 `1280×1280`）**，存至 `site-assets/<檔名>_preview.png`（配合新版 Google Sites 首頁正方形卡片版面）。
+5. 遊戲實測完成後，再次從**學生視角檢視成品**（操作順暢度、難度坡度、趣味性），並附上實機截圖供老師檢視。
+6. **100% 確認無變更後才自動上載 GitHub（老師已設定）**：
+   - 實測完成並附上截圖後，**先主動詢問老師：「請問目前畫面與玩法還有沒有想加入的新點子或微調的地方？」**，暫不推送至 GitHub。
+   - **待老師明確回覆「100% 確認無需再改」（例如：「可以上載了」、「沒問題，不用改了」）後**，立即在本工作區自動執行 `git pull --rebase origin main`、`git add`、`git commit` 與 `git push origin main`，同步至 GitHub Repository **`tsemilo/english-games-studio`**。
    - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。
 7. 遊戲技術與課室體驗標準：
-   - **電子黑板與 iPad 雙棲**：大按鈕、高對比、RWD 自適應排版、純觸控/點擊友善（不依賴滑鼠懸停 hover）。
+   - **電子黑板與 iPad 雙棲**：大按鈕、高對比、RWD 自適應排版（電腦／電子黑板盡量放大至視窗 `85%–92%`）、純觸控/點擊友善（不依賴滑鼠懸停 hover）。
    - **英語語音輔助**：優先內建瀏覽器 `Web Speech API`（`speechSynthesis`）英文朗讀功能，並提供開關／重聽按鈕。
    - **友善容錯**：答錯時給予鼓勵與提示（或「再試一次」），避免強硬扣分打擊較弱學生。
    - **老師控制列**：提供「重新開始」、「靜音開關」、「提示開關」或「顯示學習重點回顧」等實用小功能。
 8. **GitHub Pages 課堂發佈目標（老師已設定）**：
-   - 遊戲完成並實測後，統一發佈於 GitHub Repository **`tsemilo/english-games-studio`**（`https://github.com/tsemilo/english-games-studio`）的根目錄。
+   - 老師確認無變更並推送後，統一發佈於 GitHub Repository **`tsemilo/english-games-studio`**（`https://github.com/tsemilo/english-games-studio`）的根目錄。
    - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。
 9. **Google Sites 遊戲大廳同步更新（老師已設定）**：
-   - 老師的 Google Sites 編輯器位置：`https://sites.google.com/d/1CcK2sjctO4yrmOXaZjxUs02VPQrEYzf5/edit`。
-   - 新遊戲上傳至 `tsemilo/english-games-studio` 後，可協助於 Google Sites 對應年級選單（`P2 Games` 或 `P6 Games`）新增 **Full page embed** 分頁嵌入該網址，並於 **Home** 遊戲大廳新增遊戲卡片（含實機畫面截圖、標題、簡短說明與 Play 按鈕；圖片存於 `site-assets/` 供老師上傳）。
-   - **完成前必檢**：所有 Google Sites 文字編輯完成後，必須截圖並逐一檢查每個標題與說明框，確認無任何重複或錯字才回報完成。
+   - 老師的 Google Sites 編輯器位置：`https://sites.google.com/d/1CcK2sjctO4yrmOXaZjxUs02VPQrEYzf5/edit`（發布頁：`https://sites.google.com/view/miss-tse-tse/home`）。
+   - 待老師 100% 確認無變更並推送至 `tsemilo/english-games-studio` 後：
+     - **於具備登入權限的電腦本機執行時**：自動開啟 Google Sites 編輯器，於對應年級選單（`P2 Games` 或 `P6 Games`）新增 **Full page embed** 分頁嵌入該網址，並於 **Home** 首頁新增遊戲卡片（上傳 `site-assets/<檔名>_preview.png` **1:1 正方形封面圖**、標題、簡短說明與 Play 按鈕），**截圖檢查每個標題與說明框確認無重複或錯字後發布**。
+     - **於無法登入個人 Google 帳號的遠端雲端對話執行時**：清楚提供已推送的內嵌網址、`1:1` 正方形封面圖檔位置與建議卡片文字，方便老師一鍵貼上並上傳封面圖。
 10. **遊戲完成後主動詢問配套課室字卡（老師已設定）**：
    - 新遊戲實測並推送到 GitHub 後，主動詢問老師是否要製作配套的「課室字卡」，並**先以文字列出建議的字卡例句／詞語與重點結構標示**，與老師討論確認後才生成。
    - 依內容自動選用版型（A4 橫向）：**句子為主**採「長條型（1 頁 2 張上下排列）」，**詞語／短內容**採「大字卡（1 頁 2 張左右並排）」。
