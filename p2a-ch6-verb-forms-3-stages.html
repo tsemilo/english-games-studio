@@ -78,7 +78,7 @@
     }
 
     .topbar-inner {
-      max-width: 1180px;
+      width: min(92vw, 1680px); max-width: none;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -223,7 +223,7 @@
     /* ==================== MAIN STAGE SHELL ==================== */
     .main-wrap {
       width: 100%;
-      max-width: 1140px;
+      width: min(92vw, 1680px); max-width: none;
       padding: 16px 16px 28px;
       flex: 1;
       display: flex;
@@ -1048,7 +1048,7 @@
     }
     .modal-card {
       width: 100%;
-      max-width: 960px;
+      max-width: min(90vw, 1280px);
       max-height: 90vh;
       overflow-y: auto;
       background: #FFFDF9;
@@ -1426,7 +1426,7 @@
 
   <!-- STAGE 3 HALL OF FAME MODAL -->
   <div class="modal-backdrop" id="leaderboard-modal" onclick="if(event.target===this) toggleLeaderboardModal(false)">
-    <div class="modal-card" id="leaderboard-modal-card" style="max-width:860px;"></div>
+    <div class="modal-card" id="leaderboard-modal-card" style="max-width:min(88vw, 1120px);"></div>
   </div>
 
   <script>
