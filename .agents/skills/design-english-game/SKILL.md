@@ -61,10 +61,14 @@ description: >-
 - 若遊戲適合搭配圖片（尤其小二或較弱學生看圖認字），可用 `image-generator` 生成專屬插圖，並嵌入或連結至遊戲中。
 - 若老師需要「課室張貼用／可列印版」，在 `printables/` 建立 A4 列印版 HTML（設定 `@media print`、清楚邊框與大字體），讓老師用瀏覽器即可直接列印或匯出 PDF。
 
-### 5. 檢查、內建瀏覽器實測與交付
-- 生成檔案後，先檢查 HTML 結構完整、無語法錯誤或未閉合標籤。
-- **呼叫 `browser` 子代理進行實測與封面截圖**：開啟生成的 `.html` 檔案，實測**電子黑板（桌面寬螢幕）**與 **iPad 尺寸**下的按鈕大小、觸控間距與排版是否正常、無文字重疊或超出螢幕；確認正常後，順手擷取一張乾淨的 16:9 實機畫面存至 `site-assets/<檔名>_preview.png` 供 Google Sites 卡片使用。
-- 回覆老師時，提供檔案的可點擊連結、實測結果，並簡短說明「電子黑板開啟方式」與「課堂操作小貼士」。
+### 5. 檢查、內建瀏覽器實測與 1:1 正方形封面圖
+- 生成檔案後，先檢查 HTML 結構完整、無語法錯誤或未閉合標籤（電腦／電子黑板版面盡量自適應佔視窗 `85%–92%`）。
+- **呼叫 `browser` 子代理進行實測與封面截圖**：開啟生成的 `.html` 檔案，實測**電子黑板（桌面寬螢幕）**與 **iPad 尺寸**下的按鈕大小、觸控間距與排版是否正常、無文字重疊或超出螢幕；確認正常後，擷取實機畫面並將完整遊戲置中、上下以柔和水彩粉彩漸層補齊為 **1:1 正方形（`1024×1024` 或 `1280×1280`）**，存至 `site-assets/<檔名>_preview.png`。
+- 回覆老師時，提供實機截圖與可點擊檔案連結，並**主動詢問是否還有新點子或需要微調的地方**。
 
-### 6. 自動推送至 GitHub（強制）
-- 每次新增或修改遊戲檔案、封面圖或本技能（`SKILL.md`）後，無需等待老師提醒，自動在 `english-games-studio` 執行 `git pull --rebase`、`git add`、`git commit` 與 `git push origin main`，確保 GitHub Pages 與其他電腦同步為最新版本。
+### 6. 100% 確認無變更後自動推送 GitHub 與同步 Google Sites（強制）
+- **確認門檻**：生成遊戲後**先不推送至 GitHub**，待老師明確回覆「100% 確認無需再改」後，才在 `english-games-studio` 執行 `git pull --rebase origin main`、`git add`、`git commit` 與 `git push origin main`。
+- **同步 Google Sites**（`https://sites.google.com/d/1CcK2sjctO4yrmOXaZjxUs02VPQrEYzf5/edit` ➔ `https://sites.google.com/view/miss-tse-tse/home`）：
+  - 若於具備登入權限的電腦本機執行，自動開啟編輯器新增對應年級 **Full page embed** 分頁、於 **Home** 首頁新增遊戲卡片並上傳 `1:1` 正方形封面圖，截圖檢查無誤後發布。
+  - 若於無法登入個人 Google 帳號的遠端雲端對話執行，則明確提供內嵌網址、`1:1` 正方形封面圖與建議卡片文字，方便老師一鍵貼上。
+- （若僅修改 `GEMINI.md` 或 `SKILL.md` 等規則檔，仍維持自動推送至 GitHub 同步。）
