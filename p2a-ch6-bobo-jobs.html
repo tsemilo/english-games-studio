@@ -43,6 +43,15 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
+      min-height: 100dvh;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     body {
@@ -1272,6 +1281,26 @@
             <polygon points="17.5,27.5 20.5,21.5 24,26.8" fill="#5B493E" stroke="#5B493E" stroke-width="1.2" stroke-linejoin="round"/>
           </svg>
         </button>
+
+        <!-- Mint-Green Watercolor Fullscreen Medal -->
+        <button class="medal-btn" id="btnFullscreen" title="Fullscreen" onclick="toggleFullscreen()">
+          <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="medalMintOuter" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#F2FCF7"/>
+                <stop offset="65%" stop-color="#BBE8D1"/>
+                <stop offset="100%" stop-color="#8FD1B0"/>
+              </radialGradient>
+              <radialGradient id="medalMintInner" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#E1F7EC"/>
+                <stop offset="100%" stop-color="#A8DFC3"/>
+              </radialGradient>
+            </defs>
+            <circle cx="28" cy="28" r="25" fill="url(#medalMintOuter)" stroke="#6B9E83" stroke-width="2.1"/>
+            <circle cx="28" cy="28" r="20.2" fill="url(#medalMintInner)" stroke="#8ABDA2" stroke-width="1.5"/>
+            <path d="M19 24V19H24M32 19H37V24M37 32V37H32M24 37H19V32" stroke="#5B493E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -1661,6 +1690,17 @@
       soundOn = !soundOn;
       document.getElementById("btnSound").classList.toggle("muted", !soundOn);
       if (!soundOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
     }
 
     function toggleClue() {

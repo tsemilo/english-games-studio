@@ -68,7 +68,7 @@
   .app-shell {
     position: relative;
     z-index: 2;
-    height: 100vh;
+    height: 100vh; height: 100dvh;
     width: 100vw;
     display: flex;
     flex-direction: column;
@@ -861,7 +861,18 @@
     .quiz-layout { grid-template-columns: 34% 1fr; gap: 18px; }
     .corner-flourish { display: none; }
   }
-</style>
+
+    /* iPad Safari 100dvh & anti-double-tap-zoom / anti-text-select */
+    html, body {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+  </style>
 </head>
 <body>
 <canvas id="confettiCanvas"></canvas>
@@ -914,6 +925,7 @@
     </nav>
     <div class="nav-right">
       <button id="soundBtn" class="sound-btn" onclick="toggleSound()" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+          <button id="fullscreenBtn" class="sound-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">⛶</button>
     </div>
   </header>
 
@@ -2172,5 +2184,18 @@ shuffleBankOptions(STAGE1_QUESTIONS);
 shuffleBankOptions(STAGE2_QUESTIONS);
 renderAll();
 </script>
+
+  <script>
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+  </script>
 </body>
 </html>

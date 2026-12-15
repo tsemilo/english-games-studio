@@ -72,10 +72,14 @@
    - **待老師明確回覆「100% 確認無需再改」（例如：「可以上載了」、「沒問題，不用改了」）後**，立即在本工作區自動執行 `git pull --rebase origin main`、`git add`、`git commit` 與 `git push origin main`，同步至 GitHub Repository **`tsemilo/english-games-studio`**。
    - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。
 7. 遊戲技術與課室體驗標準：
-   - **電子黑板與 iPad 雙棲（強制自適應放大）**：主容器預設使用 `width: min(92vw, 1680px)` 搭配 `clamp(...)` 彈性字體，確保電腦／電子黑板開啟時自動放大至佔滿視窗 `85%–92%`；大按鈕、高對比、純觸控/點擊友善（不依賴滑鼠懸停 hover）。
+   - **電子黑板與 iPad 雙棲（強制自適應放大與防誤觸）**：
+     - 主容器預設使用 `width: min(92vw, 1680px)` 搭配 `clamp(...)` 彈性字體，確保電腦／電子黑板開啟時自動放大至佔滿視窗 `85%–92%`。
+     - 使用 `min-height: 100dvh`（或 `height: 100dvh` 搭配 `100vh` fallback）防止 iPad Safari 上下工具列遮擋按鈕。
+     - 全域加上 `touch-action: manipulation` 與 `user-select: none`（`-webkit-user-select: none`），防止學生連點縮放或長按彈出選字框。
+     - 大按鈕、高對比、純觸控/點擊友善（不依賴滑鼠懸停 hover）。
    - **英語語音輔助**：優先內建瀏覽器 `Web Speech API`（`speechSynthesis`）英文朗讀功能，並提供開關／重聽按鈕。
    - **友善容錯**：答錯時給予鼓勵與提示（或「再試一次」），避免強硬扣分打擊較弱學生。
-   - **老師控制列**：提供「重新開始」、「靜音開關」、「提示開關」或「顯示學習重點回顧」等實用小功能。
+   - **老師控制列**：提供「`⛶` 全螢幕按鈕」、「重新開始」、「靜音開關」、「提示開關」或「顯示學習重點回顧」等實用小功能。
 8. **GitHub Pages 課堂發佈目標（老師已設定）**：
    - 老師確認無變更並推送後，統一發佈於 GitHub Repository **`tsemilo/english-games-studio`**（`https://github.com/tsemilo/english-games-studio`）的根目錄。
    - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。

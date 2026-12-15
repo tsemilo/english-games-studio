@@ -1150,6 +1150,17 @@
       display: inline-block;
     }
 
+  
+    /* iPad Safari 100dvh & anti-double-tap-zoom / anti-text-select */
+    html, body {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
   </style>
 </head>
 <body>
@@ -1173,6 +1184,7 @@
           <button id="btn-speed" class="pill-btn speed-slow" type="button" title="Switch falling speed">🐢 Slow</button>
           <button id="btn-voice" class="pill-btn voice-pill" type="button" title="Google female voice">🗣️ UK</button>
           <button id="btn-sound" class="pill-btn sound-pill" type="button" title="Toggle sound effects">🔊</button>
+        <button id="btn-fullscreen" class="pill-btn" type="button" title="Toggle Fullscreen" onclick="toggleFullscreen()">⛶</button>
         </div>
       </div>
 
@@ -3661,6 +3673,19 @@
 
     syncControlButtons();
   })();
+  </script>
+
+  <script>
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
   </script>
 </body>
 </html>

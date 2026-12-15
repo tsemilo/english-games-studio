@@ -45,7 +45,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100vh;
+      min-height: 100vh; height: 100dvh; min-height: 100dvh;
       font-family: var(--font-round);
       color: var(--ink);
       background: radial-gradient(circle at top left, #FFF4E6 0%, var(--bg-cream) 52%, var(--bg-sky) 100%);
@@ -1300,6 +1300,17 @@
         opacity: 0;
       }
     }
+  
+    /* iPad Safari 100dvh & anti-double-tap-zoom / anti-text-select */
+    html, body {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
   </style>
 </head>
 <body>
@@ -1339,6 +1350,7 @@
         <button type="button" class="tool-pill sound-on" id="sound-toggle-btn" onclick="toggleMute()">
           🔊 Sound
         </button>
+        <button type="button" class="tool-pill" id="btn-fullscreen" title="Fullscreen" onclick="toggleFullscreen()">⛶ Full</button>
       </div>
     </div>
   </header>
@@ -3230,6 +3242,19 @@
 
     // Boot on Home Screen
     renderHome();
+  </script>
+
+  <script>
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
   </script>
 </body>
 </html>

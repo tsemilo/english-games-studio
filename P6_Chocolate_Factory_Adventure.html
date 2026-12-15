@@ -34,7 +34,7 @@
       font-family: "Segoe UI", "Trebuchet MS", system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top left, #FFFDF7 0%, var(--bg-cream) 55%, var(--bg-pattern) 100%);
       color: var(--cocoa);
-      min-height: 100vh;
+      min-height: 100vh; height: 100dvh; min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
@@ -683,6 +683,17 @@
       font-weight: 800;
       line-height: 1.5;
     }
+  
+    /* iPad Safari 100dvh & anti-double-tap-zoom / anti-text-select */
+    html, body {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
   </style>
 </head>
 <body>
@@ -709,6 +720,7 @@
       <button class="ctrl-btn" id="btnHint" title="Show clue">💡 Hint</button>
       <button class="ctrl-btn" id="btnPattern" title="Magic Pattern">📖 Pattern</button>
       <button class="ctrl-btn" id="btnRestart" title="Restart game">🔄 Restart</button>
+      <button class="ctrl-btn" id="btnFullscreen" title="Fullscreen" onclick="toggleFullscreen()">⛶ Full</button>
     </div>
   </header>
 
@@ -1305,6 +1317,19 @@
     patternModal.onclick = (e) => {
       if (e.target === patternModal) patternModal.classList.remove("open");
     };
+  </script>
+
+  <script>
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
   </script>
 </body>
 </html>
