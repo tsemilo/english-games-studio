@@ -65,8 +65,7 @@
     }
 
     .app-shell {
-      width: 100%;
-      max-width: 1228px;
+      width: min(92vw, 1680px);
       display: flex;
       flex-direction: column;
     }
@@ -1073,6 +1072,109 @@
     @keyframes fall {
       to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
     }
+
+    /* ===== ALBUM SLIDESHOW MODAL ===== */
+    .slideshow-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 34, 28, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .slideshow-card {
+      background: #FFFDF8;
+      border: 4px solid #E5D4C0;
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(30, 20, 15, 0.35);
+      width: min(92vw, 820px);
+      padding: 22px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+    .slideshow-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid #DFCBB7;
+      background: #FFF6EA;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #5D463B;
+      cursor: pointer;
+    }
+    .slideshow-img-wrap {
+      width: min(62vh, 420px);
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border: 3px solid #DFCEBC;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(70, 50, 35, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slideshow-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .slideshow-sentence {
+      font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+      font-weight: 700;
+      color: #1A1412;
+      text-align: center;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .slideshow-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 12px;
+    }
+    .slide-nav-btn {
+      background: #FFF5E6;
+      border: 2.5px solid #DFC5A7;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #5C4430;
+      cursor: pointer;
+      min-width: 120px;
+    }
+    .slide-nav-btn:hover { background: #FFEBC9; }
+    .slide-counter {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #7A6555;
+    }
+    .album-card.unlocked { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -2055,12 +2157,16 @@
         cap.className = "album-caption";
 
         if (isUnlocked) {
+          card.onclick = () => openSlideshow(item.id);
           const txt = document.createElement("span");
           txt.textContent = `Bobo is ${item.job}. ${item.pronoun} ${item.phrase}.`;
           const tts = document.createElement("button");
           tts.className = "speak-inline-btn";
           tts.innerHTML = watercolorSpeakerSvg("#87C0DF", "#C6E7F8", 34);
-          tts.onclick = () => speakText(`Bobo is ${item.job}. ${item.pronoun} ${item.phrase}.`);
+          tts.onclick = (e) => {
+            e.stopPropagation();
+            speakText(`Bobo is ${item.job}. ${item.pronoun} ${item.phrase}.`);
+          };
           cap.appendChild(txt);
           cap.appendChild(tts);
         } else {
@@ -2072,6 +2178,46 @@
         grid.appendChild(card);
       });
     }
+
+    let slideList = [];
+    let slidePos = 0;
+
+    function openSlideshow(jobId) {
+      slideList = JOB_DATA.filter(j => unlockedSet.has(j.id));
+      if (!slideList.length) return;
+      slidePos = Math.max(0, slideList.findIndex(j => j.id === jobId));
+      renderSlideshow();
+      document.getElementById("slideshowModal").classList.remove("hidden");
+    }
+
+    function closeSlideshow() {
+      document.getElementById("slideshowModal").classList.add("hidden");
+    }
+
+    function stepSlideshow(delta) {
+      if (!slideList.length) return;
+      slidePos = (slidePos + delta + slideList.length) % slideList.length;
+      renderSlideshow();
+    }
+
+    function renderSlideshow() {
+      const item = slideList[slidePos];
+      document.getElementById("slideImg").src = IMAGES[item.id].work;
+      document.getElementById("slideSentenceText").textContent = `Bobo is ${item.job}. ${item.pronoun} ${item.phrase}.`;
+      document.getElementById("slideCounter").textContent = `${slidePos + 1} / ${slideList.length}`;
+      const speakBtn = document.getElementById("slideSpeakBtn");
+      speakBtn.innerHTML = watercolorSpeakerSvg("#87C0DF", "#C6E7F8", 44);
+      speakBtn.onclick = () => speakText(`Bobo is ${item.job}. ${item.pronoun} ${item.phrase}.`);
+      speakText(`Bobo is ${item.job}. ${item.pronoun} ${item.phrase}.`);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("slideshowModal");
+      if (!modal || modal.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeSlideshow();
+      if (e.key === "ArrowLeft") stepSlideshow(-1);
+      if (e.key === "ArrowRight") stepSlideshow(1);
+    });
 
     function unlockAllForPreview() {
       JOB_DATA.forEach(j => unlockedSet.add(j.id));
@@ -2108,5 +2254,23 @@
     s2Order = shuffle(JOB_DATA.map((_, i) => i));
     renderStage1();
   </script>
+  <!-- ALBUM SLIDESHOW MODAL -->
+  <div class="slideshow-backdrop hidden" id="slideshowModal" onclick="if(event.target===this) closeSlideshow()">
+    <div class="slideshow-card">
+      <button class="slideshow-close" onclick="closeSlideshow()" title="Close">✕</button>
+      <div class="slideshow-img-wrap">
+        <img id="slideImg" src="" alt="Bobo at work" />
+      </div>
+      <div class="slideshow-sentence">
+        <button class="speak-inline-btn" id="slideSpeakBtn" title="Listen"></button>
+        <span id="slideSentenceText"></span>
+      </div>
+      <div class="slideshow-nav">
+        <button class="slide-nav-btn" onclick="stepSlideshow(-1)">← Prev</button>
+        <span class="slide-counter" id="slideCounter">1 / 1</span>
+        <button class="slide-nav-btn" onclick="stepSlideshow(1)">Next →</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
