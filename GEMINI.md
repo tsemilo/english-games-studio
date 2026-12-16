@@ -83,12 +83,11 @@
 8. **GitHub Pages 課堂發佈目標（老師已設定）**：
    - 老師確認無變更並推送後，統一發佈於 GitHub Repository **`tsemilo/english-games-studio`**（`https://github.com/tsemilo/english-games-studio`）的根目錄。
    - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。
-9. **Google Sites 遊戲大廳同步更新（老師已設定）**：
-   - **自動同步 `games.json`（必做）**：每次推送新遊戲至 GitHub 時，自動同步新增一筆對應的遊戲資料到根目錄的 `games.json`（包含 `id`、`level`、`chapter`、`title`、`topic`、`badge`、`emoji`、`accent`、`coverImage` 與 `url`），確保 `games-hub.html` 遊戲大廳即時顯示最新遊戲。
-   - 老師的 Google Sites 編輯器位置：`https://sites.google.com/d/1CcK2sjctO4yrmOXaZjxUs02VPQrEYzf5/edit`（發布頁：`https://sites.google.com/view/miss-tse-tse/home`）。
-   - 待老師 100% 確認無變更並推送至 `tsemilo/english-games-studio` 後：
-     - **於具備登入權限的電腦本機執行時**：自動開啟 Google Sites 編輯器，於對應年級選單（`P2 Games` 或 `P6 Games`）新增 **Full page embed** 分頁嵌入該網址，並於 **Home** 首頁新增遊戲卡片（上傳 `site-assets/<檔名>_preview.png` **1:1 正方形封面圖**、標題、簡短說明與 Play 按鈕），**截圖檢查每個標題與說明框確認無重複或錯字後發布**。
-     - **於無法登入個人 Google 帳號的遠端雲端對話執行時**：清楚提供已推送的內嵌網址、`1:1` 正方形封面圖檔位置與建議卡片文字，方便老師一鍵貼上並上傳封面圖。
+9. **Google Sites 遊戲大廳（`games-hub.html`）自動同步更新（老師已設定）**：
+   - 老師的 Google Sites 主頁（`https://sites.google.com/view/miss-tse-tse/home`）已改為直接嵌入 `games-hub.html`，**以後無需再手動開啟 Google Sites 新增首頁卡片或分頁**。
+   - 待老師 100% 確認無變更並推送至 `tsemilo/english-games-studio` 時，只需完成以下兩項即可自動更新展示頁：
+     1. 產出 `1:1` 正方形遊戲封面截圖並存至 `site-assets/<檔名>_preview.png`；
+     2. 在根目錄 `games.json` 新增一筆對應的遊戲資料（包含 `id`、`level`、`chapter`、`title`、`topic`、`badge`、`emoji`、`accent`、`coverImage` 與 `url`；其中 `url` 可直接填寫 `https://tsemilo.github.io/english-games-studio/<檔名>.html`），讓 `games-hub.html` 及 Google Sites 主頁自動顯示最新遊戲。
 10. **遊戲完成後主動詢問配套課室字卡（老師已設定）**：
    - 新遊戲實測並推送到 GitHub 後，主動詢問老師是否要製作配套的「課室字卡」，並**先以文字列出建議的字卡例句／詞語與重點結構標示**，與老師討論確認後才生成。
    - 依內容自動選用版型（A4 橫向）：**句子為主**採「長條型（1 頁 2 張上下排列）」，**詞語／短內容**採「大字卡（1 頁 2 張左右並排）」。
