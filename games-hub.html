@@ -9,56 +9,89 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --ink: #3B3355;
-    --ink-soft: #6C648B;
-    --purple: #7B5CBF;
-    --purple-dark: #6344A6;
-    --border-soft: #EAE3F5;
-    --shadow-card: 0 8px 24px rgba(99, 68, 166, 0.08);
-    --shadow-hover: 0 14px 32px rgba(99, 68, 166, 0.16);
+    --paper: rgba(255, 253, 248, 0.88);
+    --parchment: #FBF5E8;
+    --ink: #43342C;
+    --ink-soft: #756358;
+    --plum: #7C5BA6;
+    --plum-dark: #63448D;
+    --shadow-float: 0 10px 28px rgba(112, 84, 62, 0.075), 0 2px 8px rgba(112, 84, 62, 0.035);
+    --shadow-hover: 0 18px 38px rgba(112, 84, 62, 0.13), 0 6px 14px rgba(124, 91, 166, 0.08);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    touch-action: manipulation;
+  }
 
   body {
     font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: transparent;
+    background-color: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at 8% 12%, rgba(246, 212, 184, 0.48) 0%, transparent 46%),
+      radial-gradient(ellipse at 92% 14%, rgba(220, 206, 240, 0.44) 0%, transparent 44%),
+      radial-gradient(ellipse at 84% 86%, rgba(205, 234, 216, 0.44) 0%, transparent 46%),
+      radial-gradient(ellipse at 16% 88%, rgba(247, 232, 186, 0.48) 0%, transparent 44%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
     color: var(--ink);
     line-height: 1.5;
-    padding: 12px 10px 28px;
+    padding: clamp(14px, 2vw, 24px) clamp(14px, 2.4vw, 30px) 32px;
+    min-height: 100vh;
   }
 
   .hub-wrap {
-    max-width: 1120px;
+    width: 100%;
+    max-width: 1720px;
     margin: 0 auto;
   }
 
+  /* Header Bar */
   .section-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     margin-bottom: 22px;
     flex-wrap: wrap;
   }
 
   .section-heading {
     font-family: 'Fredoka', sans-serif;
-    font-size: 26px;
+    font-size: clamp(22px, 2.4vw, 30px);
     font-weight: 700;
     color: var(--ink);
     display: flex;
     align-items: center;
     gap: 10px;
+    letter-spacing: 0.2px;
+  }
+
+  .heading-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: rgba(255, 253, 248, 0.9);
+    box-shadow: 0 4px 12px rgba(112, 84, 62, 0.08);
+    font-size: 21px;
   }
 
   .filter-tabs {
     display: inline-flex;
-    background: #F4EFFB;
+    background: rgba(255, 253, 248, 0.78);
+    backdrop-filter: blur(8px);
     padding: 5px;
     border-radius: 999px;
     gap: 4px;
-    border: 1px solid var(--border-soft);
+    box-shadow: 0 4px 14px rgba(112, 84, 62, 0.07);
   }
 
   .filter-btn {
@@ -74,43 +107,46 @@
     transition: all 0.2s ease;
   }
 
-  .filter-btn:hover { color: var(--purple-dark); }
+  .filter-btn:hover {
+    color: var(--ink);
+  }
 
   .filter-btn.active {
-    background: #FFFFFF;
-    color: var(--purple-dark);
-    box-shadow: 0 3px 10px rgba(99, 68, 166, 0.14);
+    background: linear-gradient(135deg, #FFF4E0 0%, #F1E8FC 100%);
+    color: var(--plum-dark);
+    box-shadow: 0 3px 10px rgba(112, 84, 62, 0.11);
   }
 
+  /* Responsive Full-Width Grid */
   .games-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: clamp(18px, 2.2vw, 28px);
   }
 
-  @media (max-width: 920px) {
-    .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 640px) {
+    .games-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
-  @media (max-width: 600px) {
-    .games-grid { grid-template-columns: 1fr; }
-  }
-
+  /* Borderless Floating Watercolor Card */
   .game-card {
-    background: #FFFFFF;
-    border: 2px solid var(--border-soft);
-    border-radius: 24px;
+    background: var(--paper);
+    backdrop-filter: blur(8px);
+    border: none;
+    border-radius: 26px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-card);
-    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    box-shadow: var(--shadow-float);
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
+    position: relative;
   }
 
   .game-card:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-hover);
-    border-color: #CBB7F0;
   }
 
   .card-media {
@@ -123,28 +159,29 @@
     justify-content: center;
   }
 
-  .accent-peach  { background: linear-gradient(145deg, #FFF1E6 0%, #FFE4EC 100%); }
-  .accent-mint   { background: linear-gradient(145deg, #E8FAF2 0%, #E7F3FF 100%); }
-  .accent-butter { background: linear-gradient(145deg, #FFF7DC 0%, #FFEBD9 100%); }
-  .accent-choco  { background: linear-gradient(145deg, #F5E8FF 0%, #FCE7F3 100%); }
-  .accent-gold   { background: linear-gradient(145deg, #EAF3FF 0%, #F3EAFF 100%); }
+  /* Soft Natural Watercolor Washes */
+  .accent-peach  { background: radial-gradient(circle at 30% 25%, #FFF4E6 0%, #FCE2D2 55%, #F9D9DF 100%); }
+  .accent-mint   { background: radial-gradient(circle at 70% 25%, #EDF9F2 0%, #D9EFE4 55%, #DCEBF7 100%); }
+  .accent-butter { background: radial-gradient(circle at 35% 30%, #FFF8DF 0%, #FBE8C2 55%, #F8DFCE 100%); }
+  .accent-choco  { background: radial-gradient(circle at 65% 25%, #F9F0FF 0%, #ECE0F8 55%, #F7E1EA 100%); }
+  .accent-gold   { background: radial-gradient(circle at 40% 25%, #F2F6FF 0%, #E3EAF9 55%, #F5E9D6 100%); }
 
   .card-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.3s ease;
+    transition: transform 0.32s ease;
   }
 
   .game-card:hover .card-media img {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
 
   .card-emoji-fallback {
-    font-size: 74px;
+    font-size: 78px;
     user-select: none;
-    filter: drop-shadow(0 8px 12px rgba(59, 51, 85, 0.12));
+    filter: drop-shadow(0 8px 14px rgba(67, 52, 44, 0.14));
   }
 
   .level-pill {
@@ -154,27 +191,27 @@
     font-family: 'Fredoka', sans-serif;
     font-size: 13px;
     font-weight: 600;
-    padding: 4px 12px;
+    padding: 5px 12px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    background: rgba(255, 253, 248, 0.92);
+    box-shadow: 0 3px 10px rgba(67, 52, 44, 0.09);
     z-index: 2;
   }
 
-  .pill-p2 { color: #D96B27; }
-  .pill-p6 { color: #7B5CBF; }
+  .pill-p2 { color: #C25922; }
+  .pill-p6 { color: #6B4A9E; }
 
   .feature-pill {
     position: absolute;
     top: 12px;
     right: 12px;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
-    padding: 4px 10px;
+    padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 253, 248, 0.9);
     color: var(--ink-soft);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 3px 10px rgba(67, 52, 44, 0.07);
     z-index: 2;
   }
 
@@ -190,7 +227,7 @@
     font-size: 20px;
     font-weight: 700;
     color: var(--ink);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     line-height: 1.25;
   }
 
@@ -208,26 +245,30 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-    padding: 11px 16px;
-    border-radius: 14px;
-    background: var(--purple);
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #8B6BB8 0%, #6F509E 100%);
     color: #FFFFFF;
     text-decoration: none;
     font-family: 'Fredoka', sans-serif;
     font-size: 16px;
     font-weight: 600;
-    transition: background 0.2s ease, transform 0.15s ease;
+    box-shadow: 0 6px 16px rgba(111, 80, 158, 0.22);
+    transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   }
 
   .play-btn:hover {
-    background: var(--purple-dark);
+    filter: brightness(1.06);
     transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(111, 80, 158, 0.28);
   }
 
+  /* Soft Translucent Coming Soon Card */
   .coming-soon-card {
-    background: linear-gradient(145deg, #FAF7FF 0%, #FFFDF7 100%);
-    border: 2.5px dashed #D6C7F2;
-    border-radius: 24px;
+    background: rgba(255, 253, 248, 0.56);
+    backdrop-filter: blur(6px);
+    border: 1.5px dashed rgba(196, 174, 152, 0.45);
+    border-radius: 26px;
     padding: 28px 22px;
     display: flex;
     flex-direction: column;
@@ -238,36 +279,36 @@
   }
 
   .coming-soon-icon {
-    width: 74px;
-    height: 74px;
-    border-radius: 24px;
-    background: #FFFFFF;
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    background: rgba(255, 250, 236, 0.92);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 36px;
     margin-bottom: 14px;
-    box-shadow: 0 6px 18px rgba(123, 92, 191, 0.1);
+    box-shadow: 0 8px 18px rgba(112, 84, 62, 0.08);
   }
 
   .coming-soon-title {
     font-family: 'Fredoka', sans-serif;
     font-size: 20px;
     font-weight: 700;
-    color: var(--purple-dark);
+    color: var(--ink);
     margin-bottom: 6px;
   }
 
   .coming-soon-text {
     font-size: 14px;
     color: var(--ink-soft);
-    max-width: 220px;
+    max-width: 230px;
   }
 
   .status-msg {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 40px 20px;
+    padding: 48px 20px;
     color: var(--ink-soft);
     font-weight: 700;
   }
@@ -276,7 +317,10 @@
 <body>
   <div class="hub-wrap">
     <div class="section-bar">
-      <h2 class="section-heading">🎮 English Learning Games</h2>
+      <h2 class="section-heading">
+        <span class="heading-icon">🎨</span>
+        <span>English Learning Games</span>
+      </h2>
       <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter games by grade">
         <button class="filter-btn active" data-filter="all" type="button">✨ All</button>
         <button class="filter-btn" data-filter="P2" type="button">🐣 P2</button>
@@ -345,7 +389,7 @@
               <div class="card-body">
                 <h3 class="card-title">${escapeHtml(game.title)}</h3>
                 <p class="card-topic">${escapeHtml(game.topic)}</p>
-                <a class="play-btn" href="${escapeHtml(game.url)}" target="_top">Play Now ▶</a>
+                <a class="play-btn" href="${escapeHtml(game.url)}" target="_blank" rel="noopener noreferrer">Play Now ▶</a>
               </div>
             </article>
           `;
