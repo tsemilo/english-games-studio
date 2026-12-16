@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Miss Tse's English Learning Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #3B3355;
+    --ink-soft: #6C648B;
+    --purple: #7B5CBF;
+    --purple-dark: #6344A6;
+    --border-soft: #EAE3F5;
+    --shadow-card: 0 8px 24px rgba(99, 68, 166, 0.08);
+    --shadow-hover: 0 14px 32px rgba(99, 68, 166, 0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: transparent;
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 12px 10px 28px;
+  }
+
+  .hub-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .section-heading {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .filter-tabs {
+    display: inline-flex;
+    background: #F4EFFB;
+    padding: 5px;
+    border-radius: 999px;
+    gap: 4px;
+    border: 1px solid var(--border-soft);
+  }
+
+  .filter-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover { color: var(--purple-dark); }
+
+  .filter-btn.active {
+    background: #FFFFFF;
+    color: var(--purple-dark);
+    box-shadow: 0 3px 10px rgba(99, 68, 166, 0.14);
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  @media (max-width: 920px) {
+    .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 600px) {
+    .games-grid { grid-template-columns: 1fr; }
+  }
+
+  .game-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border-soft);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  }
+
+  .game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: #CBB7F0;
+  }
+
+  .card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .accent-peach  { background: linear-gradient(145deg, #FFF1E6 0%, #FFE4EC 100%); }
+  .accent-mint   { background: linear-gradient(145deg, #E8FAF2 0%, #E7F3FF 100%); }
+  .accent-butter { background: linear-gradient(145deg, #FFF7DC 0%, #FFEBD9 100%); }
+  .accent-choco  { background: linear-gradient(145deg, #F5E8FF 0%, #FCE7F3 100%); }
+  .accent-gold   { background: linear-gradient(145deg, #EAF3FF 0%, #F3EAFF 100%); }
+
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .game-card:hover .card-media img {
+    transform: scale(1.04);
+  }
+
+  .card-emoji-fallback {
+    font-size: 74px;
+    user-select: none;
+    filter: drop-shadow(0 8px 12px rgba(59, 51, 85, 0.12));
+  }
+
+  .level-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    z-index: 2;
+  }
+
+  .pill-p2 { color: #D96B27; }
+  .pill-p6 { color: #7B5CBF; }
+
+  .feature-pill {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink-soft);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    z-index: 2;
+  }
+
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+
+  .card-topic {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 14px;
+    background: var(--purple);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .play-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-1px);
+  }
+
+  .coming-soon-card {
+    background: linear-gradient(145deg, #FAF7FF 0%, #FFFDF7 100%);
+    border: 2.5px dashed #D6C7F2;
+    border-radius: 24px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 360px;
+  }
+
+  .coming-soon-icon {
+    width: 74px;
+    height: 74px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(123, 92, 191, 0.1);
+  }
+
+  .coming-soon-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--purple-dark);
+    margin-bottom: 6px;
+  }
+
+  .coming-soon-text {
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 220px;
+  }
+
+  .status-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+  <div class="hub-wrap">
+    <div class="section-bar">
+      <h2 class="section-heading">🎮 English Learning Games</h2>
+      <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter games by grade">
+        <button class="filter-btn active" data-filter="all" type="button">✨ All</button>
+        <button class="filter-btn" data-filter="P2" type="button">🐣 P2</button>
+        <button class="filter-btn" data-filter="P6" type="button">🍫 P6</button>
+      </div>
+    </div>
+
+    <div class="games-grid" id="gamesGrid">
+      <div class="status-msg">Loading games...</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('gamesGrid');
+      const filterTabs = document.getElementById('filterTabs');
+      let allGames = [];
+      let activeFilter = 'all';
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updateTabCounts() {
+        const p2Count = allGames.filter(g => g.level === 'P2').length;
+        const p6Count = allGames.filter(g => g.level === 'P6').length;
+        const buttons = filterTabs.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => {
+          const f = btn.getAttribute('data-filter');
+          if (f === 'all') btn.textContent = `✨ All (${allGames.length})`;
+          if (f === 'P2') btn.textContent = `🐣 P2 (${p2Count})`;
+          if (f === 'P6') btn.textContent = `🍫 P6 (${p6Count})`;
+        });
+      }
+
+      function renderGames() {
+        const visible = activeFilter === 'all'
+          ? allGames
+          : allGames.filter(g => g.level === activeFilter);
+
+        if (!visible.length) {
+          grid.innerHTML = '<div class="status-msg">No games found for this level yet!</div>';
+          return;
+        }
+
+        const cardsHtml = visible.map(game => {
+          const isP2 = game.level === 'P2';
+          const pillClass = isP2 ? 'pill-p2' : 'pill-p6';
+          const accent = game.accent || (isP2 ? 'peach' : 'choco');
+          const levelText = game.chapter ? `${game.level} · ${game.chapter}` : game.level;
+          const mediaHtml = game.coverImage
+            ? `<img src="${escapeHtml(game.coverImage)}" alt="${escapeHtml(game.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="card-emoji-fallback" style="display:none;">${escapeHtml(game.emoji || '🎮')}</div>`
+            : `<div class="card-emoji-fallback">${escapeHtml(game.emoji || '🎮')}</div>`;
+
+          return `
+            <article class="game-card">
+              <div class="card-media accent-${escapeHtml(accent)}">
+                <span class="level-pill ${pillClass}">${escapeHtml(levelText)}</span>
+                ${game.badge ? `<span class="feature-pill">${escapeHtml(game.badge)}</span>` : ''}
+                ${mediaHtml}
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${escapeHtml(game.title)}</h3>
+                <p class="card-topic">${escapeHtml(game.topic)}</p>
+                <a class="play-btn" href="${escapeHtml(game.url)}" target="_top">Play Now ▶</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const comingSoonHtml = activeFilter === 'all' ? `
+          <article class="coming-soon-card">
+            <div class="coming-soon-icon">🌟</div>
+            <h3 class="coming-soon-title">More Games Coming Soon!</h3>
+            <p class="coming-soon-text">Miss Tse is crafting new English adventures for P2 &amp; P6. Stay tuned!</p>
+          </article>
+        ` : '';
+
+        grid.innerHTML = cardsHtml + comingSoonHtml;
+      }
+
+      filterTabs.addEventListener('click', function (e) {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        filterTabs.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter');
+        renderGames();
+      });
+
+      fetch('./games.json?v=' + Date.now())
+        .then(res => {
+          if (!res.ok) throw new Error('Failed to load games.json');
+          return res.json();
+        })
+        .then(data => {
+          allGames = Array.isArray(data) ? data : [];
+          updateTabCounts();
+          renderGames();
+        })
+        .catch(() => {
+          grid.innerHTML = '<div class="status-msg">Could not load games list. Please refresh the page.</div>';
+        });
+    })();
+  </script>
+</body>
+</html>

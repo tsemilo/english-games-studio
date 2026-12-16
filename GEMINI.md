@@ -84,6 +84,7 @@
    - 老師確認無變更並推送後，統一發佈於 GitHub Repository **`tsemilo/english-games-studio`**（`https://github.com/tsemilo/english-games-studio`）的根目錄。
    - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。
 9. **Google Sites 遊戲大廳同步更新（老師已設定）**：
+   - **自動同步 `games.json`（必做）**：每次推送新遊戲至 GitHub 時，自動同步新增一筆對應的遊戲資料到根目錄的 `games.json`（包含 `id`、`level`、`chapter`、`title`、`topic`、`badge`、`emoji`、`accent`、`coverImage` 與 `url`），確保 `games-hub.html` 遊戲大廳即時顯示最新遊戲。
    - 老師的 Google Sites 編輯器位置：`https://sites.google.com/d/1CcK2sjctO4yrmOXaZjxUs02VPQrEYzf5/edit`（發布頁：`https://sites.google.com/view/miss-tse-tse/home`）。
    - 待老師 100% 確認無變更並推送至 `tsemilo/english-games-studio` 後：
      - **於具備登入權限的電腦本機執行時**：自動開啟 Google Sites 編輯器，於對應年級選單（`P2 Games` 或 `P6 Games`）新增 **Full page embed** 分頁嵌入該網址，並於 **Home** 首頁新增遊戲卡片（上傳 `site-assets/<檔名>_preview.png` **1:1 正方形封面圖**、標題、簡短說明與 Play 按鈕），**截圖檢查每個標題與說明框確認無重複或錯字後發布**。
