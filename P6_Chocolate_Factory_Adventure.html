@@ -694,7 +694,75 @@
       -webkit-user-select: text;
       user-select: text;
     }
-  </style>
+  
+    /* Universal Fullscreen Active & Fallback Mode */
+    .fs-active {
+      box-shadow: 0 0 0 3px #F59E0B, 0 4px 12px rgba(245, 158, 11, 0.35) !important;
+      transform: scale(1.04);
+    }
+    html.is-pseudo-fullscreen,
+    body.is-pseudo-fullscreen {
+      width: 100vw !important;
+      max-width: none !important;
+      min-height: 100dvh !important;
+      margin: 0 !important;
+      overflow-x: hidden !important;
+    }
+    html.is-pseudo-fullscreen .app,
+    html.is-pseudo-fullscreen .shell,
+    html.is-pseudo-fullscreen .game-shell,
+    html.is-pseudo-fullscreen .page-shell,
+    html.is-pseudo-fullscreen .stage,
+    html.is-pseudo-fullscreen .container {
+      width: 100% !important;
+      max-width: none !important;
+    }
+    .fs-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 99999;
+      background: rgba(34, 28, 42, 0.94);
+      color: #FFFDF7;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: 'Nunito', 'Fredoka', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .fs-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .fs-toast-btn {
+      background: #F59E0B;
+      color: #2A1E08;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fs-toast-btn:hover {
+      filter: brightness(1.08);
+    }
+
+</style>
 </head>
 <body>
 
@@ -1320,16 +1388,141 @@
   </script>
 
   <script>
-    function toggleFullscreen() {
-      const el = document.documentElement;
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-      } else {
-        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    (function initUniversalFullscreen() {
+      let toastTimer = null;
+
+      function getFsButtons() {
+        return ['fullscreenBtn', 'btnFullscreen', 'btn-fullscreen', 'homeFsBtn', 'gameFsBtn', 'fsBtn']
+          .map(id => document.getElementById(id))
+          .filter(Boolean);
       }
-    }
+
+      function isNativeFullscreen() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+      }
+
+      function isPseudoFullscreen() {
+        return document.documentElement.classList.contains('is-pseudo-fullscreen');
+      }
+
+      function syncFullscreenButtons() {
+        const active = isNativeFullscreen() || isPseudoFullscreen();
+        getFsButtons().forEach(btn => {
+          btn.classList.toggle('fs-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.title = active ? 'Exit Fullscreen' : 'Toggle Fullscreen';
+        });
+      }
+
+      function showFsToast(message, showOpenTab) {
+        let toast = document.getElementById('fsUniversalToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'fsUniversalToast';
+          toast.className = 'fs-toast';
+          toast.setAttribute('role', 'status');
+          document.body.appendChild(toast);
+        }
+        toast.innerHTML = '';
+        const span = document.createElement('span');
+        span.textContent = message;
+        toast.appendChild(span);
+
+        if (showOpenTab) {
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'fs-toast-btn';
+          openBtn.textContent = 'Open Full Tab ↗';
+          openBtn.onclick = function () {
+            window.open(window.location.href, '_blank', 'noopener,noreferrer');
+          };
+          toast.appendChild(openBtn);
+        }
+
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, showOpenTab ? 4500 : 3000);
+      }
+
+      function enterPseudoFullscreen() {
+        document.documentElement.classList.add('is-pseudo-fullscreen');
+        document.body.classList.add('is-pseudo-fullscreen');
+        syncFullscreenButtons();
+        const inIframe = (function () {
+          try { return window.self !== window.top; } catch (e) { return true; }
+        })();
+        if (inIframe) {
+          showFsToast('Expanded to fill frame (embedded view blocks fullscreen)', true);
+        } else {
+          showFsToast('Expanded to full window!', false);
+        }
+      }
+
+      function exitPseudoFullscreen() {
+        document.documentElement.classList.remove('is-pseudo-fullscreen');
+        document.body.classList.remove('is-pseudo-fullscreen');
+        syncFullscreenButtons();
+      }
+
+      window.toggleFullscreen = function toggleFullscreen() {
+        if (typeof sfxClick === 'function') {
+          try { sfxClick(); } catch (e) {}
+        }
+        if (isNativeFullscreen()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+          if (exit) {
+            try {
+              const res = exit.call(document);
+              if (res && typeof res.catch === 'function') res.catch(() => {});
+            } catch (e) {}
+          }
+          exitPseudoFullscreen();
+          return;
+        }
+        if (isPseudoFullscreen()) {
+          exitPseudoFullscreen();
+          return;
+        }
+
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+        const enabled = (document.fullscreenEnabled !== false) && (document.webkitFullscreenEnabled !== false);
+
+        if (req && enabled) {
+          try {
+            const res = req.call(el);
+            if (res && typeof res.then === 'function') {
+              res.then(() => {
+                setTimeout(() => {
+                  if (isNativeFullscreen()) syncFullscreenButtons();
+                  else enterPseudoFullscreen();
+                }, 120);
+              }).catch(() => enterPseudoFullscreen());
+            } else {
+              setTimeout(() => {
+                if (isNativeFullscreen()) syncFullscreenButtons();
+                else enterPseudoFullscreen();
+              }, 150);
+            }
+            return;
+          } catch (e) {
+            enterPseudoFullscreen();
+            return;
+          }
+        }
+        enterPseudoFullscreen();
+      };
+
+      document.addEventListener('fullscreenchange', syncFullscreenButtons);
+      document.addEventListener('webkitfullscreenchange', syncFullscreenButtons);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isPseudoFullscreen()) {
+          exitPseudoFullscreen();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
