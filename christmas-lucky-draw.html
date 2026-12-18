@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Christmas Lucky Draw</title>
+<style>
+  :root {
+    --sky-top: #0c1d3d;
+    --sky-mid: #162e59;
+    --sky-bot: #1f3d6e;
+    --wood-top: #6e3f23;
+    --wood-dark: #4b2915;
+    --wood-border: #d9a441;
+    --gold-bright: #ffd166;
+    --gold-warm: #e6a83a;
+    --gold-deep: #b87a1e;
+    --crimson: #c92a37;
+    --pine: #1f6f43;
+    --parchment: #fff6e3;
+    --text-brown: #422411;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bot) 100%);
+    color: var(--parchment);
+    font-family: 'Nunito', 'Fredoka', 'Arial Rounded MT Bold', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Night Sky Snow & Stars */
+  #snowCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  /* Night Market Horizon SVG Background */
+  .market-bg {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(130px, 23vh, 230px);
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .market-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Top Wooden Header Bar (Exact match to preview) */
+  .top-bar {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    height: clamp(58px, 7.6vh, 74px);
+    padding: 0 clamp(14px, 2.2vw, 32px);
+    background: linear-gradient(180deg, #844e2b 0%, #63371c 55%, #4d2914 100%);
+    border-bottom: 3px solid var(--wood-border);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.55), inset 0 2px 0 rgba(255, 226, 168, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .santa-hat-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .santa-hat-svg {
+    position: absolute;
+    top: -11px;
+    left: -10px;
+    width: clamp(26px, 2.5vw, 34px);
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+  }
+
+  .brand-title h1 {
+    margin: 0;
+    padding-left: 4px;
+    font-size: clamp(1.35rem, 2.55vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #fff3d6;
+    text-shadow:
+      0 2px 0 #5e2f10,
+      0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1vw, 14px);
+  }
+
+  .circle-btn {
+    width: clamp(40px, 5vh, 48px);
+    height: clamp(40px, 5vh, 48px);
+    border-radius: 50%;
+    border: 2.5px solid #e6b450;
+    background: radial-gradient(circle at 35% 30%, #8a532e 0%, #5c3218 75%, #42220f 100%);
+    color: #ffe8b3;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 200, 0.3);
+    transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .circle-btn:active {
+    transform: scale(0.92);
+  }
+
+  .circle-btn.active {
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.65), 0 3px 8px rgba(0, 0, 0, 0.45);
+    border-color: #ffe082;
+    color: #fff6d6;
+  }
+
+  .circle-btn.muted {
+    opacity: 0.55;
+  }
+
+  .circle-btn svg {
+    width: 54%;
+    height: 54%;
+    display: block;
+  }
+
+  /* Decorative Fairy Lights & Ornaments under Header */
+  .garland-layer {
+    position: fixed;
+    top: clamp(56px, 7.4vh, 72px);
+    left: 0;
+    right: 0;
+    height: 150px;
+    pointer-events: none;
+    z-index: 8;
+    overflow: hidden;
+  }
+
+  .garland-layer svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @keyframes bulbGlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.58; }
+  }
+  .g-bulb { animation: bulbGlow 2.4s ease-in-out infinite; }
+  .g-bulb-2 { animation: bulbGlow 2.4s ease-in-out 1.2s infinite; }
+
+  /* Main App Layout */
+  .app-shell {
+    position: relative;
+    z-index: 10;
+    width: min(94vw, 1580px);
+    min-height: calc(100vh - clamp(58px, 7.6vh, 74px));
+    min-height: calc(100dvh - clamp(58px, 7.6vh, 74px));
+    margin: 0 auto;
+    padding: clamp(14px, 2.2vh, 26px) clamp(10px, 1.5vw, 24px) clamp(14px, 2vh, 24px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.82fr);
+    gap: clamp(16px, 2.5vw, 38px);
+    align-items: center;
+  }
+
+  /* Left-Center Wheel + Pedestal */
+  .wheel-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grand-banner {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 20px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e6a83a, #ffd166, #fff2b2, #ffd166, #e6a83a);
+    background-size: 200% auto;
+    color: #3d1d05;
+    font-size: clamp(0.95rem, 1.45vw, 1.25rem);
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    box-shadow: 0 0 22px rgba(255, 209, 102, 0.7);
+    animation: shimmer 2s linear infinite;
+  }
+
+  .grand-banner.show {
+    display: inline-flex;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .wheel-wrapper {
+    position: relative;
+    width: min(58vh, 52vw, 560px);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+  }
+
+  /* Golden Triangle Pointer at 12 o'clock */
+  .wheel-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    width: clamp(36px, 4.2vw, 48px);
+    height: clamp(44px, 5.2vw, 58px);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+    transition: transform 0.08s ease;
+  }
+
+  .wheel-pointer.tick {
+    transform: translateX(-50%) rotate(-10deg);
+  }
+
+  #wheelCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 209, 102, 0.2);
+  }
+
+  /* Wooden Pedestal & Ribbon + SPIN! Button directly beneath wheel */
+  .pedestal-wrap {
+    position: relative;
+    margin-top: clamp(-24px, -2.5vh, -16px);
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .spin-ribbon-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ribbon-tail {
+    width: clamp(38px, 4.2vw, 54px);
+    height: clamp(34px, 4vh, 44px);
+    background: linear-gradient(180deg, #b8202c 0%, #82131c 100%);
+    border: 2px solid #e6b450;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ribbon-tail.left {
+    margin-right: -14px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 24% 50%);
+    transform: rotate(-6deg);
+  }
+
+  .ribbon-tail.right {
+    margin-left: -14px;
+    clip-path: polygon(0 0, 100% 0, 76% 50%, 100% 100%, 0 100%);
+    transform: rotate(6deg);
+  }
+
+  .big-spin-btn {
+    position: relative;
+    z-index: 3;
+    min-width: clamp(180px, 20vw, 240px);
+    padding: clamp(10px, 1.35vh, 14px) clamp(32px, 3.6vw, 48px);
+    border-radius: 999px;
+    border: 3.5px solid #ffd166;
+    background: linear-gradient(180deg, #ef473a 0%, #c92a37 52%, #9b1622 100%);
+    color: #fff6e3;
+    font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow:
+      0 6px 0 #6e1018,
+      0 12px 24px rgba(0, 0, 0, 0.55),
+      inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .big-spin-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #6e1018, 0 6px 14px rgba(0, 0, 0, 0.55);
+  }
+
+  .big-spin-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .pedestal-base {
+    width: clamp(230px, 26vw, 310px);
+    height: clamp(26px, 3.5vh, 36px);
+    margin-top: -8px;
+    background: linear-gradient(180deg, #7d4827 0%, #522d16 100%);
+    border: 2.5px solid #d9a441;
+    border-radius: 8px 8px 14px 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Right Panel: Wooden-Framed Parchment Winners Wall (Exact match to preview) */
+  .winners-board-frame {
+    background: linear-gradient(180deg, #874f2c 0%, #5c3319 100%);
+    padding: clamp(10px, 1.3vw, 15px);
+    border-radius: 26px;
+    border: 3px solid #d9a441;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 232, 180, 0.28);
+    display: flex;
+    flex-direction: column;
+    max-height: 78vh;
+  }
+
+  .winners-board-inner {
+    background: linear-gradient(180deg, #fff9ec 0%, #f8ebd0 100%);
+    border: 2.5px solid #d49b38;
+    border-radius: 18px;
+    padding: clamp(14px, 2vh, 22px) clamp(14px, 1.6vw, 20px);
+    color: var(--text-brown);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+    box-shadow: inset 0 2px 10px rgba(139, 87, 42, 0.14);
+  }
+
+  .wall-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: clamp(10px, 1.5vh, 16px);
+  }
+
+  .wall-title-row h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2vw, 1.75rem);
+    font-weight: 900;
+    color: #54280e;
+    letter-spacing: 0.3px;
+  }
+
+  .holly-svg {
+    width: clamp(24px, 2.2vw, 30px);
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  /* Current Prize Box */
+  .current-prize-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(180deg, #fff4d6 0%, #fae3ab 100%);
+    border: 2px solid #d49b38;
+    border-radius: 16px;
+    padding: clamp(10px, 1.4vh, 14px) 16px;
+    margin-bottom: clamp(12px, 1.6vh, 18px);
+    box-shadow: 0 4px 10px rgba(130, 78, 28, 0.15);
+  }
+
+  .current-prize-box.grand-mode {
+    background: linear-gradient(180deg, #ffe999 0%, #ffd166 100%);
+    border-color: #b87a1e;
+    box-shadow: 0 0 18px rgba(255, 209, 102, 0.65);
+  }
+
+  .current-prize-icon {
+    width: clamp(40px, 3.8vw, 50px);
+    height: clamp(40px, 3.8vw, 50px);
+    flex-shrink: 0;
+  }
+
+  .current-prize-text {
+    min-width: 0;
+  }
+
+  .prize-label {
+    font-size: clamp(0.85rem, 1.05vw, 0.98rem);
+    font-weight: 800;
+    color: #7c441c;
+    line-height: 1.2;
+  }
+
+  .prize-name {
+    font-size: clamp(1.05rem, 1.35vw, 1.28rem);
+    font-weight: 900;
+    color: #3f1f0a;
+    line-height: 1.25;
+  }
+
+  /* Winners List */
+  .winners-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-right: 4px;
+    min-height: 180px;
+  }
+
+  .winners-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  .winners-list::-webkit-scrollbar-thumb {
+    background: rgba(184, 122, 30, 0.35);
+    border-radius: 999px;
+  }
+
+  .empty-wall {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #8c6239;
+    font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+    font-weight: 700;
+    padding: 20px;
+    border: 2px dashed rgba(184, 122, 30, 0.32);
+    border-radius: 14px;
+  }
+
+  .winner-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fffdf8;
+    border: 1.5px solid #ead8b3;
+    border-radius: 12px;
+    padding: 9px 14px;
+    box-shadow: 0 2px 6px rgba(90, 50, 15, 0.08);
+    animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .winner-row.grand {
+    background: linear-gradient(90deg, #fff9e6 0%, #ffefb8 100%);
+    border-color: #d9a441;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .winner-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gift-mini-svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .winner-num {
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    font-weight: 900;
+    color: #3f1f0a;
+  }
+
+  .winner-claimed {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: clamp(0.82rem, 1vw, 0.94rem);
+    font-weight: 800;
+    color: #a63429;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 24, 0.78);
+    backdrop-filter: blur(6px);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  /* Winner Celebration Card */
+  .celebrate-card {
+    position: relative;
+    width: min(92vw, 500px);
+    background: linear-gradient(165deg, #fffdf8 0%, #fdecc8 100%);
+    color: var(--text-brown);
+    border: 4px solid var(--gold-warm);
+    border-radius: 28px;
+    padding: clamp(24px, 4vh, 34px) clamp(20px, 3vw, 30px) 24px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 209, 102, 0.35);
+    animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .celebrate-card.grand {
+    background: linear-gradient(165deg, #fffbeb 0%, #ffd166 100%);
+    border-color: #fff8eb;
+    box-shadow: 0 0 60px rgba(255, 209, 102, 0.8);
+  }
+
+  @keyframes modalPop {
+    0% { opacity: 0; transform: scale(0.84); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .celebrate-tag {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: var(--crimson);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .celebrate-card.grand .celebrate-tag {
+    background: #8a3806;
+    color: #ffd166;
+  }
+
+  .celebrate-number {
+    font-size: clamp(2.8rem, 6vw, 4.3rem);
+    font-weight: 900;
+    color: var(--crimson);
+    line-height: 1.05;
+    margin: 6px 0 12px;
+  }
+
+  .celebrate-card.grand .celebrate-number {
+    color: #6b2504;
+  }
+
+  .celebrate-prize-box {
+    background: rgba(255, 255, 255, 0.78);
+    border: 2px dashed var(--gold-warm);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+  }
+
+  .celebrate-prize-sub {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #8c5523;
+    margin-bottom: 4px;
+  }
+
+  .celebrate-prize-main {
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 900;
+    color: var(--text-brown);
+  }
+
+  .celebrate-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .absent-btn {
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(107, 68, 35, 0.35);
+    background: rgba(255, 255, 255, 0.65);
+    color: #6b4423;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .next-btn {
+    flex: 1;
+    padding: 14px 26px;
+    border-radius: 18px;
+    border: none;
+    background: linear-gradient(180deg, #1e7e4f 0%, #155c39 100%);
+    color: #fff;
+    font-size: 1.18rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #0d3c24;
+  }
+
+  .next-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #0d3c24;
+  }
+
+  /* Secret Teacher Setup Modal */
+  .setup-card {
+    width: min(94vw, 620px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffdf8;
+    color: var(--text-brown);
+    border: 3px solid var(--gold-warm);
+    border-radius: 24px;
+    padding: 24px 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .setup-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    color: #7c2d12;
+  }
+
+  .setup-desc {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    color: #6b4423;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #43271a;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e2cfa9;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    background: #fff;
+    color: #2b1d12;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+    line-height: 1.4;
+  }
+
+  .setup-hint {
+    font-size: 0.8rem;
+    color: #7c5836;
+  }
+
+  .setup-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .setup-footer-right {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-secondary {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 2px solid #d6be93;
+    background: #fff;
+    color: #43271a;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    padding: 10px 22px;
+    border-radius: 12px;
+    border: none;
+    background: var(--crimson);
+    color: #fff;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* Responsive Tablet / iPad Portrait */
+  @media (max-width: 920px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+      padding-top: 14px;
+      gap: 16px;
+    }
+    .wheel-wrapper {
+      width: min(74vw, 430px);
+    }
+    .winners-board-frame {
+      max-height: 36vh;
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snowCanvas"></canvas>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Decorative Fairy Lights & Ornaments under Header -->
+<div class="garland-layer">
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Left & Right Scalloped String Wires -->
+    <path d="M-10,4 Q180,75 430,8 Q610,55 720,10 Q830,55 1010,8 Q1260,75 1450,4" fill="none" stroke="#8c6239" stroke-width="2.5" opacity="0.7"/>
+    <!-- Left Hanging Holly & Baubles -->
+    <g transform="translate(55, 16)">
+      <line x1="0" y1="0" x2="0" y2="54" stroke="#d9a441" stroke-width="1.5"/>
+      <circle cx="0" cy="64" r="11" fill="#e6b450"/>
+      <circle cx="-3" cy="60" r="3" fill="#fff3c4" opacity="0.7"/>
+    </g>
+    <g transform="translate(105, 28)">
+      <line x1="0" y1="0" x2="0" y2="66" stroke="#d9a441" stroke-width="1.5"/>
+      <circle cx="0" cy="78" r="14" fill="#d9a441"/>
+      <circle cx="-4" cy="73" r="4" fill="#fff3c4" opacity="0.75"/>
+    </g>
+    <!-- Right Hanging Holly & Baubles -->
+    <g transform="translate(1320, 26)">
+      <line x1="0" y1="0" x2="0" y2="66" stroke="#d9a441" stroke-width="1.5"/>
+      <circle cx="0" cy="78" r="14" fill="#d9a441"/>
+      <circle cx="-4" cy="73" r="4" fill="#fff3c4" opacity="0.75"/>
+    </g>
+    <g transform="translate(1375, 16)">
+      <line x1="0" y1="0" x2="0" y2="54" stroke="#d9a441" stroke-width="1.5"/>
+      <circle cx="0" cy="64" r="11" fill="#e6b450"/>
+      <circle cx="-3" cy="60" r="3" fill="#fff3c4" opacity="0.7"/>
+    </g>
+    <!-- Warm Golden Fairy Bulbs -->
+    <g fill="#ffe082">
+      <circle class="g-bulb" cx="60" cy="24" r="5"/><circle class="g-bulb-2" cx="120" cy="36" r="5"/>
+      <circle class="g-bulb" cx="180" cy="40" r="5"/><circle class="g-bulb-2" cx="245" cy="37" r="5"/>
+      <circle class="g-bulb" cx="310" cy="29" r="5"/><circle class="g-bulb-2" cx="375" cy="18" r="5"/>
+      <circle class="g-bulb" cx="465" cy="18" r="5"/><circle class="g-bulb-2" cx="535" cy="29" r="5"/>
+      <circle class="g-bulb" cx="605" cy="33" r="5"/><circle class="g-bulb-2" cx="675" cy="23" r="5"/>
+      <circle class="g-bulb" cx="765" cy="23" r="5"/><circle class="g-bulb-2" cx="835" cy="33" r="5"/>
+      <circle class="g-bulb" cx="905" cy="29" r="5"/><circle class="g-bulb-2" cx="975" cy="18" r="5"/>
+      <circle class="g-bulb" cx="1065" cy="18" r="5"/><circle class="g-bulb-2" cx="1130" cy="29" r="5"/>
+      <circle class="g-bulb" cx="1195" cy="37" r="5"/><circle class="g-bulb-2" cx="1260" cy="40" r="5"/>
+      <circle class="g-bulb" cx="1320" cy="36" r="5"/><circle class="g-bulb-2" cx="1380" cy="24" r="5"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Night Market Horizon (Snowy Pines & Market Stalls) -->
+<div class="market-bg">
+  <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Distant Snowy Hills -->
+    <path d="M0,185 Q240,145 520,175 T1040,165 T1440,180 L1440,220 L0,220 Z" fill="#0d2345"/>
+    <!-- Left Snowy Pine Trees -->
+    <g fill="#16423c">
+      <polygon points="45,190 85,75 125,190"/>
+      <polygon points="10,205 42,110 74,205"/>
+      <polygon points="115,200 148,105 180,200"/>
+    </g>
+    <g fill="#e6f2ff" opacity="0.88">
+      <polygon points="85,75 68,120 102,120"/>
+      <polygon points="42,110 29,145 55,145"/>
+    </g>
+    <!-- Right Snowy Pine Trees -->
+    <g fill="#16423c">
+      <polygon points="860,195 900,85 940,195"/>
+      <polygon points="1310,200 1355,70 1400,200"/>
+      <polygon points="1370,210 1410,115 1450,210"/>
+    </g>
+    <g fill="#e6f2ff" opacity="0.88">
+      <polygon points="900,85 883,128 917,128"/>
+      <polygon points="1355,70 1336,118 1374,118"/>
+    </g>
+    <!-- Left Market Stall -->
+    <g transform="translate(20, 145)">
+      <rect x="10" y="26" width="120" height="50" fill="#4e2c17"/>
+      <rect x="28" y="34" width="84" height="28" fill="#ffb74d" opacity="0.35"/>
+      <polygon points="0,28 70,0 140,28" fill="#b82934"/>
+      <polygon points="24,28 70,0 95,28" fill="#f7ebd2" opacity="0.85"/>
+    </g>
+    <!-- Center-Right Market Stall -->
+    <g transform="translate(690, 152)">
+      <rect x="10" y="24" width="110" height="46" fill="#4e2c17"/>
+      <rect x="25" y="32" width="80" height="26" fill="#ffb74d" opacity="0.32"/>
+      <polygon points="0,26 65,0 130,26" fill="#b82934"/>
+      <polygon points="25,26 65,0 88,26" fill="#f7ebd2" opacity="0.85"/>
+    </g>
+    <g transform="translate(815, 144)">
+      <rect x="10" y="28" width="125" height="50" fill="#5c341b"/>
+      <rect x="28" y="36" width="90" height="30" fill="#ffb74d" opacity="0.35"/>
+      <polygon points="0,30 72,0 145,30" fill="#b82934"/>
+      <polygon points="28,30 72,0 98,30" fill="#f7ebd2" opacity="0.85"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Top Wooden Header Bar (Exact 4 Circular Buttons) -->
+<header class="top-bar">
+  <div class="brand-title">
+    <span class="santa-hat-wrap">
+      <svg class="santa-hat-svg" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 29 C12 10, 26 4, 38 14 L34 29 Z" fill="#d62828"/>
+        <rect x="5" y="26" width="32" height="9" rx="4.5" fill="#fff8eb"/>
+        <circle cx="40" cy="15" r="5" fill="#fff8eb"/>
+      </svg>
+      <h1>Christmas Lucky Draw</h1>
+    </span>
+  </div>
+
+  <div class="controls">
+    <!-- 1. Music Toggle -->
+    <button class="circle-btn active" id="musicBtn" title="Music & Sound On/Off" aria-label="Music Toggle">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+    </button>
+    <!-- 2. Speed Toggle (Normal / Fast) -->
+    <button class="circle-btn" id="speedBtn" title="Toggle Spin Speed (Normal / Fast)" aria-label="Speed Toggle">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+    </button>
+    <!-- 3. Fullscreen Toggle -->
+    <button class="circle-btn" id="fsBtn" title="Fullscreen" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+        <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+      </svg>
+    </button>
+    <!-- 4. Secret Christmas Tree (Triple-click or press S for Teacher Setup) -->
+    <button class="circle-btn" id="secretTreeBtn" aria-label="Christmas Tree">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L6.5 9.5h3.2L5 15.5h4.2L4.5 20h15l-4.7-4.5H19l-4.7-6h3.2L12 2z"/>
+        <rect x="10.5" y="20" width="3" height="2.5" rx="0.6"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- Main Stage -->
+<main class="app-shell">
+  <!-- Left-Center Wheel & Pedestal -->
+  <section class="wheel-stage">
+    <div class="grand-banner" id="grandBanner">✨ GRAND PRIZE TIME! ✨</div>
+
+    <div class="wheel-wrapper">
+      <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 60 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 68L8 16C5 9 10 3 18 3H42C50 3 55 9 52 16L30 68Z" fill="#ffd166" stroke="#fff8eb" stroke-width="4"/>
+        <path d="M30 56L16 14H44L30 56Z" fill="#e6a83a"/>
+      </svg>
+      <canvas id="wheelCanvas" width="760" height="760"></canvas>
+    </div>
+
+    <div class="pedestal-wrap">
+      <div class="spin-ribbon-row">
+        <div class="ribbon-tail left"></div>
+        <button class="big-spin-btn" id="bigSpinBtn">SPIN!</button>
+        <div class="ribbon-tail right"></div>
+      </div>
+      <div class="pedestal-base"></div>
+    </div>
+  </section>
+
+  <!-- Right Wooden-Framed Parchment Winners Wall -->
+  <aside class="winners-board-frame">
+    <div class="winners-board-inner">
+      <div class="wall-title-row">
+        <svg class="holly-svg" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 14 C10 4, 2 8, 4 16 C8 16, 12 20, 18 14Z" fill="#1f6f43"/>
+          <path d="M18 14 C26 4, 34 8, 32 16 C28 16, 24 20, 18 14Z" fill="#278752"/>
+          <circle cx="15" cy="15" r="3.2" fill="#c92a37"/><circle cx="21" cy="15" r="3.2" fill="#c92a37"/><circle cx="18" cy="11" r="3.2" fill="#e03131"/>
+        </svg>
+        <h2>Winners Wall</h2>
+        <svg class="holly-svg" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 14 C10 4, 2 8, 4 16 C8 16, 12 20, 18 14Z" fill="#1f6f43"/>
+          <path d="M18 14 C26 4, 34 8, 32 16 C28 16, 24 20, 18 14Z" fill="#278752"/>
+          <circle cx="15" cy="15" r="3.2" fill="#c92a37"/><circle cx="21" cy="15" r="3.2" fill="#c92a37"/><circle cx="18" cy="11" r="3.2" fill="#e03131"/>
+        </svg>
+      </div>
+
+      <div class="winners-list" id="winnersList">
+        <div class="empty-wall">
+          ✨ Ready for the Christmas Draw!<br>Press <strong>SPIN!</strong> to pick our first lucky student.
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- Winner Celebration Modal -->
+<div class="modal-overlay" id="celebrateModal">
+  <div class="celebrate-card" id="celebrateCard">
+    <div class="celebrate-tag" id="celebrateTag">🎉 LUCKY WINNER!</div>
+    <div class="celebrate-number" id="celebrateNumber">#7</div>
+    <div class="celebrate-prize-box">
+      <div class="celebrate-prize-main" id="celebratePrizeMain">Go pick your Christmas gift! 🎁</div>
+    </div>
+    <div class="celebrate-actions">
+      <button class="absent-btn" id="absentBtn" title="Student is absent — skip without using this prize">Absent (Skip)</button>
+      <button class="next-btn" id="nextDrawBtn">Next Draw →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Secret Teacher Setup Modal -->
+<div class="modal-overlay" id="setupModal">
+  <div class="setup-card">
+    <h3>🎅 老師課前秘密設定 (Teacher Setup)</h3>
+    <p class="setup-desc">此設定會自動儲存在瀏覽器中，學生畫面完全看不見。連點右上角 🎄 3 下或按鍵盤 <b>S</b> 即可開啟。</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="totalInput">全班總人數 (1–N)</label>
+        <input type="number" id="totalInput" min="2" max="60" value="25">
+        <span class="setup-hint">預設 1–25 號，可依實際班級調整</span>
+      </div>
+      <div class="form-group">
+        <label for="absentInput">今日缺席號碼 (選填)</label>
+        <input type="text" id="absentInput" placeholder="例：4, 12">
+        <span class="setup-hint">用逗號分隔，缺席同學不會出現在輪盤上</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="vipInput">🌟 表現優異名單（保留到最後「Grand Prize Time!」才抽出）</label>
+      <input type="text" id="vipInput" placeholder="例：1,2,5,10">
+      <span class="setup-hint">請輸入學號並以逗號分隔（支援中英文逗號或空格），課室現場讓學生直接選禮物</span>
+    </div>
+
+    <div class="setup-footer">
+      <button class="btn-secondary" id="resetDrawBtn" style="color:#b91c1c;border-color:#fca5a5;">↺ 重設抽獎進度</button>
+      <div class="setup-footer-right">
+        <button class="btn-secondary" id="closeSetupBtn">取消</button>
+        <button class="btn-primary" id="saveSetupBtn">儲存並重設輪盤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'christmas_lucky_draw_v1';
+  const PROGRESS_KEY = 'christmas_lucky_draw_progress_v1';
+
+  let config = {
+    totalStudents: 25,
+    absentNumbers: [],
+    vipNumbers: []
+  };
+
+  let state = {
+    activeNumbers: [],
+    winners: [],
+    isSpinning: false,
+    fastMode: false,
+    musicOn: true,
+    rotation: 0,
+    pendingWinner: null,
+    lastSliceIndex: -1
+  };
+
+  const wheelCanvas = document.getElementById('wheelCanvas');
+  const ctx = wheelCanvas.getContext('2d');
+  const wheelPointer = document.getElementById('wheelPointer');
+  const bigSpinBtn = document.getElementById('bigSpinBtn');
+  const grandBanner = document.getElementById('grandBanner');
+  const winnersList = document.getElementById('winnersList');
+
+  const musicBtn = document.getElementById('musicBtn');
+  const speedBtn = document.getElementById('speedBtn');
+  const fsBtn = document.getElementById('fsBtn');
+  const secretTreeBtn = document.getElementById('secretTreeBtn');
+
+  const celebrateModal = document.getElementById('celebrateModal');
+  const celebrateCard = document.getElementById('celebrateCard');
+  const celebrateTag = document.getElementById('celebrateTag');
+  const celebrateNumber = document.getElementById('celebrateNumber');
+  const celebratePrizeMain = document.getElementById('celebratePrizeMain');
+  const absentBtn = document.getElementById('absentBtn');
+  const nextDrawBtn = document.getElementById('nextDrawBtn');
+
+  const setupModal = document.getElementById('setupModal');
+  const totalInput = document.getElementById('totalInput');
+  const absentInput = document.getElementById('absentInput');
+  const vipInput = document.getElementById('vipInput');
+  const resetDrawBtn = document.getElementById('resetDrawBtn');
+  const closeSetupBtn = document.getElementById('closeSetupBtn');
+  const saveSetupBtn = document.getElementById('saveSetupBtn');
+
+  // ---------------- Web Audio API (Offline Christmas Music & SFX) ----------------
+  let audioCtx = null;
+  let bgmTimer = null;
+  let bgmNoteIndex = 0;
+
+  const MELODY = [
+    [659.25, 1], [659.25, 1], [659.25, 2],
+    [659.25, 1], [659.25, 1], [659.25, 2],
+    [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 4],
+    [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+    [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+    [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 2], [783.99, 2]
+  ];
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playMusicBoxNote(freq, durationSec) {
+    if (!state.musicOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec * 0.95);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + durationSec);
+  }
+
+  function startBGM() {
+    if (bgmTimer || !state.musicOn) return;
+    ensureAudio();
+    const step = () => {
+      if (!state.musicOn) {
+        bgmTimer = null;
+        return;
+      }
+      const [freq, beats] = MELODY[bgmNoteIndex % MELODY.length];
+      const tempo = isGrandPrizeTime() ? 0.25 : 0.30;
+      const dur = beats * tempo;
+      playMusicBoxNote(freq, dur);
+      bgmNoteIndex++;
+      bgmTimer = setTimeout(step, dur * 1000);
+    };
+    step();
+  }
+
+  function stopBGM() {
+    if (bgmTimer) {
+      clearTimeout(bgmTimer);
+      bgmTimer = null;
+    }
+  }
+
+  function playTick() {
+    if (!state.musicOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(780, now);
+    osc.frequency.exponentialRampToValueAtTime(320, now + 0.035);
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.045);
+  }
+
+  function playFanfare(isGrand) {
+    if (!state.musicOn || !audioCtx) return;
+    const notes = isGrand
+      ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
+      : [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, idx) => {
+      const now = audioCtx.currentTime + idx * 0.09;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = isGrand ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.5);
+    });
+  }
+
+  // ---------------- Config & Persistence ----------------
+  function parseNumberList(str, maxVal) {
+    if (!str) return [];
+    const tokens = str.replace(/，/g, ',').split(/[\s,]+/).filter(Boolean);
+    const set = new Set();
+    for (const t of tokens) {
+      const n = parseInt(t, 10);
+      if (!Number.isNaN(n) && n >= 1 && n <= maxVal) {
+        set.add(n);
+      }
+    }
+    return Array.from(set).sort((a, b) => a - b);
+  }
+
+  function loadConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.totalStudents) config.totalStudents = Math.min(60, Math.max(2, parsed.totalStudents));
+        if (Array.isArray(parsed.absentNumbers)) config.absentNumbers = parsed.absentNumbers;
+        if (Array.isArray(parsed.vipNumbers)) config.vipNumbers = parsed.vipNumbers;
+      }
+    } catch (_) {}
+  }
+
+  function saveConfig() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    } catch (_) {}
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        activeNumbers: state.activeNumbers,
+        winners: state.winners
+      }));
+    } catch (_) {}
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.activeNumbers) && Array.isArray(parsed.winners)) {
+        state.activeNumbers = parsed.activeNumbers;
+        state.winners = parsed.winners;
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function clearProgress() {
+    try {
+      localStorage.removeItem(PROGRESS_KEY);
+    } catch (_) {}
+  }
+
+  function initDraw(restore = false) {
+    if (restore && loadProgress()) {
+      state.pendingWinner = null;
+      state.isSpinning = false;
+      state.rotation = 0;
+      updateUI();
+      drawWheel();
+      return;
+    }
+    clearProgress();
+    const absentSet = new Set(config.absentNumbers);
+    state.activeNumbers = [];
+    for (let i = 1; i <= config.totalStudents; i++) {
+      if (!absentSet.has(i)) state.activeNumbers.push(i);
+    }
+    state.winners = [];
+    state.pendingWinner = null;
+    state.isSpinning = false;
+    state.rotation = 0;
+    updateUI();
+    drawWheel();
+  }
+
+  // ---------------- Secret Group & Prize Logic ----------------
+  function getPools() {
+    const vipSet = new Set(config.vipNumbers);
+    const vipPool = state.activeNumbers.filter(n => vipSet.has(n));
+    const regularPool = state.activeNumbers.filter(n => !vipSet.has(n));
+    return { vipPool, regularPool };
+  }
+
+  function isGrandPrizeTime() {
+    if (state.activeNumbers.length === 0) return false;
+    const { vipPool, regularPool } = getPools();
+    if (vipPool.length > 0 && regularPool.length === 0) return true;
+    if (config.vipNumbers.length === 0 && state.activeNumbers.length <= 3) {
+      return true;
+    }
+    return false;
+  }
+
+  function pickTargetNumber() {
+    const { vipPool, regularPool } = getPools();
+    let pool = state.activeNumbers;
+    if (regularPool.length > 0) {
+      pool = regularPool;
+    } else if (vipPool.length > 0) {
+      pool = vipPool;
+    }
+    const idx = Math.floor(Math.random() * pool.length);
+    return pool[idx];
+  }
+
+  // ---------------- Wheel Rendering (Exact Marquee Rim & Golden Snowflake Hub) ----------------
+  const SLICE_COLORS = [
+    '#c92a37', // Crimson Red
+    '#1f6f43', // Pine Green
+    '#e4bc61'  // Warm Gold
+  ];
+
+  function drawWheel() {
+    const size = wheelCanvas.width;
+    const cx = size / 2;
+    const cy = size / 2;
+    const outerRadius = size / 2 - 8;
+    const rimWidth = 28;
+    const wheelRadius = outerRadius - rimWidth;
+    ctx.clearRect(0, 0, size, size);
+
+    // Outer Crimson & Gold Marquee Frame
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerRadius, 0, Math.PI * 2);
+    ctx.fillStyle = '#a81c28';
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#e6b450';
+    ctx.stroke();
+
+    // Inner gold ring border
+    ctx.beginPath();
+    ctx.arc(cx, cy, wheelRadius + 3, 0, Math.PI * 2);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#ffd166';
+    ctx.stroke();
+    ctx.restore();
+
+    const n = state.activeNumbers.length;
+    if (n === 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, wheelRadius, 0, Math.PI * 2);
+      ctx.fillStyle = '#1f6f43';
+      ctx.fill();
+      ctx.fillStyle = '#fff6e3';
+      ctx.font = '900 42px Nunito, Arial Rounded MT Bold, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('All Drawn!', cx, cy - 18);
+      ctx.font = '800 24px Nunito, sans-serif';
+      ctx.fillStyle = '#ffd166';
+      ctx.fillText('Merry Christmas!', cx, cy + 26);
+      ctx.restore();
+    } else {
+      const sliceAngle = (Math.PI * 2) / n;
+      for (let i = 0; i < n; i++) {
+        const start = state.rotation + i * sliceAngle;
+        const end = start + sliceAngle;
+        const mid = start + sliceAngle / 2;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, wheelRadius, start, end);
+        ctx.closePath();
+
+        // 3-color alternating pattern avoiding adjacent duplicates
+        let color = SLICE_COLORS[i % 3];
+        if (i === n - 1 && color === SLICE_COLORS[0]) {
+          color = SLICE_COLORS[1];
+        }
+        ctx.fillStyle = color;
+        ctx.fill();
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#e6b450';
+        ctx.stroke();
+
+        // Upright rounded number label with dark-brown outline (matching preview)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(mid + Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const fontSize = n > 20 ? 31 : n > 12 ? 38 : n > 6 ? 46 : 56;
+        ctx.font = `900 ${fontSize}px 'Fredoka', 'Arial Rounded MT Bold', 'Nunito', sans-serif`;
+        ctx.lineJoin = 'round';
+        ctx.miterLimit = 2;
+        ctx.lineWidth = Math.max(5, Math.round(fontSize * 0.18));
+        ctx.strokeStyle = '#4b230d';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetY = 2;
+        ctx.strokeText(String(state.activeNumbers[i]), 0, -(wheelRadius - 38));
+
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#fff3d1';
+        ctx.fillText(String(state.activeNumbers[i]), 0, -(wheelRadius - 38));
+        ctx.restore();
+      }
+    }
+
+    // Glowing Marquee Lights around the Red Rim
+    const bulbCount = 24;
+    for (let b = 0; b < bulbCount; b++) {
+      const a = (b / bulbCount) * Math.PI * 2;
+      const bx = cx + Math.cos(a) * (outerRadius - rimWidth / 2);
+      const by = cy + Math.sin(a) * (outerRadius - rimWidth / 2);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(bx, by, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff5cc';
+      ctx.shadowColor = '#ffd166';
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Center Golden Snowflake Medallion Hub
+    const hubR = 54;
+    const grad = ctx.createRadialGradient(cx - 12, cy - 12, 8, cx, cy, hubR);
+    grad.addColorStop(0, '#fff2b2');
+    grad.addColorStop(0.55, '#e6b450');
+    grad.addColorStop(1, '#b87a1e');
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, hubR, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 14;
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#fff6e3';
+    ctx.stroke();
+
+    // Embossed Snowflake inside Hub
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = '#7c4814';
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 6; k++) {
+      ctx.save();
+      ctx.rotate((k * Math.PI) / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -28);
+      ctx.moveTo(0, -16);
+      ctx.lineTo(-7, -22);
+      ctx.moveTo(0, -16);
+      ctx.lineTo(7, -22);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function getSliceAtPointer(rotation) {
+    const n = state.activeNumbers.length;
+    if (n === 0) return -1;
+    const sliceAngle = (Math.PI * 2) / n;
+    let rel = (-Math.PI / 2 - rotation) % (Math.PI * 2);
+    if (rel < 0) rel += Math.PI * 2;
+    return Math.floor(rel / sliceAngle) % n;
+  }
+
+  // ---------------- Spin Logic ----------------
+  function spinWheel() {
+    if (state.isSpinning || state.activeNumbers.length === 0) return;
+    ensureAudio();
+    if (state.musicOn && !bgmTimer) startBGM();
+
+    state.isSpinning = true;
+    updateButtonsState();
+
+    const targetNum = pickTargetNumber();
+    const n = state.activeNumbers.length;
+    const targetIndex = state.activeNumbers.indexOf(targetNum);
+    const sliceAngle = (Math.PI * 2) / n;
+
+    const jitter = (Math.random() - 0.5) * sliceAngle * 0.58;
+    const desiredCenter = -Math.PI / 2 + jitter;
+    let targetMod = (desiredCenter - (targetIndex + 0.5) * sliceAngle) % (Math.PI * 2);
+    if (targetMod < 0) targetMod += Math.PI * 2;
+
+    let currentMod = state.rotation % (Math.PI * 2);
+    if (currentMod < 0) currentMod += Math.PI * 2;
+
+    let delta = targetMod - currentMod;
+    if (delta <= 0) delta += Math.PI * 2;
+
+    const extraSpins = state.fastMode ? 3 : 7;
+    const totalDelta = extraSpins * Math.PI * 2 + delta;
+    const startRotation = state.rotation;
+    const duration = state.fastMode ? 1750 : 4100;
+    const startTime = performance.now();
+
+    function animate(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const ease = 1 - Math.pow(1 - t, 4);
+      state.rotation = startRotation + totalDelta * ease;
+      drawWheel();
+
+      const sliceIdx = getSliceAtPointer(state.rotation);
+      if (sliceIdx !== state.lastSliceIndex) {
+        state.lastSliceIndex = sliceIdx;
+        playTick();
+        wheelPointer.classList.add('tick');
+        setTimeout(() => wheelPointer.classList.remove('tick'), 65);
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        state.isSpinning = false;
+        state.pendingWinner = { num: targetNum, isGrand: isGrandPrizeTime() };
+        showCelebration(state.pendingWinner);
+      }
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  // ---------------- Celebration & Confetti ----------------
+  function showCelebration(winner) {
+    playFanfare(winner.isGrand);
+    launchConfetti(winner.isGrand);
+
+    celebrateCard.classList.toggle('grand', winner.isGrand);
+    celebrateTag.textContent = winner.isGrand ? '✨ GRAND PRIZE WINNER! ✨' : '🎉 LUCKY WINNER!';
+    celebrateNumber.textContent = `#${winner.num}`;
+    celebratePrizeMain.textContent = winner.isGrand ? 'Go pick a Grand Prize! 🏆' : 'Go pick your Christmas gift! 🎁';
+    celebrateModal.classList.add('open');
+  }
+
+  function confirmWinner() {
+    if (!state.pendingWinner) return;
+    const w = state.pendingWinner;
+    state.activeNumbers = state.activeNumbers.filter(n => n !== w.num);
+    state.winners.unshift(w);
+    state.pendingWinner = null;
+    celebrateModal.classList.remove('open');
+    saveProgress();
+    updateUI();
+    drawWheel();
+  }
+
+  function markAbsent() {
+    if (!state.pendingWinner) return;
+    const w = state.pendingWinner;
+    state.activeNumbers = state.activeNumbers.filter(n => n !== w.num);
+    state.pendingWinner = null;
+    celebrateModal.classList.remove('open');
+    saveProgress();
+    updateUI();
+    drawWheel();
+  }
+
+  // ---------------- UI Updates ----------------
+  function giftSvg(colorScheme) {
+    const schemes = [
+      { box: '#d62828', lid: '#e63946', ribbon: '#ffd166' },
+      { box: '#1f6f43', lid: '#278752', ribbon: '#ffd166' },
+      { box: '#d9a441', lid: '#e6b450', ribbon: '#c92a37' },
+      { box: '#2b6cb0', lid: '#3182ce', ribbon: '#ffd166' }
+    ];
+    const s = schemes[colorScheme % schemes.length];
+    return `<svg class="gift-mini-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="12" width="24" height="16" rx="2.5" fill="${s.box}"/>
+      <rect x="3" y="8" width="26" height="5" rx="2" fill="${s.lid}"/>
+      <rect x="13.5" y="8" width="5" height="20" fill="${s.ribbon}"/>
+      <path d="M16 8 C12 3, 7 4, 10 8Z" fill="${s.ribbon}"/>
+      <path d="M16 8 C20 3, 25 4, 22 8Z" fill="${s.ribbon}"/>
+    </svg>`;
+  }
+
+  function updateButtonsState() {
+    const disabled = state.isSpinning || state.activeNumbers.length === 0;
+    bigSpinBtn.disabled = disabled;
+    bigSpinBtn.textContent = state.activeNumbers.length === 0 ? 'DONE!' : 'SPIN!';
+  }
+
+  function updateUI() {
+    const grand = isGrandPrizeTime();
+    grandBanner.classList.toggle('show', grand);
+
+    if (state.winners.length === 0) {
+      winnersList.innerHTML = `
+        <div class="empty-wall">
+          ✨ Ready for the Christmas Draw!<br>Press <strong>SPIN!</strong> to pick our first lucky student.
+        </div>`;
+    } else {
+      winnersList.innerHTML = state.winners.map((w, idx) => `
+        <div class="winner-row ${w.isGrand ? 'grand' : ''}">
+          <div class="winner-left">
+            ${giftSvg(idx)}
+            <span class="winner-num">#${w.num}</span>
+          </div>
+          <div class="winner-claimed">
+            ${w.isGrand ? '🏆 Grand Prize' : '🎁 Claimed'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    updateButtonsState();
+  }
+
+  // ---------------- Controls & Secret Modal ----------------
+  bigSpinBtn.addEventListener('click', spinWheel);
+  nextDrawBtn.addEventListener('click', confirmWinner);
+  absentBtn.addEventListener('click', markAbsent);
+
+  musicBtn.addEventListener('click', () => {
+    ensureAudio();
+    state.musicOn = !state.musicOn;
+    musicBtn.classList.toggle('active', state.musicOn);
+    musicBtn.classList.toggle('muted', !state.musicOn);
+    if (state.musicOn) startBGM();
+    else stopBGM();
+  });
+
+  speedBtn.addEventListener('click', () => {
+    state.fastMode = !state.fastMode;
+    speedBtn.classList.toggle('active', state.fastMode);
+  });
+
+  fsBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  // Secret Triple-Click on Christmas Tree or 'S' key
+  let treeClicks = 0;
+  let treeTimer = null;
+  secretTreeBtn.addEventListener('click', () => {
+    treeClicks++;
+    clearTimeout(treeTimer);
+    if (treeClicks >= 3) {
+      treeClicks = 0;
+      openSetupModal();
+    } else {
+      treeTimer = setTimeout(() => { treeClicks = 0; }, 900);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 's' || e.key === 'S') {
+      openSetupModal();
+    }
+  });
+
+  function openSetupModal() {
+    totalInput.value = config.totalStudents;
+    absentInput.value = config.absentNumbers.join(', ');
+    vipInput.value = config.vipNumbers.join(', ');
+    setupModal.classList.add('open');
+  }
+
+  closeSetupBtn.addEventListener('click', () => setupModal.classList.remove('open'));
+
+  resetDrawBtn.addEventListener('click', () => {
+    if (confirm('確定要重設目前的抽獎進度並重新開始嗎？')) {
+      setupModal.classList.remove('open');
+      initDraw(false);
+    }
+  });
+
+  saveSetupBtn.addEventListener('click', () => {
+    const total = Math.min(60, Math.max(2, parseInt(totalInput.value, 10) || 25));
+    config.totalStudents = total;
+    config.absentNumbers = parseNumberList(absentInput.value, total);
+    config.vipNumbers = parseNumberList(vipInput.value, total);
+
+    saveConfig();
+    setupModal.classList.remove('open');
+    initDraw(false);
+  });
+
+  // ---------------- Snowfall & Starlight Canvas ----------------
+  const snowCanvas = document.getElementById('snowCanvas');
+  const sCtx = snowCanvas.getContext('2d');
+  let flakes = [];
+
+  function resizeCanvases() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+
+  function initSnow() {
+    flakes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.6 + 1.2,
+      speedY: Math.random() * 0.75 + 0.3,
+      speedX: (Math.random() - 0.5) * 0.35,
+      alpha: Math.random() * 0.6 + 0.25
+    }));
+  }
+
+  function drawSnow() {
+    sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    const goldMode = isGrandPrizeTime();
+    for (const f of flakes) {
+      f.y += f.speedY;
+      f.x += f.speedX;
+      if (f.y > snowCanvas.height) {
+        f.y = -6;
+        f.x = Math.random() * snowCanvas.width;
+      }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+
+      sCtx.beginPath();
+      sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      sCtx.fillStyle = goldMode
+        ? `rgba(255, 214, 102, ${f.alpha})`
+        : `rgba(255, 250, 240, ${f.alpha})`;
+      sCtx.fill();
+    }
+    requestAnimationFrame(drawSnow);
+  }
+
+  // ---------------- Confetti Canvas ----------------
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cCtx = confettiCanvas.getContext('2d');
+  let confettiPieces = [];
+  let confettiActive = false;
+
+  function launchConfetti(isGrand) {
+    const colors = isGrand
+      ? ['#ffd166', '#fff8eb', '#f59e0b', '#fbbf24', '#ef4444']
+      : ['#ffd166', '#c92a37', '#1f6f43', '#fff8eb', '#6ee7b7'];
+    confettiPieces = Array.from({ length: isGrand ? 130 : 85 }, () => ({
+      x: window.innerWidth / 2 + (Math.random() - 0.5) * 160,
+      y: window.innerHeight / 2 - 40,
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 0.8) * 14 - 3,
+      size: Math.random() * 8 + 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.25,
+      life: 1
+    }));
+    if (!confettiActive) {
+      confettiActive = true;
+      animateConfetti();
+    }
+  }
+
+  function animateConfetti() {
+    cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confettiPieces = confettiPieces.filter(p => p.life > 0.02);
+    for (const p of confettiPieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.32;
+      p.rot += p.vRot;
+      p.life *= 0.985;
+
+      cCtx.save();
+      cCtx.translate(p.x, p.y);
+      cCtx.rotate(p.rot);
+      cCtx.globalAlpha = p.life;
+      cCtx.fillStyle = p.color;
+      cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      cCtx.restore();
+    }
+    if (confettiPieces.length > 0) {
+      requestAnimationFrame(animateConfetti);
+    } else {
+      confettiActive = false;
+    }
+  }
+
+  window.addEventListener('resize', resizeCanvases);
+  resizeCanvases();
+  initSnow();
+  drawSnow();
+  loadConfig();
+  initDraw(true);
+})();
+</script>
+</body>
+</html>
