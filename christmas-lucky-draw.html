@@ -66,7 +66,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: clamp(130px, 23vh, 230px);
+    height: clamp(150px, 26vh, 250px);
     pointer-events: none;
     z-index: 2;
     overflow: hidden;
@@ -901,51 +901,108 @@
   </svg>
 </div>
 
-<!-- Night Market Horizon (Snowy Pines & Market Stalls) -->
+<!-- Night Market Horizon (Cute Gingerbread Houses & Star-Topped Christmas Trees) -->
 <div class="market-bg">
-  <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 1440 250" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#132d57"/>
+        <stop offset="100%" stop-color="#0b1b36"/>
+      </linearGradient>
+      <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1b3c6e"/>
+        <stop offset="100%" stop-color="#0e2242"/>
+      </linearGradient>
+      <radialGradient id="winGlow" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#ffe599"/>
+        <stop offset="100%" stop-color="#f6b26b"/>
+      </radialGradient>
+
+      <!-- Cute Star-Topped Christmas Tree (matching Image 2) -->
+      <g id="christmasTree">
+        <!-- Trunk -->
+        <rect x="-8" y="88" width="16" height="24" rx="3" fill="#8c532b" stroke="#421d0b" stroke-width="2"/>
+        <!-- Organic Layered Pine Boughs -->
+        <path d="M0,-10 C-14,12 -32,20 -26,28 C-20,34 -14,28 -18,38 C-28,48 -44,54 -38,62 C-30,68 -18,58 -24,70 C-38,80 -54,84 -46,92 C-32,96 -18,86 -10,92 C0,96 10,92 20,92 C28,86 38,96 46,90 C54,82 36,78 24,68 C18,56 32,66 38,60 C44,52 26,46 18,36 C14,26 22,32 26,26 C32,18 14,10 0,-10 Z" fill="#1e7544" stroke="#124a2b" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Lighter green brush highlights -->
+        <path d="M-22,58 Q0,48 22,58 Q0,54 -22,58 Z" fill="#2c9459" opacity="0.75"/>
+        <path d="M-30,82 Q0,70 30,82 Q0,76 -30,82 Z" fill="#2c9459" opacity="0.75"/>
+        <path d="M-14,32 Q0,24 14,32 Q0,28 -14,32 Z" fill="#2c9459" opacity="0.75"/>
+        <!-- Golden Star Topper -->
+        <polygon points="0,-24 4,-14 14,-14 6,-8 9,2 0,-4 -9,2 -6,-8 -14,-14 -4,-14" fill="#ffd166" stroke="#d98a1e" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Golden Star Ornaments & Warm Dots -->
+        <polygon points="-8,20 -6,24 -2,24 -5,27 -4,31 -8,28 -12,31 -11,27 -14,24 -10,24" fill="#ffd166"/>
+        <polygon points="10,38 12,42 16,42 13,45 14,49 10,46 6,49 7,45 4,42 8,42" fill="#ffd166"/>
+        <polygon points="-16,56 -14,60 -10,60 -13,63 -12,67 -16,64 -20,67 -19,63 -22,60 -18,60" fill="#ffd166"/>
+        <polygon points="18,68 20,72 24,72 21,75 22,79 18,76 14,79 15,75 12,72 16,72" fill="#ffd166"/>
+        <circle cx="8" cy="22" r="2.6" fill="#ffe599"/>
+        <circle cx="-4" cy="44" r="2.8" fill="#ffe599"/>
+        <circle cx="2" cy="72" r="3" fill="#ffe599"/>
+        <circle cx="-26" cy="78" r="2.6" fill="#ffe599"/>
+      </g>
+
+      <!-- Cute Plump Gingerbread House (matching reference proportions ~1.2:1) -->
+      <g id="gingerbreadHouse">
+        <!-- Chimney -->
+        <rect x="110" y="10" width="26" height="40" rx="4" fill="#d98a41" stroke="#421d0b" stroke-width="3"/>
+        <rect x="106" y="6" width="34" height="9" rx="3" fill="#e69c53" stroke="#421d0b" stroke-width="2.5"/>
+        <!-- Main Plump Gingerbread House Body -->
+        <path d="M18,62 L85,18 L152,62 L148,132 L22,132 Z" fill="#d98a41" stroke="#421d0b" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Scalloped White Icing Roof -->
+        <path d="M4,68 C1,59 16,47 30,36 L85,4 L140,36 C154,47 169,59 166,68 C158,74 148,70 140,63 C132,70 120,65 112,56 C103,63 92,56 85,46 C78,56 67,63 58,56 C50,65 38,70 30,63 C22,70 12,74 4,68 Z" fill="#fffaf0" stroke="#421d0b" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Attic Arch Window -->
+        <path d="M72,58 C72,45 98,45 98,58 L98,66 L72,66 Z" fill="url(#winGlow)" stroke="#fffaf0" stroke-width="3.8"/>
+        <path d="M72,58 C72,45 98,45 98,58 L98,66 L72,66 Z" fill="none" stroke="#421d0b" stroke-width="1.8"/>
+        <!-- Left & Right Arched Windows -->
+        <path d="M32,96 C32,82 54,82 54,96 L54,111 L32,111 Z" fill="url(#winGlow)" stroke="#fffaf0" stroke-width="3.8"/>
+        <path d="M32,96 C32,82 54,82 54,96 L54,111 L32,111 Z" fill="none" stroke="#421d0b" stroke-width="1.8"/>
+        <line x1="43" y1="86" x2="43" y2="110" stroke="#421d0b" stroke-width="1.6"/>
+        <line x1="33" y1="98" x2="53" y2="98" stroke="#421d0b" stroke-width="1.6"/>
+
+        <path d="M116,96 C116,82 138,82 138,96 L138,111 L116,111 Z" fill="url(#winGlow)" stroke="#fffaf0" stroke-width="3.8"/>
+        <path d="M116,96 C116,82 138,82 138,96 L138,111 L116,111 Z" fill="none" stroke="#421d0b" stroke-width="1.8"/>
+        <line x1="127" y1="86" x2="127" y2="110" stroke="#421d0b" stroke-width="1.6"/>
+        <line x1="117" y1="98" x2="137" y2="98" stroke="#421d0b" stroke-width="1.6"/>
+
+        <!-- Wide Arched Door with Peppermint Wreath -->
+        <path d="M66,132 L66,100 C66,83 104,83 104,100 L104,132 Z" fill="#b86b2b" stroke="#fffaf0" stroke-width="4.2"/>
+        <path d="M66,132 L66,100 C66,83 104,83 104,100 L104,132 Z" fill="none" stroke="#421d0b" stroke-width="2"/>
+        <circle cx="85" cy="105" r="9.5" fill="#fffaf0" stroke="#c92a37" stroke-width="3.5" stroke-dasharray="4.5 3.5"/>
+        <circle cx="72" cy="116" r="2.3" fill="#421d0b"/>
+
+        <!-- Cute Icing Swirls & Tiny Red Hearts -->
+        <path d="M46,72 Q54,67 57,74" fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M124,72 Q116,67 113,74" fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="38" cy="68" r="2.8" fill="#d62828"/>
+        <circle cx="132" cy="68" r="2.8" fill="#d62828"/>
+        <circle cx="85" cy="34" r="2.6" fill="#d62828"/>
+
+        <!-- Fluffy Snow Drifts at Base -->
+        <path d="M12,132 C12,120 52,120 58,132 Z" fill="#fffaf0" stroke="#421d0b" stroke-width="2.2"/>
+        <path d="M112,132 C118,120 158,120 158,132 Z" fill="#fffaf0" stroke="#421d0b" stroke-width="2.2"/>
+      </g>
+    </defs>
+
     <!-- Distant Snowy Hills -->
-    <path d="M0,185 Q240,145 520,175 T1040,165 T1440,180 L1440,220 L0,220 Z" fill="#0d2345"/>
-    <!-- Left Snowy Pine Trees -->
-    <g fill="#16423c">
-      <polygon points="45,190 85,75 125,190"/>
-      <polygon points="10,205 42,110 74,205"/>
-      <polygon points="115,200 148,105 180,200"/>
-    </g>
-    <g fill="#e6f2ff" opacity="0.88">
-      <polygon points="85,75 68,120 102,120"/>
-      <polygon points="42,110 29,145 55,145"/>
-    </g>
-    <!-- Right Snowy Pine Trees -->
-    <g fill="#16423c">
-      <polygon points="860,195 900,85 940,195"/>
-      <polygon points="1310,200 1355,70 1400,200"/>
-      <polygon points="1370,210 1410,115 1450,210"/>
-    </g>
-    <g fill="#e6f2ff" opacity="0.88">
-      <polygon points="900,85 883,128 917,128"/>
-      <polygon points="1355,70 1336,118 1374,118"/>
-    </g>
-    <!-- Left Market Stall -->
-    <g transform="translate(20, 145)">
-      <rect x="10" y="26" width="120" height="50" fill="#4e2c17"/>
-      <rect x="28" y="34" width="84" height="28" fill="#ffb74d" opacity="0.35"/>
-      <polygon points="0,28 70,0 140,28" fill="#b82934"/>
-      <polygon points="24,28 70,0 95,28" fill="#f7ebd2" opacity="0.85"/>
-    </g>
-    <!-- Center-Right Market Stall -->
-    <g transform="translate(690, 152)">
-      <rect x="10" y="24" width="110" height="46" fill="#4e2c17"/>
-      <rect x="25" y="32" width="80" height="26" fill="#ffb74d" opacity="0.32"/>
-      <polygon points="0,26 65,0 130,26" fill="#b82934"/>
-      <polygon points="25,26 65,0 88,26" fill="#f7ebd2" opacity="0.85"/>
-    </g>
-    <g transform="translate(815, 144)">
-      <rect x="10" y="28" width="125" height="50" fill="#5c341b"/>
-      <rect x="28" y="36" width="90" height="30" fill="#ffb74d" opacity="0.35"/>
-      <polygon points="0,30 72,0 145,30" fill="#b82934"/>
-      <polygon points="28,30 72,0 98,30" fill="#f7ebd2" opacity="0.85"/>
-    </g>
+    <path d="M0,192 Q280,152 560,186 T1120,175 T1440,188 L1440,250 L0,250 Z" fill="url(#hillBack)"/>
+    <path d="M0,214 Q360,188 720,208 T1440,202 L1440,250 L0,250 Z" fill="url(#hillFront)"/>
+    <path d="M0,238 Q360,228 720,238 T1440,234 L1440,250 L0,250 Z" fill="#d8ebfc" opacity="0.5"/>
+
+    <!-- Left Corner: Plump Gingerbread House + Star-Topped Christmas Trees -->
+    <use href="#christmasTree" transform="translate(185, 130) scale(1.0)"/>
+    <use href="#gingerbreadHouse" transform="translate(14, 114) scale(0.98)"/>
+    <use href="#christmasTree" transform="translate(242, 166) scale(0.68)"/>
+
+    <!-- Center-Right: Cozy Gingerbread Village & Trees -->
+    <use href="#christmasTree" transform="translate(722, 152) scale(0.8)"/>
+    <use href="#gingerbreadHouse" transform="translate(755, 122) scale(0.92)"/>
+    <use href="#christmasTree" transform="translate(932, 144) scale(0.88)"/>
+    <use href="#gingerbreadHouse" transform="translate(968, 118) scale(0.96)"/>
+
+    <!-- Far-Right: Star-Topped Christmas Tree Cluster -->
+    <use href="#christmasTree" transform="translate(1248, 150) scale(0.84)"/>
+    <use href="#christmasTree" transform="translate(1335, 124) scale(1.12)"/>
+    <use href="#christmasTree" transform="translate(1408, 152) scale(0.82)"/>
   </svg>
 </div>
 
@@ -1577,13 +1634,13 @@
 
   // ---------------- Celebration & Confetti ----------------
   function showCelebration(winner) {
-    playFanfare(winner.isGrand);
-    launchConfetti(winner.isGrand);
+    playFanfare(false);
+    launchConfetti(false);
 
-    celebrateCard.classList.toggle('grand', winner.isGrand);
-    celebrateTag.textContent = winner.isGrand ? '✨ GRAND PRIZE WINNER! ✨' : '🎉 LUCKY WINNER!';
+    celebrateCard.classList.remove('grand');
+    celebrateTag.textContent = '🎉 LUCKY WINNER!';
     celebrateNumber.textContent = `#${winner.num}`;
-    celebratePrizeMain.textContent = winner.isGrand ? 'Go pick a Grand Prize! 🏆' : 'Go pick your Christmas gift! 🎁';
+    celebratePrizeMain.textContent = 'Go pick your Christmas gift! 🎁';
     celebrateModal.classList.add('open');
   }
 
@@ -1635,8 +1692,7 @@
   }
 
   function updateUI() {
-    const grand = isGrandPrizeTime();
-    grandBanner.classList.toggle('show', grand);
+    grandBanner.classList.remove('show');
 
     if (state.winners.length === 0) {
       winnersList.innerHTML = `
@@ -1645,13 +1701,13 @@
         </div>`;
     } else {
       winnersList.innerHTML = state.winners.map((w, idx) => `
-        <div class="winner-row ${w.isGrand ? 'grand' : ''}">
+        <div class="winner-row">
           <div class="winner-left">
             ${giftSvg(idx)}
             <span class="winner-num">#${w.num}</span>
           </div>
           <div class="winner-claimed">
-            ${w.isGrand ? '🏆 Grand Prize' : '🎁 Claimed'}
+            🎁 Claimed
           </div>
         </div>
       `).join('');
@@ -1754,7 +1810,6 @@
 
   function drawSnow() {
     sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    const goldMode = isGrandPrizeTime();
     for (const f of flakes) {
       f.y += f.speedY;
       f.x += f.speedX;
@@ -1767,9 +1822,7 @@
 
       sCtx.beginPath();
       sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      sCtx.fillStyle = goldMode
-        ? `rgba(255, 214, 102, ${f.alpha})`
-        : `rgba(255, 250, 240, ${f.alpha})`;
+      sCtx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`;
       sCtx.fill();
     }
     requestAnimationFrame(drawSnow);
