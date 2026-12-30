@@ -40,10 +40,18 @@
 | `blankText` | 選填 | 答對後填入空白處的覆蓋文字（僅少數特殊詞序題使用）。一般題留空。 | `has never eaten` |
 | `review_note` | 選填 | 給老師檢閱的修改紀錄或備註（不會進入遊戲）。 | `Fixed distractor ambiguity` |
 
-### 特別注意的標點與符號規則
+### 特別注意的標點與符號規則（含遊戲實際顯示邏輯）
 - **否定縮寫**：統一使用英文縮寫形式（`don't`, `doesn't`, `isn't`, `aren't`, `wasn't`, `weren't`, `didn't`, `won't`, `haven't`, `hasn't`）。
 - **雙空格符號**：疑問句必須是 **` … `**（Unicode `U+2026` 刪節號，前後各一個半形空格），**不要**用三個英文句點 `...`。
-- **句子裡不能提前洩漏答案**：如果 `s` 欄原本不小心寫了正確動詞（例如 `We have lived ...`），務必改成 `___` 或透過 `show` 欄挖空。
+- **遊戲實際顯示邏輯（給 Gemini 必讀）**：
+  - 遊戲載入題庫時只執行 `if (q.show) q.s = q.show;`，**沒有**自動刪除重複動詞的程式邏輯。
+  - 答對時，遊戲會把 `a` 欄文字**原封不動填入 `___`**（例如 `___` 填上 `won't replace`）。
+  - 因此判斷題目是否有重複／漏空時，**請以「實際顯示句子 = `show`（若有填）否則 `s`」為準**：
+    1. **原本已正確（有 `show` 覆蓋，遊戲內不會重複／漏空）**：`#20`、`#139`、`#140`、`#148`。Gemini 若想讓 `s` 與 `show` 完全一致以便閱讀是可以的，但它們在遊戲內**原本就運作正常**。
+    2. **真的會重複顯示動詞（無 `show` 覆蓋，務必移除 `___` 後面重複的動詞）**：`#21` (`have`)、`#84` (`replace`)、`#93` (`stay`)、`#104` (`stay`)、`#105` (`eat`)、`#106` (`wake`)、`#136` (`packed`)、`#149` (`seen`)、`#150` (`heard`)。
+  - **正確寫法範例**：
+    - ❌ `[Soon], robots ___ replace kind teachers.`（`b: not / replace`, `a: won't replace` → 遊戲會顯示 `won't replace replace`）
+    - ✅ `[Soon], robots ___ kind teachers.`（`b: not / replace`, `a: won't replace` → 遊戲正確顯示 `won't replace`）
 
 ---
 
