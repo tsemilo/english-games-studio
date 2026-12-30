@@ -5,11 +5,11 @@
     "chapter": "Ch 6",
     "title": "Hedgie's Ice Cream Catch!",
     "topic": "Present Simple Verbs (+s / +es / +ies)",
-    "badge": "🍦 Hedgie",
     "emoji": "🍦",
     "accent": "peach",
-    "coverImage": "site-assets/p2_game_preview.png",
-    "url": "https://tsemilo.github.io/english-games-studio/p2a-ch6-verb-form.html"
+    "coverImage": "site-assets/p2_game_preview_16x10.png",
+    "url": "https://tsemilo.github.io/english-games-studio/p2a-ch6-verb-form.html",
+    "localUrl": "./p2a-ch6-verb-form.html"
   },
   {
     "id": "p2a-ch6-verb-forms-3-stages",
@@ -17,23 +17,23 @@
     "chapter": "Ch 6",
     "title": "Super Verb Adventure!",
     "topic": "Present Simple Verbs (+s / +es / +ies) · 3 Stages",
-    "badge": "🔊 Auto Read Aloud",
-    "emoji": "🕵️",
+    "emoji": "🦸",
     "accent": "mint",
-    "coverImage": "site-assets/p2a_ch6_verb_forms_3_stages_preview.png",
-    "url": "https://tsemilo.github.io/english-games-studio/p2a-ch6-verb-forms-3-stages.html"
+    "coverImage": "site-assets/p2a_ch6_verb_forms_3_stages_preview_16x10.png",
+    "url": "https://tsemilo.github.io/english-games-studio/p2a-ch6-verb-forms-3-stages.html",
+    "localUrl": "./p2a-ch6-verb-forms-3-stages.html"
   },
   {
     "id": "p2a-ch6-bobo-jobs",
     "level": "P2",
     "chapter": "Ch 6",
     "title": "Super Job Challenges!",
-    "topic": "Jobs and Duties · Dress-Up & Verb Challenge",
-    "badge": "📸 Polaroid Album",
-    "emoji": "🦁",
+    "topic": "Jobs & Duties · Dress-Up & Verb Challenge",
+    "emoji": "📸",
     "accent": "butter",
-    "coverImage": "site-assets/p2a_ch6_bobo_jobs_preview.png",
-    "url": "https://tsemilo.github.io/english-games-studio/p2a-ch6-bobo-jobs.html"
+    "coverImage": "site-assets/p2a_ch6_bobo_jobs_preview_16x10.png",
+    "url": "https://tsemilo.github.io/english-games-studio/p2a-ch6-bobo-jobs.html",
+    "localUrl": "./p2a-ch6-bobo-jobs.html"
   },
   {
     "id": "p6-chocolate-factory-reading",
@@ -41,11 +41,11 @@
     "chapter": "Ch 6",
     "title": "Chocolate Factory Reading",
     "topic": "Second Conditional (If I were..., I would...)",
-    "badge": "📺 Story + Audio",
     "emoji": "🍫",
     "accent": "choco",
-    "coverImage": "site-assets/p6_game_preview.png",
-    "url": "https://tsemilo.github.io/english-games-studio/P6_Chocolate_Factory_Adventure.html"
+    "coverImage": "site-assets/p6_game_preview_16x10.png",
+    "url": "https://tsemilo.github.io/english-games-studio/P6_Chocolate_Factory_Adventure.html",
+    "localUrl": "./P6_Chocolate_Factory_Adventure.html"
   },
   {
     "id": "p6-second-conditional",
@@ -53,11 +53,11 @@
     "chapter": "Ch 6",
     "title": "Type 1 & 2 Conditional",
     "topic": "First & Second Conditional Adventure",
-    "badge": "🔑 Golden Key",
-    "emoji": "🏰",
+    "emoji": "🔑",
     "accent": "gold",
-    "coverImage": "site-assets/p6-second-conditional_preview.png",
-    "url": "https://tsemilo.github.io/english-games-studio/p6-second-conditional.html"
+    "coverImage": "site-assets/p6-second-conditional_preview_16x10.png",
+    "url": "https://tsemilo.github.io/english-games-studio/p6-second-conditional.html",
+    "localUrl": "./p6-second-conditional.html"
   },
   {
     "id": "tenses-challenge",
@@ -65,10 +65,10 @@
     "chapter": "Grammar",
     "title": "Tenses Challenge",
     "topic": "7 Tenses · Adaptive Difficulty & Time Clues",
-    "badge": "🚀 Space Time",
     "emoji": "🚀",
     "accent": "gold",
     "coverImage": "site-assets/tenses-challenge_preview.png",
-    "url": "https://tsemilo.github.io/english-games-studio/tenses-challenge.html"
+    "url": "https://tsemilo.github.io/english-games-studio/tenses-challenge.html",
+    "localUrl": "./tenses-challenge.html"
   }
 ]

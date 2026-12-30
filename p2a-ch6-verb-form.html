@@ -1229,6 +1229,343 @@
       filter: brightness(1.08);
     }
 
+
+  /* ===== ARCADE VISUAL UPGRADE (1:1 Mockup Match) ===== */
+  .awning {
+    height: clamp(30px, 4.4vh, 42px) !important;
+    background: repeating-linear-gradient(90deg, #F08A95 0px, #F08A95 44px, #FFF4E6 44px, #FFF4E6 88px) !important;
+    border-bottom: none !important;
+    box-shadow: 0 5px 12px rgba(180, 92, 100, 0.16) !important;
+    position: relative;
+    overflow: visible !important;
+    z-index: 6;
+  }
+  .awning::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -14px; height: 18px;
+    background:
+      radial-gradient(circle at 22px 0, #F08A95 20px, transparent 21px) 0 0 / 88px 18px repeat-x,
+      radial-gradient(circle at 66px 0, #FFF4E6 20px, transparent 21px) 0 0 / 88px 18px repeat-x;
+    filter: drop-shadow(0 3px 2px rgba(120, 75, 65, 0.14));
+  }
+
+  #home-screen {
+    background:
+      radial-gradient(circle at 12% 28%, rgba(255,255,255,0.75) 0 80px, transparent 81px),
+      radial-gradient(circle at 86% 24%, rgba(255,255,255,0.65) 0 90px, transparent 91px),
+      radial-gradient(rgba(130, 185, 232, 0.16) 2px, transparent 2px),
+      linear-gradient(180deg, #CFEFFF 0%, #E7F6FF 44%, #FFF5DF 100%) !important;
+    background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100% !important;
+  }
+
+  .arcade-top-tools {
+    padding: 20px clamp(16px, 3vw, 36px) 8px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    z-index: 8;
+  }
+  .top-tools-left, .top-tools-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hub-back-btn {
+    background: linear-gradient(180deg, #FFFFFF 0%, #EBF5FF 100%) !important;
+    border: 3px solid #8EBCE3 !important;
+    border-bottom: 5px solid #6D9ECA !important;
+    color: #35587A !important;
+    text-decoration: none;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+    padding: 8px 18px !important;
+    border-radius: 999px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 10px rgba(72, 112, 152, 0.15) !important;
+  }
+  .hint-btn {
+    background: linear-gradient(180deg, #FFE888 0%, #FFD054 100%) !important;
+    border: 3px solid #DA9F2A !important;
+    border-bottom: 5px solid #BD8214 !important;
+    color: #543706 !important;
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+    padding: 8px 20px !important;
+    border-radius: 999px !important;
+  }
+  .icon-square {
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    border-radius: 16px !important;
+    font-size: 22px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-width: 3px !important;
+    border-bottom-width: 5px !important;
+  }
+  .sound-pill.icon-square {
+    background: linear-gradient(180deg, #B9F0DA 0%, #8CE0C0 100%) !important;
+    border-color: #4FAE8D !important;
+    border-bottom-color: #3A9173 !important;
+    color: #1A5944 !important;
+  }
+  .settings-pill.icon-square {
+    background: linear-gradient(180deg, #E2CEFF 0%, #C8AEF7 100%) !important;
+    border-color: #9370CE !important;
+    border-bottom-color: #7753B4 !important;
+    color: #3C2469 !important;
+  }
+  .fullscreen-pill.icon-square {
+    background: linear-gradient(180deg, #FFF7DC 0%, #FFE8B5 100%) !important;
+    border-color: #D9B068 !important;
+    border-bottom-color: #BC8E42 !important;
+    color: #5E4014 !important;
+  }
+
+  .hero-banner {
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF5E6 100%) !important;
+    border: 3.5px solid #B58768 !important;
+    border-bottom: 7px solid #966A4E !important;
+    border-radius: 30px !important;
+    box-shadow: 0 12px 24px rgba(120, 82, 56, 0.14) !important;
+    padding: clamp(14px, 2vw, 22px) clamp(20px, 3vw, 34px) !important;
+    width: min(86vw, 960px) !important;
+    margin: clamp(8px, 1.8vh, 18px) auto clamp(14px, 2.2vh, 22px) !important;
+    position: relative !important;
+  }
+  .wood-sign {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .wood-strawberry { display: none !important; }
+  .game-title {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(32px, 4.1vw, 54px) !important;
+    font-weight: 700 !important;
+    color: #E86A7A !important;
+    -webkit-text-stroke: 2.5px #FFFFFF;
+    paint-order: stroke fill;
+    text-shadow: 0 4px 0 rgba(168, 74, 86, 0.25), 0 8px 18px rgba(168, 74, 86, 0.16) !important;
+    line-height: 1.08 !important;
+  }
+  .game-subtitle {
+    background: #FFFDF8 !important;
+    border: 2.5px solid #E1C29D !important;
+    border-bottom: 4px solid #CBA57D !important;
+    color: #5C4332 !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(15px, 1.45vw, 19px) !important;
+    font-weight: 600 !important;
+    padding: 6px 20px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 3px 8px rgba(120, 82, 56, 0.1) !important;
+  }
+  .easter-badge {
+    position: absolute !important;
+    top: 14px !important;
+    left: 16px !important;
+    right: auto !important;
+    bottom: auto !important;
+    background: linear-gradient(180deg, #FFE888 0%, #FFD054 100%) !important;
+    border: 2.5px solid #DA9F2A !important;
+    border-bottom: 4px solid #BC8214 !important;
+    color: #543706 !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(14px, 1.25vw, 17px) !important;
+    font-weight: 700 !important;
+    padding: 5px 14px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 10px rgba(188, 130, 20, 0.2) !important;
+  }
+
+  .level-grid {
+    width: min(90vw, 1080px) !important;
+    gap: clamp(14px, 1.8vw, 22px) !important;
+    margin: 0 auto !important;
+  }
+  .level-card {
+    border-width: 3.5px !important;
+    border-bottom-width: 8px !important;
+    border-radius: 26px !important;
+    padding: clamp(14px, 1.8vw, 20px) 12px !important;
+    box-shadow: 0 10px 22px rgba(96, 72, 56, 0.12) !important;
+  }
+  .level-card.lv1 { border-color: #EE94A2 !important; border-bottom-color: #D66D7E !important; background: linear-gradient(180deg, #FFF7F9 0%, #FFE6EC 100%) !important; }
+  .level-card.lv2 { border-color: #79CEBC !important; border-bottom-color: #53B09D !important; background: linear-gradient(180deg, #F1FCF8 0%, #DCF5EC 100%) !important; }
+  .level-card.lv3 { border-color: #F0CB62 !important; border-bottom-color: #D6AA36 !important; background: linear-gradient(180deg, #FFFCEB 0%, #FBF1C6 100%) !important; }
+  .level-card.lv4 { border-color: #BC9AEF !important; border-bottom-color: #9A72D6 !important; background: linear-gradient(135deg, #F5ECFF 0%, #EAF7FF 52%, #FFF7DC 100%) !important; }
+
+  .lv-badge {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(20px, 1.8vw, 25px) !important;
+    font-weight: 700 !important;
+  }
+  .lv-rule {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(20px, 1.8vw, 25px) !important;
+    font-weight: 700 !important;
+    padding: 4px 20px !important;
+    border-radius: 999px !important;
+    border: 2.5px solid rgba(255,255,255,0.6) !important;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.12) !important;
+  }
+  .lv1 .lv-rule { background: #ED7B8D !important; color: #FFFFFF !important; }
+  .lv2 .lv-rule { background: #4EAE9B !important; color: #FFFFFF !important; }
+  .lv3 .lv-rule { background: #EAB638 !important; color: #4A3206 !important; }
+  .lv4 .lv-rule { background: #9369D1 !important; color: #FFFFFF !important; }
+
+  .home-footer {
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF2DC 100%) !important;
+    border: 3px solid #DFC29E !important;
+    border-bottom: 5px solid #C5A078 !important;
+    color: #543D2C !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(14px, 1.3vw, 18px) !important;
+    font-weight: 600 !important;
+    padding: 9px 26px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 6px 14px rgba(112, 80, 52, 0.12) !important;
+    margin-top: clamp(14px, 2vh, 22px) !important;
+  }
+
+  /* Gameplay HUD Combo badge */
+  .hud-pill {
+    border-width: 3px !important;
+    border-bottom-width: 5px !important;
+    font-family: 'Fredoka', sans-serif !important;
+  }
+  .hud-combo {
+    background: linear-gradient(180deg, #FF9E7D 0%, #F26B5B 100%) !important;
+    border-color: #C94A3B !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    animation: comboPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes comboPop {
+    0% { transform: scale(0.75); }
+    100% { transform: scale(1); }
+  }
+
+  /* Settings Modal */
+  .arcade-settings-modal {
+    position: fixed; inset: 0;
+    background: rgba(44, 56, 78, 0.42);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 16px;
+  }
+  .arcade-settings-modal.open { display: flex; }
+  .settings-panel {
+    width: min(92vw, 420px);
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF4E4 100%);
+    border: 3.5px solid #B98E70;
+    border-bottom: 8px solid #966D52;
+    border-radius: 28px;
+    padding: 20px 22px;
+    box-shadow: 0 20px 40px rgba(44, 56, 78, 0.25);
+  }
+  .settings-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .settings-head h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 24px; color: #4A3528; margin: 0;
+  }
+  .settings-close-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2.5px solid #D9B094; background: #FFF;
+    font-size: 18px; font-weight: 800; color: #6E4A36; cursor: pointer;
+  }
+  .settings-grid { display: flex; flex-direction: column; gap: 12px; }
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #FFFFFF; border: 2px solid #EBD7C3; border-radius: 18px;
+    padding: 10px 14px;
+  }
+  .setting-label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px; font-weight: 600; color: #4E392C;
+  }
+  .settings-footer { margin-top: 16px; text-align: center; }
+  .reset-progress-btn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px; font-weight: 600;
+    background: #FFF0F0; color: #B84A4A;
+    border: 2px solid #E8B4B4; border-radius: 999px;
+    padding: 6px 16px; cursor: pointer;
+  }
+
+
+  /* ===== QA POLISH: Awning visible, Badge left, crisp title spacing ===== */
+  .awning {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important; left: 0 !important; right: 0 !important;
+    width: 100% !important;
+    height: 36px !important;
+    z-index: 7 !important;
+  }
+  .arcade-top-tools {
+    padding-top: 52px !important;
+    padding-bottom: 4px !important;
+  }
+  .hero-banner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 18px 28px 22px 28px !important;
+    gap: 16px !important;
+    margin: 4px auto 14px !important;
+  }
+  .hero-wrap {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding-top: 24px !important;
+    gap: 8px !important;
+  }
+  .mascot-stage {
+    position: static !important;
+    flex-shrink: 0 !important;
+  }
+  .game-title {
+    color: #DC4F66 !important;
+    font-size: clamp(28px, 3.3vw, 44px) !important;
+    -webkit-text-stroke: 3px #FFFFFF !important;
+    paint-order: stroke fill !important;
+    text-align: center !important;
+    line-height: 1.12 !important;
+  }
+  .game-subtitle {
+    position: relative !important;
+    top: auto !important; bottom: auto !important; transform: none !important;
+    margin-top: 4px !important;
+    margin-bottom: 2px !important;
+  }
+  #easter-badge, .easter-badge {
+    position: absolute !important;
+    top: 12px !important;
+    left: 16px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    z-index: 9 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1245,14 +1582,15 @@
       <div class="awning"></div>
 
       <!-- Balanced Top Toolbar: Left Verb Rules + Right Controls -->
-      <div class="top-tools">
-        <button id="btn-hints" class="pill-btn hint-btn" type="button">📖 Verb Rules</button>
+      <div class="top-tools arcade-top-tools">
+        <div class="top-tools-left">
+          <a href="./games-hub.html" class="pill-btn hub-back-btn" title="Back to Games Arcade">🏠 Games</a>
+          <button id="btn-hints" class="pill-btn hint-btn" type="button">📖 Verb Rules</button>
+        </div>
         <div class="top-tools-right">
-          <button id="btn-time" class="pill-btn time-30" type="button" title="Switch time limit (20s or 30s)">⏱️ 30s</button>
-          <button id="btn-speed" class="pill-btn speed-slow" type="button" title="Switch falling speed">🐢 Slow</button>
-          <button id="btn-voice" class="pill-btn voice-pill" type="button" title="Google female voice">🗣️ UK</button>
-          <button id="btn-sound" class="pill-btn sound-pill" type="button" title="Toggle sound effects">🔊</button>
-        <button id="btn-fullscreen" class="pill-btn" type="button" title="Toggle Fullscreen" onclick="toggleFullscreen()">⛶</button>
+          <button id="btn-sound" class="pill-btn sound-pill icon-square" type="button" title="Toggle sound effects">🔊</button>
+          <button id="btn-settings" class="pill-btn settings-pill icon-square" type="button" title="Teacher Settings">⚙️</button>
+          <button id="btn-fullscreen" class="pill-btn fullscreen-pill icon-square" type="button" title="Toggle Fullscreen" onclick="toggleFullscreen()">⛶</button>
         </div>
       </div>
 
@@ -1321,7 +1659,7 @@
       </div>
 
       <div id="home-footer" class="home-footer">
-        👆 Slide on the board or use ⬅️ ➡️ keys · ⏱️ 30 seconds · ❤️ 3 lives
+        👆 Drag cone to catch  •  ⏱️ 30s  •  ❤️ 3 lives  •  🔥 Combo!
       </div>
     </section>
 
@@ -1344,7 +1682,8 @@
             <span class="heart" id="h2">❤️</span>
             <span class="heart" id="h3">❤️</span>
           </div>
-          <div id="hud-score" class="hud-pill hud-score">🍦 0</div>
+          <div id="hud-score" class="hud-pill hud-score">⭐ 0</div>
+          <div id="hud-combo" class="hud-pill hud-combo" style="display:none;">🔥 x2</div>
           <button id="btn-hud-sound" class="hud-pill hud-icon-btn" type="button" title="Mute / Unmute">🔊</button>
         </div>
       </div>
@@ -1408,6 +1747,33 @@
         </div>
       </div>
     </section>
+
+        <!-- ==================== SETTINGS MODAL ==================== -->
+    <div id="settings-modal" class="arcade-settings-modal" role="dialog" aria-modal="true" aria-label="Game Settings">
+      <div class="settings-panel">
+        <div class="settings-head">
+          <h2>⚙️ Game Settings</h2>
+          <button id="btn-close-settings" class="settings-close-btn" type="button" aria-label="Close settings">✕</button>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-row">
+            <span class="setting-label">⏱️ Round Time</span>
+            <button id="btn-time" class="pill-btn time-30" type="button" title="Switch time limit (20s or 30s)">⏱️ 30s</button>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">🐢 Scoop Speed</span>
+            <button id="btn-speed" class="pill-btn speed-slow" type="button" title="Switch falling speed">🐢 Slow</button>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">🗣️ Voice Accent</span>
+            <button id="btn-voice" class="pill-btn voice-pill" type="button" title="Google female voice">🗣️ UK</button>
+          </div>
+        </div>
+        <div class="settings-footer">
+          <button id="btn-reset-progress" class="reset-progress-btn" type="button">🗑️ Reset Saved Stars</button>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== HINTS MODAL ==================== -->
     <div id="hints-modal" role="dialog" aria-modal="true" aria-label="Verb Rules Hints">
@@ -1502,9 +1868,31 @@
       4: { fill: "#c8b6ff", inner: "#e6dcff", stroke: "#7b5ec7" }  // Level 4: Rainbow Berry
     };
 
-    // Session-only lesson records (resets cleanly on page reload for the next class)
+    // Persistent lesson records saved to localStorage for self-directed learning
+    const PROGRESS_KEY = "hedgie_ice_cream_progress_v1";
     const lessonStars = { 1: 0, 2: 0, 3: 0, 4: 0 };
-    const unlockedTrophies = []; // ordered list of level IDs that hit 3 stars
+    const unlockedTrophies = [];
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && data.stars) {
+          for (let lv = 1; lv <= 4; lv++) {
+            lessonStars[lv] = Math.max(0, Math.min(3, Number(data.stars[lv] || 0)));
+          }
+        }
+        if (data && Array.isArray(data.trophies)) {
+          data.trophies.forEach(t => { if (!unlockedTrophies.includes(t)) unlockedTrophies.push(t); });
+        }
+      } catch (e) {}
+    }
+    function saveProgress() {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify({ stars: lessonStars, trophies: unlockedTrophies }));
+      } catch (e) {}
+    }
+    loadProgress();
 
     const LEVELS = {
       1: {
@@ -2344,6 +2732,7 @@
         el.innerHTML = html;
       }
 
+      saveProgress();
       const trophyCount = unlockedTrophies.length;
       const isMaster = trophyCount >= 4;
       easterBadge.classList.toggle("master", isMaster);
@@ -2707,7 +3096,16 @@
       hudTimer.textContent = "⏱️ " + secs;
       hudTimer.classList.toggle("urgent", secs <= hurryAt && state.mode === "playing");
 
-      hudScore.textContent = "🍦 " + state.score;
+      hudScore.textContent = "⭐ " + state.score;
+      const hudCombo = document.getElementById("hud-combo");
+      if (hudCombo) {
+        if (state.combo >= 2 && state.mode === "playing") {
+          hudCombo.style.display = "inline-flex";
+          hudCombo.textContent = "🔥 x" + state.combo;
+        } else {
+          hudCombo.style.display = "none";
+        }
+      }
 
       heartsEl.forEach((h, idx) => {
         const lost = idx >= state.lives;
@@ -3659,7 +4057,7 @@
         btnTime.className = "pill-btn time-20";
       }
       if (homeFooter) {
-        homeFooter.textContent = `👆 Slide on the board or use ⬅️ ➡️ keys · ⏱️ ${roundDuration} seconds · ❤️ 3 lives`;
+        homeFooter.textContent = `👆 Drag cone to catch  •  ⏱️ ${roundDuration}s  •  ❤️ 3 lives  •  🔥 Combo!`;
       }
 
       if (speedMode === "slow") {
@@ -3878,6 +4276,30 @@
           exitPseudoFullscreen();
         }
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const btnSettings = document.getElementById("btn-settings");
+      const settingsModal = document.getElementById("settings-modal");
+      const btnClose = document.getElementById("btn-close-settings");
+      const btnReset = document.getElementById("btn-reset-progress");
+      if (btnSettings && settingsModal) {
+        btnSettings.addEventListener("click", () => settingsModal.classList.add("open"));
+        btnClose?.addEventListener("click", () => settingsModal.classList.remove("open"));
+        settingsModal.addEventListener("click", (e) => {
+          if (e.target === settingsModal) settingsModal.classList.remove("open");
+        });
+      }
+      if (btnReset) {
+        btnReset.addEventListener("click", () => {
+          if (confirm("Reset all saved stars and unlocked cones?")) {
+            try { localStorage.removeItem("hedgie_ice_cream_progress_v1"); } catch (e) {}
+            location.reload();
+          }
+        });
+      }
     })();
   </script>
 </body>

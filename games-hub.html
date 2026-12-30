@@ -2,23 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Miss Tse's English Learning Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Miss Tse's English Arcade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --parchment: #FBF4E4;
-    --paper: #FFFDF7;
-    --ink: #44353E;
-    --ink-soft: #73626C;
-    --sketch-line: #8C7563;
-    --plum: #7A58A6;
-    --plum-dark: #5F3F8C;
-    --border-warm: #D9C6A8;
-    --shadow-sketch: 4px 6px 0px rgba(186, 160, 126, 0.34), 0 10px 22px rgba(92, 68, 48, 0.08);
-    --shadow-hover: 6px 10px 0px rgba(164, 134, 208, 0.32), 0 16px 30px rgba(92, 68, 48, 0.12);
+    --ink: #324158;
+    --ink-soft: #5D6B82;
+    --sky-bg-1: #DFF3FF;
+    --sky-bg-2: #EEF3FF;
+    --sky-bg-3: #FFF5E8;
+    --card-white: #FFFFFF;
+    --marquee-border: #AFC9E5;
+    --marquee-shadow: #91B2D8;
+
+    --peach-border: #F39B83;
+    --peach-lip: #E27A62;
+    --peach-bg: #FFF3EE;
+    --peach-btn-top: #FFA88E;
+    --peach-btn-bot: #F2856D;
+    --peach-btn-lip: #D9654E;
+
+    --mint-border: #6EC9BD;
+    --mint-lip: #4FB1A5;
+    --mint-bg: #ECFAF7;
+    --mint-btn-top: #7AD6C9;
+    --mint-btn-bot: #52B8AA;
+    --mint-btn-lip: #3C988B;
+
+    --butter-border: #F2CE63;
+    --butter-lip: #DCA83B;
+    --butter-bg: #FFF9E4;
+    --butter-btn-top: #F7C948;
+    --butter-btn-bot: #DF9D1D;
+    --butter-btn-lip: #B8790E;
+
+    --choco-border: #B28CE2;
+    --choco-lip: #8D65C4;
+    --choco-bg: #F6F0FF;
+    --choco-btn-top: #BFA0EE;
+    --choco-btn-bot: #9C76D6;
+    --choco-btn-lip: #7C55B5;
+
+    --gold-border: #E8C15F;
+    --gold-lip: #CF9C36;
+    --gold-bg: #FFF8E3;
+    --gold-btn-top: #F4BE42;
+    --gold-btn-bot: #D9921A;
+    --gold-btn-lip: #B0700C;
   }
 
   * {
@@ -30,101 +63,102 @@
 
   html, body {
     touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   body {
     font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     color: var(--ink);
-    line-height: 1.5;
-    min-height: 100vh;
-    padding: 24px 16px 48px;
-    background-color: var(--parchment);
+    line-height: 1.4;
+    padding: clamp(16px, 2.6vh, 30px) clamp(14px, 3vw, 40px) clamp(26px, 4vh, 44px);
+    background-color: var(--sky-bg-1);
     background-image:
-      radial-gradient(circle at 6% 8%, rgba(255, 205, 178, 0.48) 0%, transparent 36%),
-      radial-gradient(circle at 94% 10%, rgba(215, 198, 248, 0.45) 0%, transparent 38%),
-      radial-gradient(circle at 88% 84%, rgba(186, 235, 212, 0.42) 0%, transparent 40%),
-      radial-gradient(circle at 10% 88%, rgba(255, 232, 168, 0.45) 0%, transparent 38%),
-      repeating-linear-gradient(0deg, rgba(160, 135, 105, 0.025) 0px, rgba(160, 135, 105, 0.025) 1px, transparent 1px, transparent 28px);
+      radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.72) 0%, transparent 28%),
+      radial-gradient(circle at 86% 18%, rgba(236, 224, 255, 0.7) 0%, transparent 32%),
+      radial-gradient(circle at 16% 86%, rgba(214, 245, 236, 0.65) 0%, transparent 32%),
+      radial-gradient(circle at 88% 82%, rgba(255, 237, 198, 0.72) 0%, transparent 34%),
+      radial-gradient(rgba(130, 175, 222, 0.24) 1.5px, transparent 1.5px),
+      linear-gradient(135deg, var(--sky-bg-1) 0%, var(--sky-bg-2) 52%, var(--sky-bg-3) 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Soft floating ambient arcade decorations (non-distracting) */
+  .ambient-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .decor-item {
+    position: absolute;
+    opacity: 0.78;
+    animation: gentleFloat 6.5s ease-in-out infinite;
+  }
+  .decor-item.d2 { animation-delay: -2.1s; animation-duration: 7.4s; }
+  .decor-item.d3 { animation-delay: -4s; animation-duration: 6.8s; }
+  .decor-item.d4 { animation-delay: -1.3s; animation-duration: 8s; }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(4deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .decor-item, .game-card { animation: none !important; transition: none !important; }
   }
 
   .hub-wrap {
-    max-width: 1140px;
+    width: min(92vw, 1520px);
     margin: 0 auto;
     position: relative;
+    z-index: 1;
   }
 
-  /* Hand-Drawn Storybook Header Banner */
-  .storybook-header {
-    position: relative;
-    background: var(--paper);
-    border: 2.5px solid var(--sketch-line);
-    border-radius: 30px 24px 28px 22px / 24px 30px 22px 28px;
-    padding: 20px 26px;
-    margin-bottom: 34px;
-    box-shadow: var(--shadow-sketch);
+  /* Top White 3D Arcade Marquee Header */
+  .arcade-header {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FF 100%);
+    border: 3.5px solid var(--marquee-border);
+    border-bottom: 7px solid var(--marquee-shadow);
+    border-radius: 34px;
+    padding: clamp(12px, 1.8vw, 18px) clamp(18px, 2.4vw, 30px);
+    box-shadow: 0 12px 26px rgba(84, 121, 168, 0.14);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
     flex-wrap: wrap;
-    overflow: visible;
+    margin-bottom: clamp(18px, 2.5vh, 26px);
   }
 
-  .storybook-header::before {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    border: 1.5px dashed rgba(184, 154, 118, 0.6);
-    border-radius: 24px 19px 22px 18px / 19px 24px 18px 22px;
-    pointer-events: none;
-  }
-
-  /* Hand-drawn corner doodles on header */
-  .header-doodle-left {
-    position: absolute;
-    top: -14px;
-    left: 24px;
-    width: 34px;
-    height: 34px;
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .header-doodle-right {
-    position: absolute;
-    bottom: -14px;
-    right: 26px;
-    width: 42px;
-    height: 30px;
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .header-brand {
-    position: relative;
-    z-index: 1;
+  .brand-group {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: clamp(12px, 1.6vw, 18px);
+    min-width: 0;
   }
 
-  .mascot-frame {
-    position: relative;
-    width: 84px;
-    height: 84px;
-    border-radius: 24px 20px 26px 18px / 20px 25px 19px 24px;
+  .mascot-badge {
+    width: clamp(64px, 6.2vw, 82px);
+    height: clamp(64px, 6.2vw, 82px);
+    border-radius: 22px;
     overflow: hidden;
-    border: 2.5px solid var(--sketch-line);
-    background: #FFF7E4;
-    box-shadow: 3px 4px 0px rgba(212, 180, 134, 0.45);
+    background: #FFF9EC;
+    border: 3px solid #EBC79B;
+    box-shadow: 0 4px 0 rgba(212, 168, 114, 0.35);
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    transform: rotate(-2.5deg);
   }
 
-  .mascot-frame img {
+  .mascot-badge img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -132,426 +166,661 @@
   }
 
   .mascot-fallback {
-    font-size: 42px;
+    font-size: 40px;
     display: none;
   }
 
-  .header-text {
+  .brand-copy {
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
 
-  .header-kicker {
-    font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 16px;
-    letter-spacing: 0.03em;
-    color: #B96A2B;
-  }
-
-  .title-wrap {
-    position: relative;
-    display: inline-block;
-    width: fit-content;
-  }
-
-  .section-heading {
+  .arcade-title {
     font-family: 'Fredoka', sans-serif;
-    font-size: clamp(25px, 3vw, 32px);
+    font-size: clamp(26px, 3vw, 42px);
     font-weight: 700;
-    color: var(--ink);
-    line-height: 1.15;
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.22em;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
   }
 
-  .hand-underline {
-    display: block;
-    width: 100%;
-    height: 10px;
-    margin-top: -2px;
-  }
+  .t-coral { color: #EE7A64; }
+  .t-mint  { color: #43B09F; }
+  .t-amber { color: #E8AE3B; }
+  .t-blue  { color: #5C95D6; }
+  .t-grape { color: #9A74CE; }
 
-  .header-sub {
-    font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 17px;
-    color: var(--ink-soft);
-    margin-top: 2px;
-  }
-
-  /* Filter Bookmark Tabs */
-  .filter-tabs {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    background: #F4E9D4;
-    padding: 6px;
-    border-radius: 24px 20px 26px 22px / 20px 24px 22px 24px;
-    gap: 6px;
-    border: 2px solid #CBB697;
-    box-shadow: inset 0 2px 5px rgba(120, 92, 56, 0.08);
-  }
-
-  .filter-btn {
-    border: 1.5px solid transparent;
-    background: transparent;
-    color: var(--ink-soft);
+  .arcade-subtitle {
     font-family: 'Fredoka', sans-serif;
-    font-size: 15px;
+    font-size: clamp(14px, 1.45vw, 19px);
     font-weight: 600;
-    padding: 8px 18px;
-    border-radius: 18px 15px 20px 16px / 15px 19px 16px 18px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    color: #547194;
+    letter-spacing: 0.01em;
   }
 
-  .filter-btn:hover {
-    color: var(--plum-dark);
-    background: rgba(255, 255, 255, 0.55);
-  }
-
-  .filter-btn.active {
-    background: var(--paper);
-    color: var(--plum-dark);
-    border-color: var(--sketch-line);
-    box-shadow: 2px 3px 0px rgba(140, 117, 99, 0.22);
-  }
-
-  /* Games Grid */
-  .games-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px 24px;
-  }
-
-  @media (max-width: 940px) {
-    .games-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 620px) {
-    .games-grid {
-      grid-template-columns: 1fr;
-    }
-    .storybook-header {
-      padding: 18px 16px;
-    }
-  }
-
-  /* Hand-Crafted Scrapbook / Storybook Card */
-  .game-card {
-    position: relative;
-    background: var(--paper);
-    border: 2.5px solid var(--sketch-line);
-    border-radius: 26px 20px 28px 22px / 22px 27px 21px 26px;
-    padding: 14px 12px 14px;
+  /* Right Header Controls */
+  .header-controls {
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-sketch);
-    transition: transform 0.24s ease, box-shadow 0.24s ease;
+    align-items: flex-end;
+    gap: 9px;
   }
 
-  .game-card:nth-child(odd):hover {
-    transform: translateY(-6px) rotate(-0.8deg);
-    box-shadow: var(--shadow-hover);
+  .control-row-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
-  .game-card:nth-child(even):hover {
-    transform: translateY(-6px) rotate(0.8deg);
-    box-shadow: var(--shadow-hover);
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
   }
 
-  /* Decorative Washi Tape Strip at Top */
-  .washi-tape {
+  .search-icon {
     position: absolute;
-    top: -11px;
-    left: 50%;
-    transform: translateX(-50%) rotate(-2deg);
-    width: 84px;
-    height: 20px;
-    border-radius: 3px;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: #6B88A9;
+    pointer-events: none;
+  }
+
+  .search-input {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #FFFFFF;
+    border: 2.5px solid #B7CFE8;
+    border-radius: 999px;
+    padding: 9px 16px 9px 40px;
+    width: clamp(185px, 18vw, 245px);
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(84, 121, 168, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  .search-input::placeholder {
+    color: #8CA2BC;
+    font-weight: 600;
+  }
+
+  .search-input:focus {
+    border-color: #64A0E0;
+    box-shadow: 0 0 0 4px rgba(100, 160, 224, 0.18);
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 2.5px solid #4A85C5;
+    border-bottom: 5px solid #386BA3;
+    background: linear-gradient(180deg, #74B1F0 0%, #5292D8 100%);
+    color: #FFFFFF;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(56, 107, 163, 0.2);
+    transition: transform 0.14s ease, filter 0.14s ease;
+    flex-shrink: 0;
+  }
+
+  .icon-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .icon-btn:active { transform: translateY(2px); border-bottom-width: 3px; }
+
+  .tab-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4D627D;
+    padding: 2px 4px;
+  }
+
+  .toggle-track {
+    width: 48px;
+    height: 26px;
+    border-radius: 999px;
+    background: #DCE8F5;
+    border: 2.5px solid #9CBAD9;
+    position: relative;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 2px 4px rgba(50, 65, 88, 0.2);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .tab-mode-toggle.is-new .toggle-track {
+    background: #A9D4FA;
+    border-color: #5C98D6;
+  }
+
+  .tab-mode-toggle.is-new .toggle-thumb {
+    transform: translateX(22px);
+  }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: clamp(20px, 2.8vh, 28px);
+  }
+
+  .filter-pill {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(16px, 1.35vw, 19px);
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: #324158;
+    border: 3px solid transparent;
+    border-bottom-width: 6px;
+    transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+  }
+
+  .filter-pill:hover { filter: brightness(1.04); transform: translateY(-2px); }
+  .filter-pill:active { transform: translateY(2px); border-bottom-width: 3px; }
+
+  .filter-pill.p-all {
+    background: linear-gradient(180deg, #FFE88E 0%, #FFD45C 100%);
+    border-color: #DFAA34;
+    border-bottom-color: #C78E1C;
+    color: #4A3711;
+  }
+
+  .filter-pill.p-p2 {
+    background: linear-gradient(180deg, #FFC0AD 0%, #FBA288 100%);
+    border-color: #E07D63;
+    border-bottom-color: #C96248;
+    color: #4C251C;
+  }
+
+  .filter-pill.p-p6 {
+    background: linear-gradient(180deg, #D5C0F8 0%, #BFA0EE 100%);
+    border-color: #9A72D3;
+    border-bottom-color: #7D55B8;
+    color: #341E57;
+  }
+
+  .filter-pill.p-ch {
+    background: linear-gradient(180deg, #9CE3D8 0%, #73CFC1 100%);
+    border-color: #48A89B;
+    border-bottom-color: #338B7E;
+    color: #16443E;
+  }
+
+  .filter-pill.active {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.92), 0 8px 18px rgba(84, 121, 168, 0.25);
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .filter-pill:not(.active) {
     opacity: 0.9;
-    z-index: 4;
-    box-shadow: 0 2px 4px rgba(80, 60, 40, 0.12);
-    border-left: 2px dashed rgba(255, 255, 255, 0.65);
-    border-right: 2px dashed rgba(255, 255, 255, 0.65);
   }
 
-  .game-card:nth-child(even) .washi-tape {
-    transform: translateX(-50%) rotate(2.2deg);
+  /* Games Grid: 3+2 balanced wide layout */
+  .games-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(18px, 2.2vw, 28px);
   }
 
-  .tape-peach  { background: repeating-linear-gradient(45deg, #F9C3B8, #F9C3B8 6px, #FDE2DC 6px, #FDE2DC 12px); }
-  .tape-mint   { background: repeating-linear-gradient(-45deg, #B5E4D3, #B5E4D3 6px, #DFF5EC 6px, #DFF5EC 12px); }
-  .tape-butter { background: repeating-linear-gradient(45deg, #F9D79B, #F9D79B 6px, #FDEFCE 6px, #FDEFCE 12px); }
-  .tape-choco  { background: repeating-linear-gradient(-45deg, #D2BEF0, #D2BEF0 6px, #ECE2FA 6px, #ECE2FA 12px); }
-  .tape-gold   { background: repeating-linear-gradient(45deg, #B9D6F5, #B9D6F5 6px, #E1EEFC 6px, #E1EEFC 12px); }
+  .game-card {
+    flex: 0 1 calc((100% - 2 * clamp(18px, 2.2vw, 28px)) / 3);
+    min-width: 270px;
+    max-width: 470px;
+    border-radius: 26px;
+    padding: 12px 12px 16px;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 3.5px solid var(--peach-border);
+    border-bottom: 7px solid var(--peach-lip);
+    box-shadow: 0 10px 22px rgba(68, 92, 122, 0.12);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    animation: cardPopIn 0.34s cubic-bezier(0.22, 1.2, 0.36, 1) backwards;
+  }
+
+  .game-card:nth-child(2) { animation-delay: 0.04s; }
+  .game-card:nth-child(3) { animation-delay: 0.08s; }
+  .game-card:nth-child(4) { animation-delay: 0.12s; }
+  .game-card:nth-child(5) { animation-delay: 0.16s; }
+
+  @keyframes cardPopIn {
+    0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(68, 92, 122, 0.18);
+  }
+
+  .game-card.theme-peach  { background: var(--peach-bg);  border-color: var(--peach-border);  border-bottom-color: var(--peach-lip); }
+  .game-card.theme-mint   { background: var(--mint-bg);   border-color: var(--mint-border);   border-bottom-color: var(--mint-lip); }
+  .game-card.theme-butter { background: var(--butter-bg); border-color: var(--butter-border); border-bottom-color: var(--butter-lip); }
+  .game-card.theme-choco  { background: var(--choco-bg);  border-color: var(--choco-border);  border-bottom-color: var(--choco-lip); }
+  .game-card.theme-gold   { background: var(--gold-bg);   border-color: var(--gold-border);   border-bottom-color: var(--gold-lip); }
+
+  .game-card.is-featured {
+    box-shadow: 0 0 0 4px #FFE27A, 0 14px 28px rgba(217, 155, 36, 0.25);
+  }
 
   .card-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 18px 15px 20px 16px / 16px 19px 15px 18px;
+    aspect-ratio: 16 / 10;
+    border-radius: 17px;
     overflow: hidden;
+    background: #FFFFFF;
+    border: 2.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 2px 6px rgba(50, 65, 88, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #CBB79A;
   }
-
-  /* Soft Watercolor Wash Accents */
-  .accent-peach  { background: radial-gradient(circle at 30% 25%, #FFF4E6 0%, #FFE6EE 100%); }
-  .accent-mint   { background: radial-gradient(circle at 30% 25%, #EBFBF3 0%, #E7F2FF 100%); }
-  .accent-butter { background: radial-gradient(circle at 30% 25%, #FFF9E0 0%, #FFEAD6 100%); }
-  .accent-choco  { background: radial-gradient(circle at 30% 25%, #F6ECFF 0%, #FCE8F3 100%); }
-  .accent-gold   { background: radial-gradient(circle at 30% 25%, #EEF5FF 0%, #F5ECFF 100%); }
 
   .card-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
     display: block;
     transition: transform 0.35s ease;
   }
 
   .game-card:hover .card-media img {
-    transform: scale(1.04);
+    transform: scale(1.035);
   }
 
   .card-emoji-fallback {
-    font-size: 76px;
-    user-select: none;
-    filter: drop-shadow(0 8px 14px rgba(62, 47, 70, 0.14));
+    font-size: 64px;
   }
 
-  .level-pill {
+  .grade-pill {
     position: absolute;
     top: 10px;
     left: 10px;
     font-family: 'Fredoka', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 14px 12px 16px 11px / 12px 15px 11px 14px;
-    background: rgba(255, 253, 247, 0.95);
-    border: 1.5px solid #B9A286;
-    box-shadow: 2px 2px 0px rgba(140, 117, 99, 0.2);
+    font-size: clamp(13px, 1.05vw, 15px);
+    font-weight: 700;
+    padding: 4px 13px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 3px 6px rgba(50, 65, 88, 0.2);
     z-index: 2;
   }
 
-  .pill-p2 { color: #D46522; }
-  .pill-p6 { color: #744FA8; }
+  .gp-peach  { background: #EC7F68; }
+  .gp-mint   { background: #48A89B; }
+  .gp-butter { background: #E3A82F; }
+  .gp-choco  { background: #9369CF; }
+  .gp-gold   { background: #D9A030; }
 
-  .feature-pill {
+  .featured-crown {
     position: absolute;
     top: 10px;
     right: 10px;
-    font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 14px;
-    padding: 3px 11px;
-    border-radius: 12px 15px 11px 14px / 14px 11px 15px 12px;
-    background: rgba(255, 253, 247, 0.95);
-    border: 1.5px solid #B9A286;
-    color: var(--ink);
-    box-shadow: 2px 2px 0px rgba(140, 117, 99, 0.18);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFF6CC;
+    color: #9A6400;
+    border: 2px solid #F2BE48;
+    box-shadow: 0 3px 6px rgba(50, 65, 88, 0.14);
     z-index: 2;
   }
 
   .card-body {
-    padding: 15px 8px 4px;
+    padding: 13px 6px 2px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     flex: 1;
   }
 
   .card-title {
     font-family: 'Fredoka', sans-serif;
-    font-size: 20px;
+    font-size: clamp(20px, 1.55vw, 24px);
     font-weight: 700;
     color: var(--ink);
+    line-height: 1.2;
     margin-bottom: 4px;
-    line-height: 1.25;
   }
 
   .card-topic {
-    font-size: 14px;
+    font-size: clamp(13.5px, 1.05vw, 15.5px);
+    font-weight: 700;
     color: var(--ink-soft);
-    font-weight: 600;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     flex: 1;
   }
 
-  /* Hand-drawn Pastel Play Now Buttons */
   .play-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    width: 100%;
-    padding: 11px 16px;
-    border-radius: 17px 14px 19px 15px / 14px 18px 15px 17px;
-    background: linear-gradient(180deg, #8A68BA 0%, #7451A4 100%);
+    min-width: 164px;
+    padding: 11px 28px;
+    border-radius: 999px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(17px, 1.3vw, 20px);
+    font-weight: 700;
     color: #FFFFFF;
     text-decoration: none;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 16.5px;
-    font-weight: 600;
-    border: 2px solid rgba(74, 53, 44, 0.28);
-    border-bottom: 4px solid #573882;
-    box-shadow: 2px 4px 0px rgba(140, 117, 99, 0.2);
-    text-shadow: 0 1px 2px rgba(62, 47, 70, 0.2);
-    transition: transform 0.15s ease, filter 0.2s ease;
+    letter-spacing: 0.03em;
+    border: 2.5px solid rgba(255, 255, 255, 0.55);
+    border-bottom: 5px solid rgba(0, 0, 0, 0.22);
+    box-shadow: 0 5px 12px rgba(50, 65, 88, 0.16);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    transition: transform 0.13s ease, filter 0.15s ease;
+    cursor: pointer;
   }
 
-  .play-btn.btn-peach {
-    background: linear-gradient(180deg, #F59D90 0%, #E77C70 100%);
-    border-bottom-color: #C75B50;
-  }
+  .play-btn.btn-peach  { background: linear-gradient(180deg, var(--peach-btn-top), var(--peach-btn-bot));   border-bottom-color: var(--peach-btn-lip); }
+  .play-btn.btn-mint   { background: linear-gradient(180deg, var(--mint-btn-top), var(--mint-btn-bot));     border-bottom-color: var(--mint-btn-lip); }
+  .play-btn.btn-butter { background: linear-gradient(180deg, var(--butter-btn-top), var(--butter-btn-bot)); border-bottom-color: var(--butter-btn-lip); }
+  .play-btn.btn-choco  { background: linear-gradient(180deg, var(--choco-btn-top), var(--choco-btn-bot));   border-bottom-color: var(--choco-btn-lip); }
+  .play-btn.btn-gold   { background: linear-gradient(180deg, var(--gold-btn-top), var(--gold-btn-bot));     border-bottom-color: var(--gold-btn-lip); }
 
-  .play-btn.btn-mint {
-    background: linear-gradient(180deg, #6EC9AB 0%, #52AE91 100%);
-    border-bottom-color: #39886F;
-  }
+  .play-btn:hover { filter: brightness(1.06); transform: translateY(-2px); }
+  .play-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
 
-  .play-btn.btn-butter {
-    background: linear-gradient(180deg, #F3B963 0%, #E39B3E 100%);
-    border-bottom-color: #BA7822;
-  }
-
-  .play-btn.btn-choco {
-    background: linear-gradient(180deg, #A486D0 0%, #8968B9 100%);
-    border-bottom-color: #684996;
-  }
-
-  .play-btn.btn-gold {
-    background: linear-gradient(180deg, #7FB4EA 0%, #6096D1 100%);
-    border-bottom-color: #4274AC;
-  }
-
-  .play-btn:hover {
-    filter: brightness(1.05);
-    transform: translateY(-2px);
-  }
-
-  .play-btn:active {
-    transform: translateY(1px);
-  }
-
-  /* Coming Soon Storybook Card */
-  .coming-soon-card {
-    position: relative;
-    background: linear-gradient(165deg, #FFFDF8 0%, #FAF2E1 100%);
-    border: 2.5px dashed #B9A07D;
-    border-radius: 26px 22px 24px 28px / 22px 26px 28px 20px;
-    padding: 14px 12px 14px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 3px 5px 0px rgba(186, 160, 126, 0.22);
-  }
-
-  .coming-soon-media {
-    position: relative;
+  .empty-state {
     width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 18px 15px 20px 16px / 16px 19px 15px 18px;
-    overflow: hidden;
-    background: #FBF5E8;
-    border: 2px dashed rgba(185, 160, 125, 0.75);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .coming-soon-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .coming-soon-body {
-    padding: 16px 10px 10px;
+    max-width: 560px;
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-  }
-
-  .coming-soon-title {
+    padding: 36px 24px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px dashed #AFC9E5;
+    border-radius: 26px;
     font-family: 'Fredoka', sans-serif;
     font-size: 20px;
-    font-weight: 700;
-    color: var(--plum-dark);
-    margin-bottom: 4px;
+    color: var(--ink-soft);
   }
 
-  .coming-soon-text {
-    font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 16px;
-    color: var(--ink-soft);
-    max-width: 240px;
+  @media (max-width: 980px) {
+    .game-card {
+      flex: 0 1 calc((100% - clamp(18px, 2.2vw, 28px)) / 2);
+      min-width: 250px;
+    }
+    .header-controls {
+      align-items: flex-start;
+    }
   }
 
-  .status-msg {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 44px 20px;
-    color: var(--ink-soft);
-    font-weight: 700;
-    background: var(--paper);
-    border-radius: 22px;
-    border: 2px dashed var(--border-warm);
+  @media (max-width: 640px) {
+    .arcade-header {
+      border-radius: 26px;
+      padding: 14px 16px;
+    }
+    .header-controls {
+      width: 100%;
+      align-items: stretch;
+    }
+    .control-row-top {
+      width: 100%;
+    }
+    .search-box, .search-input {
+      flex: 1;
+      width: 100%;
+    }
+    .tab-mode-toggle {
+      align-self: flex-end;
+    }
+    .game-card {
+      flex: 0 1 100%;
+      max-width: 100%;
+    }
   }
+
+  /* ===== ui-ux-pro-max & frontend-design REFINEMENTS ===== */
+  body {
+    background-image:
+      radial-gradient(rgba(122, 168, 214, 0.2) 1.5px, transparent 1.5px),
+      linear-gradient(160deg, #E1F2FF 0%, #EEF4FF 55%, #FFF8EC 100%) !important;
+    background-size: 24px 24px, 100% 100% !important;
+  }
+
+  .arcade-title-focused {
+    color: #2B3F56 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+  .title-accent-pill {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(180deg, #F0806A 0%, #D95B44 100%);
+    color: #FFFFFF;
+    font-size: 0.78em;
+    padding: 2px 15px 4px;
+    border-radius: 16px;
+    border: 2.5px solid #FFFFFF;
+    border-bottom: 4px solid #B3422D;
+    box-shadow: 0 4px 10px rgba(179, 66, 45, 0.22);
+    transform: rotate(-1.5deg);
+    text-shadow: 0 1px 2px rgba(90, 28, 16, 0.25);
+  }
+
+  /* High-contrast WCAG AA PLAY buttons (bright pastel feel + crisp legibility) */
+  .play-btn {
+    transition: transform 0.14s ease, filter 0.14s ease !important;
+    min-height: 48px !important;
+    text-shadow: none !important;
+  }
+  .play-btn.btn-peach  { background: linear-gradient(180deg, #DF6A52 0%, #C64E37 100%) !important; border-bottom-color: #9C3824 !important; color: #FFFFFF !important; }
+  .play-btn.btn-mint   { background: linear-gradient(180deg, #86DFD2 0%, #63C7B8 100%) !important; border-bottom-color: #3E998B !important; color: #123C36 !important; }
+  .play-btn.btn-butter { background: linear-gradient(180deg, #FFE078 0%, #F2BE36 100%) !important; border-bottom-color: #C79214 !important; color: #4A3006 !important; }
+  .play-btn.btn-choco  { background: linear-gradient(180deg, #8C62CE 0%, #7046B5 100%) !important; border-bottom-color: #522E8C !important; color: #FFFFFF !important; }
+  .play-btn.btn-gold   { background: linear-gradient(180deg, #FAD466 0%, #EAB22B 100%) !important; border-bottom-color: #BA8410 !important; color: #4A3006 !important; }
+
+  /* Crisp visible focus indicators for keyboard & switch access */
+  .filter-pill:focus-visible,
+  .play-btn:focus-visible,
+  .icon-btn:focus-visible,
+  .tab-mode-toggle:focus-visible {
+    outline: 3px solid #2F6DB5 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 6px rgba(47, 109, 181, 0.22) !important;
+  }
+
+  .featured-crown {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Calmer motion: single clean entrance + instant tactile press */
+  .decor-item { animation: none !important; opacity: 0.52 !important; }
+
 </style>
 </head>
 <body>
-  <div class="hub-wrap">
-    <header class="storybook-header">
-      <!-- Hand-drawn SVG corner sparkles -->
-      <svg class="header-doodle-left" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M20 4 C21 14, 24 17, 34 18 C24 19, 21 22, 20 32 C19 22, 16 19, 6 18 C16 17, 19 14, 20 4 Z" fill="#FFD97D" stroke="#8C7563" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
-      <svg class="header-doodle-right" viewBox="0 0 50 36" fill="none" aria-hidden="true">
-        <path d="M6 26 C14 14, 24 12, 34 20" stroke="#8C7563" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>
-        <path d="M36 6 L38 12 L44 13 L39 17 L40 23 L35 19 L30 22 L32 16 L28 12 L34 12 Z" fill="#F9C3B8" stroke="#8C7563" stroke-width="1.8" stroke-linejoin="round"/>
-      </svg>
+  <!-- Ambient soft arcade clouds & pastel stars -->
+  <div class="ambient-decor" aria-hidden="true">
 
-      <div class="header-brand">
-        <div class="mascot-frame">
-          <img src="site-assets/watercolor_header_mascot.jpg" alt="Storybook Hedgehog Mascot" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+    <svg class="decor-item d4" style="top:14%; left:6%; width:26px;" viewBox="0 0 32 32" fill="none">
+      <path d="M16 3l3.6 8.3L28 13l-6.6 5.6L23.4 27 16 22.3 8.6 27l2-8.4L4 13l8.4-1.7L16 3Z" fill="#FFE07D"/>
+    </svg>
+    <svg class="decor-item d2" style="top:42%; right:3.5%; width:26px;" viewBox="0 0 32 32" fill="none">
+      <path d="M16 3l3.6 8.3L28 13l-6.6 5.6L23.4 27 16 22.3 8.6 27l2-8.4L4 13l8.4-1.7L16 3Z" fill="#B5E4F7"/>
+    </svg>
+    <svg class="decor-item d3" style="bottom:20%; right:7%; width:22px;" viewBox="0 0 32 32" fill="none">
+      <path d="M16 3l3.6 8.3L28 13l-6.6 5.6L23.4 27 16 22.3 8.6 27l2-8.4L4 13l8.4-1.7L16 3Z" fill="#FFD1B8"/>
+    </svg>
+  </div>
+
+  <div class="hub-wrap">
+    <header class="arcade-header">
+      <div class="brand-group">
+        <div class="mascot-badge">
+          <img src="site-assets/watercolor_header_mascot.jpg" alt="Bobo the Hedgehog Mascot" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <span class="mascot-fallback">🦔</span>
         </div>
-        <div class="header-text">
-          <span class="header-kicker">✨ Miss Tse's Storybook Corner</span>
-          <div class="title-wrap">
-            <h1 class="section-heading">English Learning Games</h1>
-            <svg class="hand-underline" viewBox="0 0 260 12" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M3 7 Q 65 2, 130 7 T 257 6" fill="none" stroke="#F4A261" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
-            </svg>
-          </div>
-          <p class="header-sub">Fun classroom &amp; iPad adventures for P2 and P6</p>
+        <div class="brand-copy">
+          <h1 class="arcade-title arcade-title-focused">
+            <span>Miss Tse's English</span>
+            <span class="title-accent-pill">Arcade</span>
+          </h1>
+          <p class="arcade-subtitle">Enjoy learning English with fun!</p>
         </div>
       </div>
 
-      <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter games by grade">
-        <button class="filter-btn active" data-filter="all" type="button">✨ All</button>
-        <button class="filter-btn" data-filter="P2" type="button">🐣 P2</button>
-        <button class="filter-btn" data-filter="P6" type="button">🍫 P6</button>
+      <div class="header-controls">
+        <div class="control-row-top">
+          <label class="search-box" aria-label="Search games">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search games..." autocomplete="off" />
+          </label>
+          <button type="button" id="btnFullscreen" class="icon-btn" title="Fullscreen" aria-label="Toggle fullscreen">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"></path>
+            </svg>
+          </button>
+        </div>
+        <button type="button" id="tabModeToggle" class="tab-mode-toggle" aria-pressed="false" title="Switch between opening games in same tab or new tab" style="background:none;border:0;">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span id="tabModeLabel">Open in new tab</span>
+        </button>
       </div>
     </header>
 
+    <nav class="filter-bar" id="filterBar" role="tablist" aria-label="Filter games"></nav>
+
     <main class="games-grid" id="gamesGrid">
-      <div class="status-msg">Opening the storybook shelf...</div>
+      <div class="empty-state">Opening the arcade shelf...</div>
     </main>
   </div>
 
   <script>
     (function () {
+      const FALLBACK_GAMES = [
+        {
+          id: "p2a-ch6-verb-form",
+          level: "P2",
+          chapter: "Ch 6",
+          title: "Hedgie's Ice Cream Catch!",
+          topic: "Present Simple Verbs (+s / +es / +ies)",
+          emoji: "🍦",
+          accent: "peach",
+          coverImage: "site-assets/p2_game_preview_16x10.png",
+          url: "https://tsemilo.github.io/english-games-studio/p2a-ch6-verb-form.html",
+          localUrl: "./p2a-ch6-verb-form.html"
+        },
+        {
+          id: "p2a-ch6-verb-forms-3-stages",
+          level: "P2",
+          chapter: "Ch 6",
+          title: "Super Verb Adventure!",
+          topic: "Present Simple Verbs (+s / +es / +ies) · 3 Stages",
+          emoji: "🦸",
+          accent: "mint",
+          coverImage: "site-assets/p2a_ch6_verb_forms_3_stages_preview_16x10.png",
+          url: "https://tsemilo.github.io/english-games-studio/p2a-ch6-verb-forms-3-stages.html",
+          localUrl: "./p2a-ch6-verb-forms-3-stages.html"
+        },
+        {
+          id: "p2a-ch6-bobo-jobs",
+          level: "P2",
+          chapter: "Ch 6",
+          title: "Super Job Challenges!",
+          topic: "Jobs & Duties · Dress-Up & Verb Challenge",
+          emoji: "📸",
+          accent: "butter",
+          coverImage: "site-assets/p2a_ch6_bobo_jobs_preview_16x10.png",
+          url: "https://tsemilo.github.io/english-games-studio/p2a-ch6-bobo-jobs.html",
+          localUrl: "./p2a-ch6-bobo-jobs.html"
+        },
+        {
+          id: "p6-chocolate-factory-reading",
+          level: "P6",
+          chapter: "Ch 6",
+          title: "Chocolate Factory Reading",
+          topic: "Second Conditional (If I were..., I would...)",
+          emoji: "🍫",
+          accent: "choco",
+          coverImage: "site-assets/p6_game_preview_16x10.png",
+          url: "https://tsemilo.github.io/english-games-studio/P6_Chocolate_Factory_Adventure.html",
+          localUrl: "./P6_Chocolate_Factory_Adventure.html"
+        },
+        {
+          id: "p6-second-conditional",
+          level: "P6",
+          chapter: "Ch 6",
+          title: "Type 1 & 2 Conditional",
+          topic: "First & Second Conditional Adventure",
+          emoji: "🔑",
+          accent: "gold",
+          coverImage: "site-assets/p6-second-conditional_preview_16x10.png",
+          url: "https://tsemilo.github.io/english-games-studio/p6-second-conditional.html",
+          localUrl: "./p6-second-conditional.html"
+        },
+        {
+          id: "tenses-challenge",
+          level: "All",
+          chapter: "Grammar",
+          title: "Tenses Challenge",
+          topic: "7 Tenses · Adaptive Difficulty & Time Clues",
+          emoji: "🚀",
+          accent: "gold",
+          coverImage: "site-assets/tenses-challenge_preview.png",
+          url: "https://tsemilo.github.io/english-games-studio/tenses-challenge.html",
+          localUrl: "./tenses-challenge.html"
+        }
+      ];
+
       const grid = document.getElementById('gamesGrid');
-      const filterTabs = document.getElementById('filterTabs');
+      const filterBar = document.getElementById('filterBar');
+      const searchInput = document.getElementById('searchInput');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const tabModeToggle = document.getElementById('tabModeToggle');
+      const tabModeLabel = document.getElementById('tabModeLabel');
+
       let allGames = [];
       let activeFilter = 'all';
+      let searchQuery = '';
+      let openInNewTab = localStorage.getItem('arcade_open_new_tab') === 'true';
 
       function escapeHtml(str) {
         return String(str || '')
@@ -561,91 +830,125 @@
           .replace(/"/g, '&quot;');
       }
 
-      function updateTabCounts() {
+      function syncTabToggleUI() {
+        tabModeToggle.classList.toggle('is-new', openInNewTab);
+        tabModeToggle.setAttribute('aria-pressed', String(openInNewTab));
+        tabModeLabel.textContent = 'Open in new tab';
+      }
+
+      tabModeToggle.addEventListener('click', () => {
+        openInNewTab = !openInNewTab;
+        localStorage.setItem('arcade_open_new_tab', String(openInNewTab));
+        syncTabToggleUI();
+        renderGames();
+      });
+
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderGames();
+      });
+
+      function renderFilters() {
         const p2Count = allGames.filter(g => g.level === 'P2' || g.level === 'All').length;
         const p6Count = allGames.filter(g => g.level === 'P6' || g.level === 'All').length;
-        const buttons = filterTabs.querySelectorAll('.filter-btn');
-        buttons.forEach(btn => {
-          const f = btn.getAttribute('data-filter');
-          if (f === 'all') btn.textContent = `✨ All (${allGames.length})`;
-          if (f === 'P2') btn.textContent = `🐣 P2 (${p2Count})`;
-          if (f === 'P6') btn.textContent = `🍫 P6 (${p6Count})`;
-        });
+        const chapters = [...new Set(allGames.map(g => g.chapter).filter(Boolean))];
+
+        const pills = [
+          { key: 'all', label: `All (${allGames.length})`, icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.7.9-4.9 4.7 1.2 6.7L12 17.7 6.1 20.9l1.2-6.7-4.9-4.7 6.7-.9L12 2.5z"/></svg>`, cls: 'p-all' },
+          { key: 'P2', label: `P2 (${p2Count})`, cls: 'p-p2' },
+          { key: 'P6', label: `P6 (${p6Count})`, cls: 'p-p6' },
+          ...chapters.map(ch => ({ key: 'ch:' + ch, label: ch, cls: 'p-ch' }))
+        ];
+
+        filterBar.innerHTML = pills.map(p => `
+          <button type="button" class="filter-pill ${p.cls} ${activeFilter === p.key ? 'active' : ''}" data-filter="${escapeHtml(p.key)}" role="tab" aria-selected="${activeFilter === p.key}">
+            ${p.icon || ''}${escapeHtml(p.label)}
+          </button>
+        `).join('');
+      }
+
+      filterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        activeFilter = btn.getAttribute('data-filter');
+        renderFilters();
+        renderGames();
+      });
+
+      function resolveGameHref(game) {
+        const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (isLocal && game.localUrl) return game.localUrl;
+        if (!openInNewTab && game.localUrl) return game.localUrl;
+        return game.url || game.localUrl || '#';
       }
 
       function renderGames() {
-        const visible = activeFilter === 'all'
-          ? allGames
-          : allGames.filter(g => g.level === activeFilter || g.level === 'All');
+        const filtered = allGames.filter(g => {
+          if (activeFilter === 'P2' && g.level !== 'P2' && g.level !== 'All') return false;
+          if (activeFilter === 'P6' && g.level !== 'P6' && g.level !== 'All') return false;
+          if (activeFilter.startsWith('ch:') && g.chapter !== activeFilter.slice(3)) return false;
+          if (searchQuery) {
+            const hay = `${g.title} ${g.topic} ${g.level} ${g.chapter || ''}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+          }
+          return true;
+        });
 
-        if (!visible.length) {
-          grid.innerHTML = '<div class="status-msg">No games found for this level yet!</div>';
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="empty-state">No games match your search yet! Try another word.</div>';
           return;
         }
 
-        const cardsHtml = visible.map(game => {
-          const isP2 = game.level === 'P2';
-          const pillClass = isP2 ? 'pill-p2' : 'pill-p6';
-          const accent = game.accent || (isP2 ? 'peach' : 'choco');
+        grid.innerHTML = filtered.map(game => {
+          const accent = game.accent || (game.level === 'P2' ? 'peach' : 'choco');
           const levelText = game.chapter ? `${game.level} · ${game.chapter}` : game.level;
+          const href = resolveGameHref(game);
+          const targetAttr = openInNewTab ? ' target="_blank" rel="noopener noreferrer"' : '';
           const mediaHtml = game.coverImage
             ? `<img src="${escapeHtml(game.coverImage)}" alt="${escapeHtml(game.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="card-emoji-fallback" style="display:none;">${escapeHtml(game.emoji || '🎮')}</div>`
             : `<div class="card-emoji-fallback">${escapeHtml(game.emoji || '🎮')}</div>`;
 
           return `
-            <article class="game-card">
-              <div class="washi-tape tape-${escapeHtml(accent)}" aria-hidden="true"></div>
-              <div class="card-media accent-${escapeHtml(accent)}">
-                <span class="level-pill ${pillClass}">${escapeHtml(levelText)}</span>
-                ${game.badge ? `<span class="feature-pill">${escapeHtml(game.badge)}</span>` : ''}
+            <article class="game-card theme-${escapeHtml(accent)} ${game.featured ? 'is-featured' : ''}">
+              <div class="card-media">
+                <span class="grade-pill gp-${escapeHtml(accent)}">${escapeHtml(levelText)}</span>
+                ${game.featured ? '<span class="featured-crown"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18l1.6-9.5 4.9 4.2L12 5l2.5 7.7 4.9-4.2L21 18H3zm0 2h18v2H3v-2z"/></svg> Featured</span>' : ''}
                 ${mediaHtml}
               </div>
               <div class="card-body">
-                <h3 class="card-title">${escapeHtml(game.title)}</h3>
+                <h2 class="card-title">${escapeHtml(game.title)}</h2>
                 <p class="card-topic">${escapeHtml(game.topic)}</p>
-                <a class="play-btn btn-${escapeHtml(accent)}" href="${escapeHtml(game.url)}" target="_blank" rel="noopener noreferrer">Play Now ▶</a>
+                <a class="play-btn btn-${escapeHtml(accent)}" href="${escapeHtml(href)}"${targetAttr}>PLAY <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1l11.4-7.2c.7-.4.7-1.5 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8z"/></svg></a>
               </div>
             </article>
           `;
         }).join('');
-
-        const comingSoonHtml = activeFilter === 'all' ? `
-          <article class="coming-soon-card">
-            <div class="coming-soon-media">
-              <img src="site-assets/watercolor_coming_soon.jpg" alt="More Games Coming Soon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="card-emoji-fallback" style="display:none;">🌟</div>
-            </div>
-            <div class="coming-soon-body">
-              <h3 class="coming-soon-title">More Games Coming Soon!</h3>
-              <p class="coming-soon-text">Miss Tse is crafting new English adventures for P2 &amp; P6. Stay tuned!</p>
-            </div>
-          </article>
-        ` : '';
-
-        grid.innerHTML = cardsHtml + comingSoonHtml;
       }
 
-      filterTabs.addEventListener('click', function (e) {
-        const btn = e.target.closest('.filter-btn');
-        if (!btn) return;
-        filterTabs.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.getAttribute('data-filter');
-        renderGames();
-      });
+      syncTabToggleUI();
 
       fetch('./games.json?v=' + Date.now())
         .then(res => {
-          if (!res.ok) throw new Error('Failed to load games.json');
+          if (!res.ok) throw new Error('Failed to load');
           return res.json();
         })
         .then(data => {
-          allGames = Array.isArray(data) ? data : [];
-          updateTabCounts();
+          allGames = Array.isArray(data) && data.length ? data : FALLBACK_GAMES;
+          renderFilters();
           renderGames();
         })
         .catch(() => {
-          grid.innerHTML = '<div class="status-msg">Could not load games list. Please refresh the page.</div>';
+          allGames = FALLBACK_GAMES;
+          renderFilters();
+          renderGames();
         });
     })();
   </script>

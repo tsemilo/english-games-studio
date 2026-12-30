@@ -80,6 +80,7 @@
    - **英語語音輔助**：優先內建瀏覽器 `Web Speech API`（`speechSynthesis`）英文朗讀功能，並提供開關／重聽按鈕。
    - **友善容錯**：答錯時給予鼓勵與提示（或「再試一次」），避免強硬扣分打擊較弱學生。
    - **老師控制列**：提供「`⛶` 全螢幕按鈕」、「重新開始」、「靜音開關」、「提示開關」或「顯示學習重點回顧」等實用小功能。
+   - **強制自動套用設計 Skills（老師已設定）**：往後每次**設計或美化任何網頁、展示頁或課堂遊戲**時，無需老師提醒，必須主動呼叫並運用 **`ui-ux-pro-max`**（對比度 WCAG AA、觸控目標 ≥44px、`:focus-visible` 鍵盤焦點、SVG 圖示一致性）與 **`frontend-design`**（視覺焦點、去蕪存菁背景、清晰字體層級與實體按鍵動態）來檢視與實作。
 8. **GitHub Pages 課堂發佈目標（老師已設定）**：
    - 老師確認無變更並推送後，統一發佈於 GitHub Repository **`tsemilo/english-games-studio`**（`https://github.com/tsemilo/english-games-studio`）的根目錄。
    - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。

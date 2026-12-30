@@ -1379,49 +1379,349 @@
       filter: brightness(1.08);
     }
 
+
+  /* ===== SUPER VERB ADVENTURE ARCADE UPGRADE ===== */
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: #BFE8FF !important;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.38) 2px, transparent 2px),
+      repeating-conic-gradient(from -10deg at 50% 42%, rgba(255, 255, 255, 0.24) 0deg 12deg, transparent 12deg 24deg),
+      linear-gradient(180deg, #9DD9FB 0%, #D9F2FF 55%, #FFF6DF 100%) !important;
+    background-size: 20px 20px, 100% 100%, 100% 100% !important;
+    touch-action: manipulation;
+  }
+  .arcade-topbar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 12px clamp(14px, 3vw, 34px) 0 !important;
+  }
+  .arcade-topbar-inner {
+    width: min(94vw, 1360px) !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  .top-left-group, .top-right-group {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hub-back-pill {
+    background: linear-gradient(180deg, #FFFFFF 0%, #E7F3FF 100%) !important;
+    border: 3px solid #7EB4E2 !important;
+    border-bottom: 5px solid #5D92C2 !important;
+    color: #2E4F70 !important;
+    text-decoration: none !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+    padding: 8px 18px !important;
+    border-radius: 999px !important;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .arcade-rules-pill {
+    background: linear-gradient(180deg, #FFE888 0%, #FFD054 100%) !important;
+    border: 3px solid #DA9F2A !important;
+    border-bottom: 5px solid #BD8214 !important;
+    color: #543706 !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+    padding: 8px 18px !important;
+    border-radius: 999px !important;
+  }
+  .icon-circle {
+    width: 48px !important; height: 48px !important;
+    padding: 0 !important; border-radius: 50% !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    font-size: 21px !important; border-width: 3px !important; border-bottom-width: 5px !important;
+  }
+  .icon-circle.sound-on { background: linear-gradient(180deg, #B5F0D8, #83DFBA) !important; border-color: #4AA886 !important; border-bottom-color: #368B6C !important; }
+  .settings-gear-btn { background: linear-gradient(180deg, #E2CEFF, #C5A8F7) !important; border-color: #8E69CB !important; border-bottom-color: #724EB0 !important; }
+  .fullscreen-icon-btn { background: linear-gradient(180deg, #FFF7DC, #FFE6B0) !important; border-color: #D7AE62 !important; border-bottom-color: #B98C3C !important; }
+
+  .main-wrap { padding-top: 8px !important; }
+  .card-shell {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: min(94vw, 1220px) !important;
+    padding: 8px !important;
+  }
+
+  .sv-hero-marquee {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EC 100%) !important;
+    border: 3.5px solid #4F6E8E !important;
+    border-bottom: 7px solid #3C5673 !important;
+    border-radius: 28px !important;
+    padding: clamp(14px, 2vw, 22px) clamp(20px, 3vw, 38px) !important;
+    width: min(90vw, 820px) !important;
+    margin: 6px auto clamp(20px, 2.8vh, 28px) !important;
+    position: relative !important;
+    box-shadow: 0 12px 24px rgba(52, 84, 118, 0.16) !important;
+  }
+  .home-kicker {
+    background: linear-gradient(180deg, #FFE888, #FFD054) !important;
+    border: 2.5px solid #D39B28 !important;
+    color: #543706 !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(13px, 1.2vw, 16px) !important;
+    font-weight: 700 !important;
+    padding: 4px 16px !important;
+    border-radius: 999px !important;
+    margin-bottom: 6px !important;
+  }
+  .sv-title-split {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(32px, 4.3vw, 56px) !important;
+    font-weight: 700 !important;
+    line-height: 1.08 !important;
+    -webkit-text-stroke: 2px #2B3F56;
+    paint-order: stroke fill;
+    text-shadow: 0 4px 0 rgba(43, 63, 86, 0.25) !important;
+  }
+  .sv-blue { color: #4A9AE6; }
+  .sv-coral { color: #F0735B; }
+  .sv-sub-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    background: #F4EFE4 !important;
+    border: 2px solid #DDD2BE !important;
+    border-radius: 999px !important;
+    padding: 5px 18px !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(14px, 1.3vw, 17px) !important;
+    font-weight: 600 !important;
+    color: #3D4E63 !important;
+    margin-top: 8px !important;
+  }
+  .sv-chip {
+    padding: 2px 10px; border-radius: 8px; color: #FFF; font-weight: 700; font-size: 0.92em;
+  }
+  .c-s { background: #4A9AE6; }
+  .c-es { background: #EE735B; }
+  .c-ies { background: #52B89A; }
+
+  .sv-stages-grid {
+    gap: clamp(14px, 2vw, 24px) !important;
+    max-width: 1040px !important;
+    margin: 0 auto !important;
+  }
+  .sv-stages-grid .stage-card {
+    border-width: 3.5px !important;
+    border-bottom-width: 8px !important;
+    border-radius: 26px !important;
+    padding: 22px 16px 16px !important;
+    text-align: center !important;
+    position: relative !important;
+    box-shadow: 0 12px 24px rgba(52, 84, 118, 0.14) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .sv-stages-grid .stage-card.st1 { background: #FFF2EC !important; border-color: #EE886D !important; border-bottom-color: #D4664B !important; }
+  .sv-stages-grid .stage-card.st2 { background: #ECF7FF !important; border-color: #63A8E2 !important; border-bottom-color: #4688C4 !important; }
+  .sv-stages-grid .stage-card.st3 { background: #ECFBF3 !important; border-color: #61C49E !important; border-bottom-color: #43A37E !important; }
+  .sv-top-pill {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    font-family: 'Fredoka', sans-serif !important; font-weight: 700 !important; font-size: 15px !important;
+    padding: 4px 18px !important; border-radius: 999px !important; color: #FFF !important;
+    border: 2.5px solid #FFFFFF !important; box-shadow: 0 4px 8px rgba(0,0,0,0.14) !important;
+  }
+  .st1 .sv-top-pill { background: #EE7A5F !important; }
+  .st2 .sv-top-pill { background: #549FE0 !important; }
+  .st3 .sv-top-pill { background: #4EB88F !important; }
+  .sv-stages-grid h3 {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(20px, 1.8vw, 24px) !important;
+    color: #2B3F56 !important; margin: 10px 0 2px !important;
+  }
+  .sv-short-desc {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(14px, 1.25vw, 17px) !important;
+    font-weight: 600 !important; color: #546982 !important; margin: 0 0 8px !important;
+  }
+  .sv-card-stars { font-size: 26px; letter-spacing: 3px; }
+  .sv-card-stars .st-off { color: #C5D2DF; }
+
+  .sv-start-wrap { text-align: center; margin-top: clamp(18px, 2.6vh, 26px); }
+  .sv-big-start {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(20px, 1.9vw, 26px) !important;
+    font-weight: 700 !important;
+    background: linear-gradient(180deg, #FF997A 0%, #EA6F54 100%) !important;
+    border: 3.5px solid #FFFFFF !important;
+    border-bottom: 6px solid #C65037 !important;
+    color: #FFFFFF !important;
+    padding: 13px 40px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 10px 20px rgba(202, 84, 58, 0.28) !important;
+  }
+
+  /* Stage 2 Gameplay card matching p2_super_verb_gameplay_mockup */
+  .sv-s2-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EC 100%) !important;
+    border: 4px solid #549FE0 !important;
+    border-bottom: 9px solid #3C7FBD !important;
+    border-radius: 28px !important;
+    padding: clamp(18px, 2.6vw, 30px) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: clamp(18px, 2.8vw, 32px) !important;
+    box-shadow: 0 14px 28px rgba(52, 84, 118, 0.16) !important;
+    flex-wrap: wrap !important;
+  }
+  .sv-s2-art {
+    width: clamp(150px, 18vw, 230px);
+    height: clamp(150px, 18vw, 230px);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid #E5D4B8;
+    background: #FFFDF8;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(80, 62, 42, 0.12);
+    margin: 0 auto;
+  }
+  .sv-s2-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sv-s2-content { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 14px; }
+  .sv-subject-glow {
+    background: linear-gradient(180deg, #FFE888, #FFD054) !important;
+    border: 3px solid #E0A223 !important;
+    color: #2B3F56 !important;
+    box-shadow: 0 0 0 6px rgba(255, 224, 125, 0.42) !important;
+    border-radius: 16px !important;
+    padding: 4px 16px !important;
+  }
+  .sv-inline-hint {
+    background: #FFF6DC !important;
+    border: 2.5px solid #F0CC70 !important;
+    border-radius: 16px !important;
+    color: #5C4312 !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+    margin: 0 !important;
+  }
+  .sv-opts-row { gap: clamp(12px, 1.8vw, 20px) !important; margin-top: 18px !important; }
+  .sv-opt {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(22px, 2vw, 28px) !important;
+    font-weight: 700 !important;
+    border-width: 3.5px !important;
+    border-bottom-width: 7px !important;
+    border-radius: 22px !important;
+    padding: 14px 24px !important;
+    position: relative !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 10px !important;
+  }
+  .sv-opt-letter {
+    position: absolute; top: -10px; left: -10px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #FFFFFF; border: 2.5px solid currentColor;
+    font-size: 16px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .opt-coral { background: linear-gradient(180deg, #FFD2C4, #FFB5A0) !important; border-color: #E27A62 !important; color: #4A2218 !important; }
+  .opt-mint  { background: linear-gradient(180deg, #C0F3DF, #92E4C4) !important; border-color: #4FAE8D !important; color: #164C3A !important; }
+  .opt-lav   { background: linear-gradient(180deg, #E2D5FF, #CBB5FB) !important; border-color: #8F6ED0 !important; color: #362261 !important; }
+  .opt-sky   { background: linear-gradient(180deg, #CFEAFF, #A9D6FB) !important; border-color: #549FE0 !important; color: #1D4163 !important; }
+
+  /* Settings Modal */
+  .sv-settings-modal {
+    position: fixed; inset: 0; background: rgba(34, 52, 74, 0.44);
+    backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px;
+  }
+  .sv-settings-modal.open { display: flex; }
+  .sv-settings-card {
+    width: min(92vw, 460px); background: linear-gradient(180deg, #FFFFFF, #F4F9FF);
+    border: 3.5px solid #6DA8DC; border-bottom: 8px solid #4A82B5; border-radius: 28px;
+    padding: 20px 22px; box-shadow: 0 22px 44px rgba(34, 52, 74, 0.25);
+  }
+  .sv-settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .sv-settings-head h2 { font-family: 'Fredoka', sans-serif; font-size: 24px; color: #2B3F56; margin: 0; }
+  .sv-close-btn { width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid #B7D3EB; background: #FFF; font-size: 18px; font-weight: 800; cursor: pointer; }
+  .sv-setting-block { background: #FFF; border: 2px solid #DCE9F5; border-radius: 18px; padding: 12px 14px; margin-bottom: 12px; }
+  .sv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sv-setting-label { font-family: 'Fredoka', sans-serif; font-size: 16px; font-weight: 700; color: #364E69; }
+  .sv-stage-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+
+  /* ===== QA POLISH: Fit cleanly inside 1280x720 + clean blank pill ===== */
+  .sv-hero-marquee {
+    padding: 12px 26px 14px !important;
+    margin: 2px auto 18px !important;
+  }
+  .sv-title-split { font-size: clamp(28px, 3.7vw, 48px) !important; margin: 2px 0 !important; }
+  .sv-stages-grid .stage-card { padding: 18px 14px 12px !important; }
+  .sv-stages-grid .stage-art-box { height: clamp(110px, 16vh, 148px) !important; }
+  .sv-start-wrap { margin-top: 14px !important; }
+  .sv-big-start { padding: 11px 36px !important; }
+  .sv-clean-blank {
+    display: inline-block !important;
+    min-width: 118px !important;
+    border-bottom: 4px dashed #E05A4F !important;
+    text-align: center !important;
+    line-height: 1.1 !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    border-radius: 10px 10px 4px 4px !important;
+    padding: 2px 10px !important;
+  }
+
 </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body>
 
   <!-- PERSISTENT TOP TEACHER CONTROL BAR -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-and-nav">
-        <div class="brand-chip" onclick="switchStage('home')" title="Back to Home">
-          <span>🦸</span>
-          <span>Super Verbs &amp; Jobs</span>
-        </div>
-        <nav class="nav-tabs" aria-label="Game Stages">
-          <button type="button" class="nav-tab active" id="nav-home" onclick="switchStage('home')">🏠 Home</button>
-          <button type="button" class="nav-tab" id="nav-stage1" onclick="switchStage('stage1')">1️⃣ Stage 1</button>
-          <button type="button" class="nav-tab" id="nav-stage2" onclick="switchStage('stage2')">2️⃣ Stage 2</button>
-          <button type="button" class="nav-tab" id="nav-stage3" onclick="switchStage('stage3')">🏁 Stage 3</button>
-        </nav>
+  <header class="topbar arcade-topbar">
+    <div class="topbar-inner arcade-topbar-inner">
+      <div class="top-left-group">
+        <a href="./games-hub.html" class="tool-pill hub-back-pill" title="Back to Games Arcade">🏠 Games</a>
+        <button type="button" class="tool-pill rules-btn arcade-rules-pill" id="rules-btn" onclick="toggleRulesModal(true)">📖 Rules</button>
       </div>
+      <div class="top-right-group">
+        <button type="button" class="tool-pill icon-circle sound-on" id="sound-toggle-btn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+        <button type="button" class="tool-pill icon-circle settings-gear-btn" id="btn-s-settings" onclick="toggleSVSettings(true)" title="Teacher Settings">⚙️</button>
+        <button type="button" class="tool-pill icon-circle fullscreen-icon-btn" id="btn-fullscreen" title="Fullscreen" onclick="toggleFullscreen()">⛶</button>
+      </div>
+    </div>
+  </header>
 
-      <div class="teacher-tools">
-        <div class="qcount-box" id="qcount-control" title="Questions in Stage 1 &amp; 2">
-          <span>Qs:</span>
+  <!-- Settings Modal holding Stage tabs, Qs count, and Hint toggle -->
+  <div id="sv-settings-modal" class="sv-settings-modal" role="dialog" aria-modal="true" aria-label="Game Settings" onclick="if(event.target===this)toggleSVSettings(false)">
+    <div class="sv-settings-card">
+      <div class="sv-settings-head">
+        <h2>⚙️ Game Settings</h2>
+        <button type="button" class="sv-close-btn" onclick="toggleSVSettings(false)">✕</button>
+      </div>
+      <div class="sv-setting-block">
+        <div class="sv-setting-label">🎮 Jump to Stage</div>
+        <div class="sv-stage-tabs">
+          <button type="button" class="nav-tab active" id="nav-home" onclick="switchStage('home');toggleSVSettings(false)">🏠 Home</button>
+          <button type="button" class="nav-tab" id="nav-stage1" onclick="switchStage('stage1');toggleSVSettings(false)">1️⃣ Stage 1</button>
+          <button type="button" class="nav-tab" id="nav-stage2" onclick="switchStage('stage2');toggleSVSettings(false)">2️⃣ Stage 2</button>
+          <button type="button" class="nav-tab" id="nav-stage3" onclick="switchStage('stage3');toggleSVSettings(false)">3️⃣ Stage 3</button>
+        </div>
+      </div>
+      <div class="sv-setting-block sv-row">
+        <span class="sv-setting-label">📝 Questions</span>
+        <div class="qcount-group">
           <button type="button" class="qcount-btn" id="qbtn-5" onclick="setQuestionCount(5)">5</button>
           <button type="button" class="qcount-btn active" id="qbtn-8" onclick="setQuestionCount(8)">8</button>
           <button type="button" class="qcount-btn" id="qbtn-12" onclick="setQuestionCount(12)">12</button>
         </div>
-
-        <button type="button" class="tool-pill hint-on" id="hint-toggle-btn" onclick="toggleHint()">
-          💡 Hint: ON
-        </button>
-
-        <button type="button" class="tool-pill rules-btn" id="rules-btn" onclick="toggleRulesModal(true)">
-          📖 Rules
-        </button>
-
-        <button type="button" class="tool-pill sound-on" id="sound-toggle-btn" onclick="toggleMute()">
-          🔊 Sound
-        </button>
-        <button type="button" class="tool-pill" id="btn-fullscreen" title="Fullscreen" onclick="toggleFullscreen()">⛶ Full</button>
+      </div>
+      <div class="sv-setting-block sv-row">
+        <span class="sv-setting-label">💡 Subject Clues</span>
+        <button type="button" class="tool-pill hint-on" id="hint-toggle-btn" onclick="toggleHint()">💡 Hint: ON</button>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- MAIN APP CONTAINER -->
   <main class="main-wrap">
@@ -2183,68 +2483,98 @@
     // =========================================================================
     // 7. HOME SCREEN
     // =========================================================================
+        const SV_STARS_KEY = "super_verb_stage_stars_v1";
+    function loadSVStars() {
+      try {
+        const d = JSON.parse(localStorage.getItem(SV_STARS_KEY) || "{}");
+        return { 1: Number(d[1] || 0), 2: Number(d[2] || 0), 3: Number(d[3] || 0) };
+      } catch (e) { return { 1: 0, 2: 0, 3: 0 }; }
+    }
+    function saveSVStar(stageNum, starsEarned) {
+      const cur = loadSVStars();
+      if (starsEarned > (cur[stageNum] || 0)) {
+        cur[stageNum] = Math.min(3, starsEarned);
+        try { localStorage.setItem(SV_STARS_KEY, JSON.stringify(cur)); } catch (e) {}
+      }
+    }
+    function renderStageStarsHTML(count) {
+      let out = '<div class="sv-card-stars">';
+      for (let i = 1; i <= 3; i++) {
+        out += i <= count ? '<span class="st-on">⭐</span>' : '<span class="st-off">☆</span>';
+      }
+      return out + '</div>';
+    }
+    function toggleSVSettings(open) {
+      const m = document.getElementById("sv-settings-modal");
+      if (m) m.classList.toggle("open", !!open);
+    }
+    function getStage2Image(q) {
+      const s = ((q.subjectPlain || "") + " " + (q.tail || "")).toLowerCase();
+      if (s.includes("football")) return "./games/assets/bobo-jobs/work_sam_football.jpg";
+      if (s.includes("policewoman")) return "./games/assets/bobo-jobs/work_policewoman.jpg";
+      if (s.includes("waitresses")) return "./games/assets/bobo-jobs/work_two_waitresses.jpg";
+      if (s.includes("firem")) return "./games/assets/bobo-jobs/work_fireman.jpg";
+      if (s.includes("policem")) return "./games/assets/bobo-jobs/work_policeman.jpg";
+      if (s.includes("doctor") || s.includes("hospital")) return "./games/assets/bobo-jobs/work_doctor.jpg";
+      if (s.includes("nurse")) return "./games/assets/bobo-jobs/work_nurse.jpg";
+      if (s.includes("bus")) return "./games/assets/bobo-jobs/work_bus_driver.jpg";
+      if (s.includes("letter") || s.includes("postm")) return "./games/assets/bobo-jobs/work_postman.jpg";
+      if (s.includes("english") || s.includes("teacher") || s.includes("school")) return "./games/assets/bobo-jobs/work_teacher.jpg";
+      if (s.includes("waiter") || s.includes("food")) return "./games/assets/bobo-jobs/work_waiter.jpg";
+      if (s.includes("housewife") || s.includes("dishes") || s.includes("floor") || s.includes("house") || s.includes("mother")) return "./games/assets/bobo-jobs/work_housewife.jpg";
+      return "./games/assets/bobo-jobs/work_teacher.jpg";
+    }
+
     function renderHome() {
       const root = document.getElementById("app-root");
+      const st = loadSVStars();
       root.innerHTML = `
-        <div class="home-header">
-          <div class="home-kicker">🦸 Primary 2 English • Jobs &amp; Simple Present Tense</div>
-          <h1 class="home-title">Super Verb Ending Adventure!</h1>
-          <p class="home-sub">
-            Put a <span class="word-inline"><span class="hl-suf">-s</span> / <span class="hl-suf">-es</span> / <span class="hl-suf">-ies</span></span>
-            Super Cape on verbs after <strong>He / She / It</strong>!
+        <div class="home-header sv-hero-marquee">
+          <div class="home-kicker">P2 English • Jobs &amp; Verbs</div>
+          <h1 class="home-title sv-title-split"><span class="sv-blue">Super Verb</span> <span class="sv-coral">Adventure!</span></h1>
+          <p class="home-sub sv-sub-pill">
+            <span class="sv-chip c-s">-s</span>
+            <span class="sv-chip c-es">-es</span>
+            <span class="sv-chip c-ies">-ies</span>
+            <span>Pick the right verb ending!</span>
           </p>
         </div>
 
-        <div class="stages-grid">
+        <div class="stages-grid sv-stages-grid">
           <div class="stage-card st1" onclick="switchStage('stage1')">
-            <div>
-              <div class="stage-card-top">
-                <span class="stage-pill">STAGE 1</span>
-                <span style="font-size:1.4rem;">🦸</span>
-              </div>
-              <div class="stage-art-box">
-                <img src="${IMG_STAGE1}" alt="Cute child superhero with red cape and star wand" />
-              </div>
-              <h3>Verb Power-Up</h3>
-              <p>Compare <strong>I / They</strong> vs <strong>He / She</strong> and pick the right verb ending!</p>
+            <span class="stage-pill sv-top-pill">STAGE 1</span>
+            <div class="stage-art-box">
+              <img src="${IMG_STAGE1}" alt="Cute child superhero with red cape and star wand" />
             </div>
-            <div class="stage-tag">✨ Highlighted Clues • ⭐ x2 Bonus</div>
+            <h3>Verb Power-Up</h3>
+            <p class="sv-short-desc">Pick -s / -es / -ies</p>
+            ${renderStageStarsHTML(st[1])}
           </div>
 
           <div class="stage-card st2" onclick="switchStage('stage2')">
-            <div>
-              <div class="stage-card-top">
-                <span class="stage-pill">STAGE 2</span>
-                <span style="font-size:1.4rem;">🕵️</span>
-              </div>
-              <div class="stage-art-box">
-                <img src="${IMG_STAGE2}" alt="Cute kid detective with firefighter and doctor" />
-              </div>
-              <h3>Sentence Detective</h3>
-              <p>Check <strong>1 person</strong> vs <strong>2+ people</strong> in job sentences!</p>
+            <span class="stage-pill sv-top-pill">STAGE 2</span>
+            <div class="stage-art-box">
+              <img src="${IMG_STAGE2}" alt="Cute kid detective with firefighter and doctor" />
             </div>
-            <div class="stage-tag">🔊 Auto Read Aloud • 💡 Smart Hints</div>
+            <h3>Sentence Detective</h3>
+            <p class="sv-short-desc">Find the subject clue!</p>
+            ${renderStageStarsHTML(st[2])}
           </div>
 
           <div class="stage-card st3" onclick="switchStage('stage3')">
-            <div>
-              <div class="stage-card-top">
-                <span class="stage-pill">STAGE 3</span>
-                <span style="font-size:1.4rem;">🏆</span>
-              </div>
-              <div class="stage-art-box">
-                ${SVG_STAGE3}
-              </div>
-              <h3>Team Time Sprint</h3>
-              <p>Two job teams take turns in a <strong>30s or 60s</strong> classroom challenge!</p>
+            <span class="stage-pill sv-top-pill">STAGE 3</span>
+            <div class="stage-art-box">
+              ${SVG_STAGE3}
             </div>
-            <div class="stage-tag">⏱️ 30s / 60s Turns • Pure Challenge</div>
+            <h3>Team Time Sprint</h3>
+            <p class="sv-short-desc">Beat the timer!</p>
+            ${renderStageStarsHTML(st[3])}
           </div>
         </div>
 
-        <div style="text-align:center;">
-          <button type="button" class="primary-cta" onclick="switchStage('stage1')">
-            🚀 Start Stage 1 (${state.questionCount} Questions)
+        <div class="sv-start-wrap">
+          <button type="button" class="primary-btn sv-big-start" onclick="switchStage('stage1')">
+            🚀 Start Stage 1
           </button>
         </div>
       `;
@@ -2434,6 +2764,7 @@
     }
 
     function renderStage1Summary() {
+      saveSVStar(1, state.s1Stars >= state.s1Queue.length * 10 ? 3 : (state.s1Stars > 0 ? 2 : 1));
       const root = document.getElementById("app-root");
       root.innerHTML = `
         <div style="text-align:center; padding:14px 8px;">
@@ -2506,18 +2837,21 @@
 
       const blankHTML = state.s2Solved
         ? `<span class="blank-pill filled">${formatOptionHTML(q.correct, q.base, true)}</span>`
-        : `<span class="blank-pill">_______</span>`;
+        : `<span class="blank-pill sv-clean-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`;
 
       const baseClueHTML = `<span class="base-clue-pill">(${formatBaseVerbHTML(q.base, true)})</span>`;
 
+      const letters = ["A", "B", "C", "D"];
+      const optThemes = ["opt-coral", "opt-mint", "opt-lav", "opt-sky"];
       const optionsHTML = q.options.map((opt, idx) => {
         const isWrong = state.s2WrongTries.includes(opt);
         const isCorrectBtn = state.s2Solved && opt === q.correct;
-        const cls = isCorrectBtn ? "option-btn correct" : (isWrong ? "option-btn wrong" : "option-btn");
+        const cls = isCorrectBtn ? `option-btn sv-opt correct` : (isWrong ? `option-btn sv-opt wrong` : `option-btn sv-opt ${optThemes[idx % optThemes.length]}`);
         const disabledAttr = (state.s2Solved || isWrong) ? "disabled" : "";
         return `
           <button type="button" class="${cls}" ${disabledAttr} onclick="answerStage2(${idx})">
-            ${formatOptionHTML(opt, q.base, true)}
+            <span class="sv-opt-letter">${letters[idx] || ""}</span>
+            <span>${formatOptionHTML(opt, q.base, true)}</span>
           </button>
         `;
       }).join("");
@@ -2554,18 +2888,22 @@
           <button type="button" class="listen-btn" onclick="speakStage2Current()">🔊 Read Aloud</button>
         </div>
 
-        <div class="sentence-stage-box">
-          <div class="sentence-line">
-            <span class="subject-box">${peopleBadge}<span>${subjectContent}</span></span>
-            ${blankHTML}
-            ${!state.s2Solved ? baseClueHTML : ""}
-            <span>${q.tail}</span>
+        <div class="sentence-stage-box sv-s2-card">
+          <div class="sv-s2-art">
+            <img src="${getStage2Image(q)}" alt="${q.subjectPlain}" onerror="this.parentElement.style.display='none'" />
+          </div>
+          <div class="sv-s2-content">
+            <div class="sentence-line">
+              <span class="subject-box sv-subject-glow">${peopleBadge}<span>${subjectContent}</span></span>
+              ${blankHTML}
+              ${!state.s2Solved ? baseClueHTML : ""}
+              <span>${q.tail}</span>
+            </div>
+            ${state.hintOn ? `<div class="hint-strip sv-inline-hint">${hintText}</div>` : ""}
           </div>
         </div>
 
-        ${state.hintOn ? `<div class="hint-strip">${hintText}</div>` : ""}
-
-        <div class="options-row">
+        <div class="options-row sv-opts-row">
           ${optionsHTML}
         </div>
 
@@ -2652,6 +2990,7 @@
     }
 
     function renderStage2Summary() {
+      saveSVStar(2, state.s2Stars >= state.s2Queue.length * 10 ? 3 : (state.s2Stars > 0 ? 2 : 1));
       const root = document.getElementById("app-root");
       root.innerHTML = `
         <div style="text-align:center; padding:14px 8px;">

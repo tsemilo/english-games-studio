@@ -1252,7 +1252,177 @@
       filter: brightness(1.08);
     }
 
+
+  /* ===== SUPER JOB CHALLENGES ARCADE SCRAPBOOK UPGRADE ===== */
+  body {
+    font-family: 'Fredoka', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: #FFF4E6 !important;
+    background-image:
+      radial-gradient(rgba(235, 195, 150, 0.25) 1.5px, transparent 1.5px),
+      linear-gradient(135deg, #FFEFE0 0%, #FFF8E3 48%, #E4F8F2 100%) !important;
+    background-size: 24px 24px, 100% 100% !important;
+    touch-action: manipulation;
+  }
+
+  .topbar {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .bobo-ribbon-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+    color: #364B63;
+    background: linear-gradient(90deg, #FFD2C4 0%, #FFF3B8 50%, #C6F3E4 100%);
+    border: 3px solid #FFFFFF;
+    border-bottom: 5px solid rgba(112, 134, 160, 0.35);
+    padding: 5px 20px;
+    border-radius: 999px;
+    box-shadow: 0 6px 14px rgba(80, 65, 50, 0.14);
+    transform: rotate(-1.5deg);
+    white-space: nowrap;
+  }
+
+  .bobo-home-medal {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(180deg, #FFD0BE 0%, #F7A089 100%) !important;
+    border: 3px solid #FFFFFF !important;
+    border-bottom: 5px solid #D9765E !important;
+    box-shadow: 0 5px 10px rgba(217, 118, 94, 0.28) !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 22px !important;
+  }
+
+  .tab-btn {
+    font-family: 'Fredoka', sans-serif !important;
+    font-weight: 700 !important;
+    border-width: 3px !important;
+    border-bottom-width: 6px !important;
+    border-radius: 20px 20px 10px 10px !important;
+    transition: transform 0.15s ease !important;
+  }
+  .tab-btn[data-tab="stage1"] {
+    background: linear-gradient(180deg, #B5E4FF 0%, #8FD2FA 100%) !important;
+    border-color: #5DA4D6 !important;
+    color: #1F4466 !important;
+  }
+  .tab-btn[data-tab="stage2"] {
+    background: linear-gradient(180deg, #FFC8C8 0%, #FFA8AE 100%) !important;
+    border-color: #DF7B84 !important;
+    color: #5E2229 !important;
+  }
+  .tab-btn[data-tab="album"] {
+    background: linear-gradient(180deg, #FFF0A6 0%, #FFE073 100%) !important;
+    border-color: #DFB13E !important;
+    color: #543D08 !important;
+  }
+  .tab-btn.active {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 16px rgba(60, 72, 92, 0.16) !important;
+  }
+
+  /* Bigger, bolder 3D option pills */
+  .option-btn, .opt-btn, .choice-btn, .s1-option, .s2-option {
+    font-family: 'Fredoka', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: clamp(19px, 1.75vw, 25px) !important;
+    border-width: 3.5px !important;
+    border-bottom-width: 7px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 6px 14px rgba(80, 68, 56, 0.14) !important;
+    transition: transform 0.13s ease, filter 0.13s ease !important;
+  }
+  .option-btn:hover, .opt-btn:hover, .choice-btn:hover, .s1-option:hover, .s2-option:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+  }
+  .option-btn:active, .opt-btn:active, .choice-btn:active, .s1-option:active, .s2-option:active {
+    transform: translateY(2px);
+  }
+
+  /* Highlighted sentence bar & coral verb endings */
+  .sentence-bar, .s1-sentence-bar, .s2-sentence-bar {
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(20px, 1.9vw, 27px) !important;
+    font-weight: 700 !important;
+    border-width: 3px !important;
+    border-bottom-width: 6px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EE 100%) !important;
+    box-shadow: 0 6px 16px rgba(96, 78, 58, 0.12) !important;
+  }
+
+  .super-photo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(180deg, #FFE888, #FFD054);
+    border: 2.5px solid #D99F26;
+    color: #543706;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-left: 8px;
+    box-shadow: 0 3px 8px rgba(217, 159, 38, 0.25);
+  }
+
+  @media (max-width: 980px) {
+    .bobo-ribbon-title { display: none; }
+  }
+
+
+  /* ===== QA POLISH: Single-row topbar fitting 1280x720 cleanly ===== */
+  .topbar {
+    flex-wrap: nowrap !important;
+    padding: 6px 8px !important;
+    gap: 8px !important;
+  }
+  .tabs-bar {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    flex-shrink: 1 !important;
+  }
+  .tab-btn {
+    padding: 8px 14px !important;
+    font-size: clamp(14px, 1.25vw, 17px) !important;
+    white-space: nowrap !important;
+  }
+  .bobo-ribbon-title {
+    font-size: clamp(15px, 1.35vw, 19px) !important;
+    padding: 4px 14px !important;
+    transform: rotate(-1deg) !important;
+    flex-shrink: 1 !important;
+  }
+  .controls-bar {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  .controls-bar .medal-btn, .bobo-home-medal {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 19px !important;
+  }
+  .main-card, .board-shell, .stage-board {
+    max-height: calc(100dvh - 82px) !important;
+  }
+
 </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="camera-flash" id="cameraFlash"></div>
@@ -1282,7 +1452,9 @@
         </button>
       </nav>
 
+      <div class="bobo-ribbon-title" aria-hidden="true">Super Job Challenges!</div>
       <div class="controls-bar">
+        <a href="./games-hub.html" class="medal-btn bobo-home-medal" title="Back to Games Arcade" aria-label="Back to Games Arcade">🏠</a>
         <!-- Sky-Blue Watercolor Sound Medal (Exact Preview Match) -->
         <button class="medal-btn" id="btnSound" title="Sound On/Off" onclick="toggleSound()">
           <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1516,7 +1688,7 @@
           <div class="album-header">
             <h2>
               <img src="data:image/png;base64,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" alt="" />
-              <span>Bobo's Polaroid Job Album (<span id="albumCountLabel">0/9</span>)</span>
+              <span>Bobo's Polaroid Job Album (<span id="albumCountLabel">0/9</span>)</span> <span id="superPhotographerBadge" class="super-photo-badge" style="display:none;">👑 Super Photographer!</span>
             </h2>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button class="btn-soft" onclick="switchTab('stage1')">Back to Stage 1</button>
@@ -1688,12 +1860,32 @@
     let s1Order = buildInitialOrder();
     let s1Idx = 0;
     let s1Answered = false;
+    const BOBO_SAVE_KEY = "bobo_jobs_album_v1";
     let unlockedSet = new Set();
 
     let s2Order = [...JOB_DATA.map((_, i) => i)];
     let s2Idx = 0;
     let s2Step = "verb";
     let s2CompletedSet = new Set();
+
+    function loadBoboAlbum() {
+      try {
+        const raw = localStorage.getItem(BOBO_SAVE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (Array.isArray(d.unlocked)) d.unlocked.forEach(x => unlockedSet.add(x));
+        if (Array.isArray(d.s2Done)) d.s2Done.forEach(x => s2CompletedSet.add(x));
+      } catch (e) {}
+    }
+    function saveBoboAlbum() {
+      try {
+        localStorage.setItem(BOBO_SAVE_KEY, JSON.stringify({
+          unlocked: [...unlockedSet],
+          s2Done: [...s2CompletedSet]
+        }));
+      } catch (e) {}
+    }
+    loadBoboAlbum();
 
     let audioCtx = null;
     function getCtx() {
@@ -2081,7 +2273,7 @@
       }
 
       s1Answered = true;
-      unlockedSet.add(item.id);
+      unlockedSet.add(item.id); saveBoboAlbum();
       btn.classList.add("correct-glow");
       document.querySelectorAll("#s1OptionsList .sticker-opt").forEach(b => b.disabled = true);
 
@@ -2325,7 +2517,7 @@
         return;
       }
 
-      s2CompletedSet.add(item.id);
+      s2CompletedSet.add(item.id); saveBoboAlbum();
       s2Step = "done";
       playSuccessChime();
       spawnConfetti();
@@ -2363,6 +2555,7 @@
 
     // ===== ALBUM TAB =====
     function renderAlbum() {
+      const spb = document.getElementById("superPhotographerBadge"); if (spb) spb.style.display = unlockedSet.size >= JOB_DATA.length ? "inline-flex" : "none";
       document.getElementById("albumCountLabel").textContent = `${unlockedSet.size}/${JOB_DATA.length}`;
       const grid = document.getElementById("albumGrid");
       grid.innerHTML = "";
@@ -2460,7 +2653,7 @@
     }
 
     function resetAll() {
-      unlockedSet.clear();
+      unlockedSet.clear(); try { localStorage.removeItem(BOBO_SAVE_KEY); } catch (e) {}
       s2CompletedSet.clear();
       s1Order = buildInitialOrder();
       s2Order = shuffle(JOB_DATA.map((_, i) => i));
