@@ -149,7 +149,7 @@
 - **難度分級**：
   - `lvl: 1`：基本 `have/has + V3` 與明顯線索詞。
   - `lvl: 2`：`since` vs `for`、`not / verb` + `[yet]`（`hasn't / haven't + V3`）、疑問句 `Have/Has … V3`。
-  - `lvl: 3`：**動詞三態防混淆題**（如 `go → went → gone`, `eat → ate → eaten`, `see → saw → seen`, `write → wrote → written`），干擾項故意放入 `V2`（如 `went`, `ate`, `saw`, `wrote`），並**必須在 `c` 欄寫三態提示**；以及含 `never` 的詞序題（可配合 `show`、`tiText`、`blankText`）。
+  - `lvl: 3`：**動詞三態防混淆題**（如 `go → went → gone`, `eat → ate → eaten`, `see → saw → seen`, `write → wrote → written`），干擾項故意放入 `V2`（如 `went`, `ate`, `saw`, `wrote`），並**必須在 `c` 欄寫三態提示**；以及含 `[never]` 的雙空格題（`___ [never] ___` → `has … tried`），**原則上不在句子中提前印出 `has`/`have`**，讓學生完整練習 `has/have + past participle` 結構。
 - **範例**：
   - `aff / L3`：`I ___ three dumplings [just] — I am full!`｜`b: eat`｜`a: have eaten`｜`c: eat → ate → eaten. Use have + eaten with "just"!`
   - `aff / L2`：`s: We have lived in Hong Kong [since 2018].`｜`show: We ___ in Hong Kong [since 2018].`｜`tiText: since 2018`｜`b: live`｜`a: have lived`
