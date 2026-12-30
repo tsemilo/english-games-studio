@@ -123,8 +123,7 @@
   - 干擾項可針對 `am / is / are` 配錯、漏掉 `going to`、或錯用過去式／`will`（注意：若語境已明確寫 `[planned]` 或 `[bought tickets]`，則 `will` 才能算錯）。
 - **範例**：
   - `aff / L1`：`We [bought tickets], so we ___ Disneyland [tomorrow].`｜`b: visit`｜`a: are going to visit`｜`d: visited | visit | were visiting`
-  - `neg / L2`：`[Tonight], Leo ___ stay up late because he has school.`｜`b: not / stay`｜`a: isn't going to stay`｜`d: doesn't stay | didn't stay | aren't going to stay`
-  - *(校對小提醒：現有第 5 點範例若句子出現 `stay` 重複，Gemini 校對時可順手修正並記在 `review_note`！)*
+  - `neg / L2`：`[Tonight], Leo ___ up late because he has school.`｜`b: not / stay`｜`a: isn't going to stay`｜`d: doesn't stay | didn't stay | aren't going to stay`
 
 ---
 
@@ -146,13 +145,17 @@
 - **遊戲內預設提示（`clue`）**：`Experience or result up to now — use have / has + past participle.`
 - **核准時間提示字（`[...]`）**：
   - `[already]`, `[just]`, `[yet]`（否定／疑問）, `[since]` / `[since 2018]`（時間點）, `[for three years]` / `[for five years]`（一段時間）, `[never]`, `[once]`, `[twice]`, `[many times]`
+- **重要結構規則（嚴格遵守）**：
+  - **`has` / `have` 是 Present Perfect 的核心結構，禁止在句子中提前印出 `has` 或 `have`**（含肯定、否定與疑問句）。
+  - 當句子含 `[already]`、`[just]`、`[never]` 並插在助動詞與過去分詞中間時，**必須使用雙空格**：`___ [already] ___`、`___ [just] ___`、`___ [never] ___`，答案與 3 個干擾項皆以 ` … `（空格 + 全形刪節號 `…` + 空格）分隔。
 - **難度分級**：
   - `lvl: 1`：基本 `have/has + V3` 與明顯線索詞。
   - `lvl: 2`：`since` vs `for`、`not / verb` + `[yet]`（`hasn't / haven't + V3`）、疑問句 `Have/Has … V3`。
-  - `lvl: 3`：**動詞三態防混淆題**（如 `go → went → gone`, `eat → ate → eaten`, `see → saw → seen`, `write → wrote → written`），干擾項故意放入 `V2`（如 `went`, `ate`, `saw`, `wrote`），並**必須在 `c` 欄寫三態提示**；以及含 `[never]` 的雙空格題（`___ [never] ___` → `has … tried`），**原則上不在句子中提前印出 `has`/`have`**，讓學生完整練習 `has/have + past participle` 結構。
+  - `lvl: 3`：**動詞三態防混淆題**（如 `go → went → gone`, `eat → ate → eaten`, `see → saw → seen`, `write → wrote → written`, `drink → drank → drunk`），干擾項故意放入 `V2`（如 `went`, `ate`, `saw`, `wrote`, `drank`），並**必須在 `c` 欄寫三態提示**；以及含 `[never]` 的雙空格題。
 - **範例**：
-  - `aff / L3`：`I ___ three dumplings [just] — I am full!`｜`b: eat`｜`a: have eaten`｜`c: eat → ate → eaten. Use have + eaten with "just"!`
-  - `aff / L2`：`s: We have lived in Hong Kong [since 2018].`｜`show: We ___ in Hong Kong [since 2018].`｜`tiText: since 2018`｜`b: live`｜`a: have lived`
+  - `aff / L1 (雙空格)`：`Amy ___ [already] ___ her bedroom.`｜`b: clean`｜`a: has … cleaned`｜`d: have … cleaned | has … clean | is … clean`
+  - `aff / L3 (動詞三態)`：`I ___ three dumplings [just] — I am full!`｜`b: eat`｜`a: have eaten`｜`c: eat → ate → eaten. Use have + eaten with "just"!`
+  - `aff / L3 (雙空格 + never)`：`Ben ___ [never] ___ sushi before — this is his first time!`｜`b: try`｜`a: has … tried`｜`d: have … tried | did … try | is … trying`｜`c: Use has / have + never + past participle for life experiences!`
 
 ---
 
@@ -165,6 +168,7 @@
 - [ ] 每個線索詞都用 `[...]` 標示；每個空格都是 `___`；雙空格答案／干擾項都使用 **` … `**（含前後空格與全形刪節號 `…`）。
 - [ ] `a`、`d1`、`d2`、`d3` **4 個選項互不重複**，且**只有 `a` 完全正確**。
 - [ ] `simple_present` 的 L3 狀態動詞題、`simple_past` 與 `present_perfect` 的 L3 動詞三態題，都保有簡淺的英文 `c` 提示。
+- [ ] `present_perfect` 題目的句子中**沒有**提前印出 `has` 或 `have`；遇到 `already` / `just` / `never` 置中時，統一使用雙空格 `___ [副詞] ___` + 答案 ` … `。
 - [ ] 所有修正與新增原因都清楚記在 `review_note` 欄（例如：`Fixed duplicate word "stay"` / `New question`）。
 
 ---
@@ -180,6 +184,7 @@
 >    - 3 個干擾項 `d1/d2/d3` 是否全部明確錯誤、沒有重複、也沒有雙解；
 >    - `future_going_to` 是否有清楚的「已計畫」語境，不會和 `future_will` 混淆；
 >    - `simple_present` 的狀態動詞題與 `simple_past` / `present_perfect` 的動詞三態題是否有正確保留 `c` 提示；
->    - 雙空格疑問句是否使用 ` … `（空格 + `…` + 空格）。
+>    - `present_perfect` 句子是否**沒有提前印出 `has`/`have`**（遇 `already`/`just`/`never` 置中請用雙空格 `___ [副詞] ___`）；
+>    - 雙空格答案／干擾項是否使用 ` … `（空格 + `…` + 空格）。
 > 3. 所有修改請在 **`review_note`** 欄簡短寫明修改原因。
 > 4. 若要新增題目，請加在表格底部，每個時態遵守 **70% `aff` / 20% `neg` / 10% `q`** 的比例，並輸出為完整可下載的 `.xlsx` 檔案。
