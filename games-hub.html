@@ -859,13 +859,13 @@
       function renderFilters() {
         const p2Count = allGames.filter(g => g.level === 'P2' || g.level === 'All').length;
         const p6Count = allGames.filter(g => g.level === 'P6' || g.level === 'All').length;
-        const chapters = [...new Set(allGames.map(g => g.chapter).filter(Boolean))];
+        const grammarCount = allGames.filter(g => g.level === 'Grammar' || g.chapter === 'Grammar' || g.category === 'Grammar').length;
 
         const pills = [
           { key: 'all', label: `All (${allGames.length})`, icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.7.9-4.9 4.7 1.2 6.7L12 17.7 6.1 20.9l1.2-6.7-4.9-4.7 6.7-.9L12 2.5z"/></svg>`, cls: 'p-all' },
           { key: 'P2', label: `P2 (${p2Count})`, cls: 'p-p2' },
           { key: 'P6', label: `P6 (${p6Count})`, cls: 'p-p6' },
-          ...chapters.map(ch => ({ key: 'ch:' + ch, label: ch, cls: 'p-ch' }))
+          { key: 'Grammar', label: `Grammar (${grammarCount})`, cls: 'p-ch' }
         ];
 
         filterBar.innerHTML = pills.map(p => `
@@ -894,9 +894,9 @@
         const filtered = allGames.filter(g => {
           if (activeFilter === 'P2' && g.level !== 'P2' && g.level !== 'All') return false;
           if (activeFilter === 'P6' && g.level !== 'P6' && g.level !== 'All') return false;
-          if (activeFilter.startsWith('ch:') && g.chapter !== activeFilter.slice(3)) return false;
+          if (activeFilter === 'Grammar' && g.level !== 'Grammar' && g.chapter !== 'Grammar' && g.category !== 'Grammar') return false;
           if (searchQuery) {
-            const hay = `${g.title} ${g.topic} ${g.level} ${g.chapter || ''}`.toLowerCase();
+            const hay = `${g.title} ${g.topic} ${g.level} ${g.category || ''} ${g.chapter || ''}`.toLowerCase();
             if (!hay.includes(searchQuery)) return false;
           }
           return true;
@@ -909,7 +909,9 @@
 
         grid.innerHTML = filtered.map(game => {
           const accent = game.accent || (game.level === 'P2' ? 'peach' : 'choco');
-          const levelText = game.chapter ? `${game.level} · ${game.chapter}` : game.level;
+          const levelText = (game.category === 'Grammar' || game.chapter === 'Grammar') && game.level === 'All'
+            ? 'Grammar'
+            : game.level;
           const href = resolveGameHref(game);
           const targetAttr = openInNewTab ? ' target="_blank" rel="noopener noreferrer"' : '';
           const mediaHtml = game.coverImage
