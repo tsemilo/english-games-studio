@@ -55,6 +55,7 @@ description: >-
 - **柔和音效**：可用 Web Audio API 合成輕快的答對／鼓勵音效，並於頂部放置明顯的「靜音開關」。
 
 ### 3. 學習鷹架與老師控制列
+- **返回展示頁 Home 按鈕（`<a href="./games-hub.html">`，強制必備）**：放置於頂部工具列明顯位置（與靜音／全螢幕並列，配色配合遊戲主題，點擊區 ≥44px × 44px，加上 `title="Back to Games Arcade"`、`aria-label="Back to Games Arcade"` 與 `:focus-visible` 樣式），方便一鍵返回 `games-hub.html`。
 - **一鍵全螢幕按鈕（`⛶` Fullscreen）**：讓電子黑板或電腦一鍵滿版呈現，隱藏瀏覽器分頁與網址列。
 - **提示開關（Hint）**：讓較弱學生或老師視情況開啟圖示／中文提示。
 - **模式／難度切換**（依需求）：如「練習模式（不計時、可無限重試）」與「挑戰模式」。

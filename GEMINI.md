@@ -79,7 +79,7 @@
      - 大按鈕、高對比、純觸控/點擊友善（不依賴滑鼠懸停 hover）。
    - **英語語音輔助**：優先內建瀏覽器 `Web Speech API`（`speechSynthesis`）英文朗讀功能，並提供開關／重聽按鈕。
    - **友善容錯**：答錯時給予鼓勵與提示（或「再試一次」），避免強硬扣分打擊較弱學生。
-   - **老師控制列**：提供「`⛶` 全螢幕按鈕」、「重新開始」、「靜音開關」、「提示開關」或「顯示學習重點回顧」等實用小功能。
+   - **老師控制列**：提供「**返回展示頁 Home 按鈕（`<a href="./games-hub.html">`，必備）**」、「`⛶` 全螢幕按鈕」、「重新開始」、「靜音開關」、「提示開關」或「顯示學習重點回顧」等實用小功能。其中 Home 按鈕必須放在頂部工具列明顯位置（建議位於聲音與全螢幕旁，觸控區 ≥44×44px，具 `aria-label="Back to Games Arcade"` 與 `:focus-visible` 外框，配色配合該遊戲主題），方便學生或老師一鍵返回 `games-hub.html`。
    - **強制自動套用設計 Skills（老師已設定）**：往後每次**設計或美化任何網頁、展示頁或課堂遊戲**時，無需老師提醒，必須主動呼叫並運用 **`ui-ux-pro-max`**（對比度 WCAG AA、觸控目標 ≥44px、`:focus-visible` 鍵盤焦點、SVG 圖示一致性）與 **`frontend-design`**（視覺焦點、去蕪存菁背景、清晰字體層級與實體按鍵動態）來檢視與實作。
 8. **GitHub Pages 課堂發佈目標（老師已設定）**：
    - 老師確認無變更並推送後，統一發佈於 GitHub Repository **`tsemilo/english-games-studio`**（`https://github.com/tsemilo/english-games-studio`）的根目錄。
