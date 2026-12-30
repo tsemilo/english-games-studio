@@ -2898,7 +2898,7 @@
 
   /* Each entry: { t: tenseId, s: sentence with [TI] and ___, b: baseVerb, a: answer, d: [3 distractors], k: 'aff'|'neg'|'q', lvl: 1|2|3, c?: customClue } */
   const BANK = [
-    // ---------------- SIMPLE PRESENT (24) ----------------
+    // ---------------- SIMPLE PRESENT (39) ----------------
     { t:"simple_present", s:"[Right now], Mia ___ ice cream — it is her favourite.", b:"like", a:"likes", d:["is liking","liked","will like"], k:"aff", lvl:3, c:"Feeling words like \"like\" usually do NOT use -ing!" },
     { t:"simple_present", s:"[At the moment], Sam ___ to drink some cold water.", b:"want", a:"wants", d:["is wanting","wanted","want"], k:"aff", lvl:3, c:"\"Want\" is a state verb — use Simple Present, not -ing!" },
     { t:"simple_present", s:"[Now], I ___ the right answer to this riddle!", b:"know", a:"know", d:["am knowing","knew","knows"], k:"aff", lvl:3, c:"Thinking words like \"know\" usually do NOT use -ing!" },
@@ -2923,6 +2923,21 @@
     { t:"simple_present", s:"Ben ___ late for school — he is [never] late.", b:"not / be", a:"isn't", d:["aren't","don't be","wasn't"], k:"neg", lvl:3, show:"Ben ___ late for school because he is [never] late.", tiText:"never" },
     { t:"simple_present", s:"___ Anna ___ her aunt [every Sunday]?", b:"visit", a:"Does … visit", d:["Do … visit","Is … visiting","Did … visit"], k:"q", lvl:2 },
     { t:"simple_present", s:"___ Amy ___ to the pool [every week]?", b:"go", a:"Does … go", d:["Do … go","Is … going","Did … go"], k:"q", lvl:2 },
+    { t:"simple_present", s:"Super Ben is a fireman. He ___ out fires [every day].", b:"put", a:"puts", d:["put","is putting","putted"], k:"aff", lvl:1 },
+    { t:"simple_present", s:"We are nurses. We ___ after sick people [every day].", b:"look", a:"look", d:["looks","are looking","looked"], k:"aff", lvl:1 },
+    { t:"simple_present", s:"I ___ to school by minibus [every morning].", b:"go", a:"go", d:["goes","am going","went"], k:"aff", lvl:1 },
+    { t:"simple_present", s:"I am a bus driver. I ___ a bus [every day].", b:"drive", a:"drive", d:["drives","am driving","drove"], k:"aff", lvl:1 },
+    { t:"simple_present", s:"Eric is a policeman. He [always] ___ bad people.", b:"catch", a:"catches", d:["catch","catchs","is catching"], k:"aff", lvl:2 },
+    { t:"simple_present", s:"Miss Wong is a waitress. She ___ food to people [every day].", b:"serve", a:"serves", d:["serve","is serving","served"], k:"aff", lvl:1 },
+    { t:"simple_present", s:"Mr Yip is a postman. He ___ letters to people [every morning].", b:"take", a:"takes", d:["take","is taking","took"], k:"aff", lvl:1 },
+    { t:"simple_present", s:"Mrs Wong is a housewife. She [always] ___ after her family.", b:"look", a:"looks", d:["look","is looking","looked"], k:"aff", lvl:2 },
+    { t:"simple_present", s:"Mr Chow ___ a taxi [every day].", b:"drive", a:"drives", d:["drive","is driving","drove"], k:"aff", lvl:1 },
+    { t:"simple_present", s:"Mary's mother is a teacher. She ___ Maths [every week].", b:"teach", a:"teaches", d:["teach","teachs","is teaching"], k:"aff", lvl:2 },
+    { t:"simple_present", s:"Ben ___ to school by minibus [every day] — he walks!", b:"not / go", a:"doesn't go", d:["don't go","isn't going","didn't go"], k:"neg", lvl:2 },
+    { t:"simple_present", s:"We ___ to school [on Sundays].", b:"not / go", a:"don't go", d:["doesn't go","aren't going","didn't go"], k:"neg", lvl:2 },
+    { t:"simple_present", s:"[Every Sunday], my dad ___ his car — he stays at home.", b:"not / drive", a:"doesn't drive", d:["don't drive","isn't driving","didn't drive"], k:"neg", lvl:2 },
+    { t:"simple_present", s:"___ Carol ___ bad people [every day]?", b:"catch", a:"Does … catch", d:["Do … catch","Does … catches","Is … catching"], k:"q", lvl:2 },
+    { t:"simple_present", s:"___ nurses ___ after sick people [every day]?", b:"look", a:"Do … look", d:["Does … look","Are … looking","Did … look"], k:"q", lvl:2 },
 
     // ---------------- PRESENT CONTINUOUS (20) ----------------
     { t:"present_continuous", s:"[Look!] Tom ___ a picture of a dinosaur.", b:"draw", a:"is drawing", d:["draws","drew","are drawing"], k:"aff", lvl:1 },
