@@ -147,14 +147,14 @@
   - `[already]`, `[just]`, `[yet]`（否定／疑問）, `[since]` / `[since 2018]`（時間點）, `[for three years]` / `[for five years]`（一段時間）, `[never]`, `[once]`, `[twice]`, `[many times]`
 - **重要結構規則（嚴格遵守）**：
   - **`has` / `have` 是 Present Perfect 的核心結構，禁止在句子中提前印出 `has` 或 `have`**（含肯定、否定與疑問句）。
-  - 當句子含 `[already]`、`[just]`、`[never]` 並插在助動詞與過去分詞中間時，**必須使用雙空格**：`___ [already] ___`、`___ [just] ___`、`___ [never] ___`，答案與 3 個干擾項皆以 ` … `（空格 + 全形刪節號 `…` + 空格）分隔。
+  - **`just`、`already`、`never` 位置規定（嚴格遵守）**：**不可放在句子後方**！必須放在 `has / have` 與過去分詞中間，統一寫成雙空格：**`___ [just] ___`**、**`___ [already] ___`**、**`___ [never] ___`**（例如：`I ___ [just] ___ three dumplings — I am full!`），答案與 3 個干擾項皆以 ` … `（空格 + 全形刪節號 `…` + 空格）分隔。
 - **難度分級**：
   - `lvl: 1`：基本 `have/has + V3` 與明顯線索詞。
   - `lvl: 2`：`since` vs `for`、`not / verb` + `[yet]`（`hasn't / haven't + V3`）、疑問句 `Have/Has … V3`。
-  - `lvl: 3`：**動詞三態防混淆題**（如 `go → went → gone`, `eat → ate → eaten`, `see → saw → seen`, `write → wrote → written`, `drink → drank → drunk`），干擾項故意放入 `V2`（如 `went`, `ate`, `saw`, `wrote`, `drank`），並**必須在 `c` 欄寫三態提示**；以及含 `[never]` 的雙空格題。
+  - `lvl: 3`：**動詞三態防混淆題**（如 `go → went → gone`, `eat → ate → eaten`, `see → saw → seen`, `write → wrote → written`, `drink → drank → drunk`），干擾項故意放入 `V2`（如 `has … went`, `have … ate`, `has … wrote`, `has … drank`），並**必須在 `c` 欄寫三態提示**；以及含 `[never]` 的雙空格題。
 - **範例**：
   - `aff / L1 (雙空格)`：`Amy ___ [already] ___ her bedroom.`｜`b: clean`｜`a: has … cleaned`｜`d: have … cleaned | has … clean | is … clean`
-  - `aff / L3 (動詞三態)`：`I ___ three dumplings [just] — I am full!`｜`b: eat`｜`a: have eaten`｜`c: eat → ate → eaten. Use have + eaten with "just"!`
+  - `aff / L3 (動詞三態 + 雙空格)`：`I ___ [just] ___ three dumplings — I am full!`｜`b: eat`｜`a: have … eaten`｜`d: have … ate | has … eaten | am … eat`｜`c: eat → ate → eaten. Use have + just + eaten!`
   - `aff / L3 (雙空格 + never)`：`Ben ___ [never] ___ sushi before — this is his first time!`｜`b: try`｜`a: has … tried`｜`d: have … tried | did … try | is … trying`｜`c: Use has / have + never + past participle for life experiences!`
 
 ---
