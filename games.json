@@ -58,5 +58,17 @@
     "accent": "gold",
     "coverImage": "site-assets/p6-second-conditional_preview.png",
     "url": "https://tsemilo.github.io/english-games-studio/p6-second-conditional.html"
+  },
+  {
+    "id": "tenses-challenge",
+    "level": "All",
+    "chapter": "Grammar",
+    "title": "Tenses Challenge",
+    "topic": "7 Tenses · Adaptive Difficulty & Time Clues",
+    "badge": "🚀 Space Time",
+    "emoji": "🚀",
+    "accent": "gold",
+    "coverImage": "site-assets/tenses-challenge_preview.png",
+    "url": "https://tsemilo.github.io/english-games-studio/tenses-challenge.html"
   }
 ]

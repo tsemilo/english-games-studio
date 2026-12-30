@@ -562,8 +562,8 @@
       }
 
       function updateTabCounts() {
-        const p2Count = allGames.filter(g => g.level === 'P2').length;
-        const p6Count = allGames.filter(g => g.level === 'P6').length;
+        const p2Count = allGames.filter(g => g.level === 'P2' || g.level === 'All').length;
+        const p6Count = allGames.filter(g => g.level === 'P6' || g.level === 'All').length;
         const buttons = filterTabs.querySelectorAll('.filter-btn');
         buttons.forEach(btn => {
           const f = btn.getAttribute('data-filter');
@@ -576,7 +576,7 @@
       function renderGames() {
         const visible = activeFilter === 'all'
           ? allGames
-          : allGames.filter(g => g.level === activeFilter);
+          : allGames.filter(g => g.level === activeFilter || g.level === 'All');
 
         if (!visible.length) {
           grid.innerHTML = '<div class="status-msg">No games found for this level yet!</div>';
