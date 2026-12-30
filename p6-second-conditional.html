@@ -160,7 +160,13 @@
   }
   .sound-btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
   .sound-btn:active { transform: translateY(2px); }
+  .sound-btn:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 2px; }
   .sound-btn.muted { opacity: 0.62; }
+  .home-btn {
+    text-decoration: none;
+    background: linear-gradient(180deg, #fffdf8 0%, #e7f3ff 100%);
+    border-color: #7eb4e2;
+  }
 
   /* Golden Ticket Progress Bar (Mockup 1 Star Style) */
   .ticket-bar-wrap {
@@ -992,8 +998,9 @@
       </button>
     </nav>
     <div class="nav-right">
+      <a href="./games-hub.html" id="homeBtn" class="sound-btn home-btn" title="Back to Games Arcade" aria-label="Back to Games Arcade">🏠</a>
       <button id="soundBtn" class="sound-btn" onclick="toggleSound()" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
-          <button id="fullscreenBtn" class="sound-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">⛶</button>
+      <button id="fullscreenBtn" class="sound-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">⛶</button>
     </div>
   </header>
 
