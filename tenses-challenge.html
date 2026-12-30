@@ -1659,7 +1659,7 @@
   }
   .rbar-row {
     display: grid;
-    grid-template-columns: minmax(118px, 1.1fr) 1fr 48px auto;
+    grid-template-columns: minmax(136px, 1.1fr) 1fr 48px 28px;
     align-items: center;
     gap: 8px;
     font-size: clamp(0.8rem, 1.15vw, 0.94rem);
@@ -1683,15 +1683,25 @@
   .rbar-fill.mid   { background: linear-gradient(90deg, #d97706, #fde047); }
   .rbar-fill.low   { background: linear-gradient(90deg, #dc2626, #fb923c); }
   .rbar-pct { text-align: right; color: #f0f9ff; font-weight: 900; }
+  .rbar-flag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+  }
   .focus-pill {
-    padding: 2px 8px;
-    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
     background: linear-gradient(180deg, #ff8c66, #e04f36);
     color: #fff;
-    font-size: 0.72rem;
+    font-size: 0.85rem;
     font-weight: 900;
-    letter-spacing: 0.4px;
-    box-shadow: 0 2px 6px rgba(224, 79, 54, 0.45);
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(224, 79, 54, 0.5);
   }
 
 
@@ -4123,7 +4133,7 @@
         <span class="rbar-name">${escapeHtml(e.name)}</span>
         <div class="rbar-track"><div class="rbar-fill ${cls}" style="width:${e.pct}%;"></div></div>
         <span class="rbar-pct">${e.pct}%</span>
-        <span>${showFocus ? '<span class="focus-pill">Focus!</span>' : ''}</span>
+        <span class="rbar-flag">${showFocus ? '<span class="focus-pill" title="Focus on this tense" aria-label="Focus on this tense">!</span>' : ''}</span>
       </div>`;
     }).join('');
   }
