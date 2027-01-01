@@ -11,10 +11,10 @@
   - `docs/STYLE_REFERENCE.md` & `docs/style-previews/`：遊戲視覺風格參考庫與 16:9 風格預覽圖。
   - `docs/prompts/new-game-template.md`：快速開始新遊戲的提問範本（複製貼上即可使用）。
 - `.agents/skills/design-english-game/`：英文學習遊戲的專業設計與程式規範。
-- `games-hub.html` & `games.json`：Google Sites 主頁嵌入的遊戲大廳與資料清單。
-- `site-assets/`：Google Sites 遊戲大廳卡片預覽截圖。
+- `games-hub.html` & `games.json`：遊戲大廳與資料清單（供 Netlify 工作平台直接連結）。
+- `site-assets/`：遊戲大廳卡片預覽截圖。
 - `games/assets/`：各遊戲開發時使用的原始圖片素材。
-- 根目錄 `*.html`：所有已發布於 GitHub Pages（並嵌入 Google Sites 分頁）的單一檔案 HTML 遊戲。
+- 根目錄 `*.html`：所有已發布於 GitHub Pages 的單一檔案 HTML 遊戲。
 
 ---
 

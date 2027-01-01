@@ -70,9 +70,7 @@ description: >-
 - **呼叫 `browser` 子代理進行實測與封面截圖**：開啟生成的 `.html` 檔案，實測**電子黑板（桌面寬螢幕）**與 **iPad 尺寸**下的按鈕大小、觸控間距與排版是否正常、無文字重疊或超出螢幕；確認正常後，擷取實機畫面並將完整遊戲置中、上下以柔和水彩粉彩漸層補齊為 **1:1 正方形（`1024×1024` 或 `1280×1280`）**，存至 `site-assets/<檔名>_preview.png`。
 - 回覆老師時，提供實機截圖與可點擊檔案連結，並**主動詢問是否還有新點子或需要微調的地方**，同時**主動提出可加做的延伸功能與目前覺得尚待完善／可優化的細節**。
 
-### 6. 100% 確認無變更後自動推送 GitHub 與同步 Google Sites（強制）
+### 6. 100% 確認無變更後自動推送 GitHub（強制）
 - **確認門檻**：生成遊戲後**先不推送至 GitHub**，待老師明確回覆「100% 確認無需再改」後，才在 `english-games-studio` 執行 `git pull --rebase origin main`、`git add`、`git commit` 與 `git push origin main`。
-- **同步 Google Sites**（`https://sites.google.com/d/1CcK2sjctO4yrmOXaZjxUs02VPQrEYzf5/edit` ➔ `https://sites.google.com/view/miss-tse-tse/home`）：
-  - 若於具備登入權限的電腦本機執行，自動開啟編輯器新增對應年級 **Full page embed** 分頁、於 **Home** 首頁新增遊戲卡片並上傳 `1:1` 正方形封面圖，截圖檢查無誤後發布。
-  - 若於無法登入個人 Google 帳號的遠端雲端對話執行，則明確提供內嵌網址、`1:1` 正方形封面圖與建議卡片文字，方便老師一鍵貼上。
+- **更新遊戲大廳**：同步更新根目錄 `games.json`（並保留 `site-assets/<檔名>_preview.png` 封面圖），推送後 GitHub Pages（`https://tsemilo.github.io/english-games-studio/games-hub.html`）會自動更新，Netlify 工作平台直接連結該頁面、無需額外更新或重新部署。
 - （若僅修改 `GEMINI.md` 或 `SKILL.md` 等規則檔，仍維持自動推送至 GitHub 同步。）
